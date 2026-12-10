@@ -217,6 +217,7 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
             assert page.evaluate("document.documentElement.lang") == "en"
             assert page.locator("#experience").count() == 1, "Missing #experience section on /"
             assert page.locator("#projects").count() == 1, "Missing #projects section on /"
+            assert page.locator("#talks").count() == 1, "Missing #talks section on /"
             assert (page.evaluate("document.documentElement.dataset.theme || 'light'")) == "light"
             assert not page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
             _verify_download_links(page, "/")
@@ -231,6 +232,7 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
             assert page.evaluate("document.documentElement.lang") == "ko"
             assert page.locator("#experience").count() == 1, "Missing #experience section on /ko/"
             assert page.locator("#projects").count() == 1, "Missing #projects section on /ko/"
+            assert page.locator("#talks").count() == 1, "Missing #talks section on /ko/"
             assert (page.evaluate("document.documentElement.dataset.theme || 'light'")) == "light"
             assert not page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
             _verify_download_links(page, "/ko/")

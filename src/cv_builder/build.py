@@ -95,6 +95,18 @@ def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
         if proj.include_in_pdf
     ]
 
+    talks = [
+        {
+            "date": talk.date,
+            "venue": talk.venue,
+            "title": talk.title,
+            "title_url": talk.title_url,
+            "summary": parse_inline_segments(talk.pdf_summary or talk.summary),
+        }
+        for talk in locale.talks
+        if talk.include_in_pdf
+    ]
+
     education = [
         {
             "period": edu.period,
@@ -125,12 +137,14 @@ def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
             "section_summary": locale.ui.section_summary,
             "section_experience": locale.ui.section_experience,
             "section_projects": locale.ui.section_projects,
+            "section_talks": locale.ui.section_talks,
             "section_education": locale.ui.section_education,
             "section_skills": locale.ui.section_skills,
         },
         "summary_lead": parse_inline_segments(locale.summary_lead),
         "experience": experience,
         "projects": projects,
+        "talks": talks,
         "education": education,
         "skills": skills,
     }

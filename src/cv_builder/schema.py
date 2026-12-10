@@ -111,6 +111,23 @@ class ProjectEntry(StrictModel):
     include_in_pdf: bool = True
 
 
+class TalkLink(StrictModel):
+    label: str
+    url: str
+
+
+class TalkEntry(StrictModel):
+    date: str
+    venue: str
+    title: str
+    title_url: str | None = None
+    summary: str
+    bullets: list[str] = Field(default_factory=list)
+    links: list[TalkLink] = Field(default_factory=list)
+    pdf_summary: str | None = None
+    include_in_pdf: bool = True
+
+
 class EducationEntry(StrictModel):
     period: str
     institution: str
@@ -128,12 +145,14 @@ class LocaleUI(StrictModel):
     nav_summary: str
     nav_experience: str
     nav_projects: str
+    nav_talks: str
     nav_education: str
     nav_skills: str
     nav_contact: str
     section_summary: str
     section_experience: str
     section_projects: str
+    section_talks: str
     section_education: str
     section_interests: str
     section_skills: str
@@ -164,6 +183,7 @@ class LocaleCV(StrictModel):
     summary_facts: list[SummaryFact]
     experience: list[ExperienceRole]
     projects: list[ProjectEntry]
+    talks: list[TalkEntry] = Field(default_factory=list)
     education: list[EducationEntry]
     interests: str
     skills: list[SkillRow]

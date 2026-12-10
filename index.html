@@ -61,6 +61,7 @@
           <a href="#summary">Summary</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
+          <a href="#talks">Talks</a>
           <a href="#education">Education</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
@@ -320,7 +321,7 @@
           <article class="entry rail-row">
             <div class="rail-meta">
               <span class="rail-label">Workflows &amp; Web</span>
-              <span class="rail-sub">Rust, Python, Slidev</span>
+              <span class="rail-sub">Rust, Python, WASM</span>
             </div>
             <div class="rail-body">
               <div class="entry-title-row">
@@ -330,11 +331,61 @@
                   <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
                 </a>
               </div>
-              <p>Event-driven developer workflow CLIs, deterministic CI verifiers, browser WebAssembly converters, and engineering talks.</p>
+              <p>Event-driven developer workflow CLIs, deterministic CI verifiers, and browser WebAssembly converters.</p>
               <ul>
                 <li><a href="https://github.com/vimkim/herdr-commander" target="_blank" rel="noopener">herdr-commander</a>, <a href="https://github.com/vimkim/work-tracker" target="_blank" rel="noopener">work-tracker</a> (Rust SQLite WAL ledger), and <a href="https://github.com/vimkim/cubrid-ci" target="_blank" rel="noopener">cubrid-ci</a> (SHA-256 commit-pinned GitHub Actions verifier).</li>
-                <li><a href="https://vimkim.dev/markdown-to-jira-confluence-online/" target="_blank" rel="noopener">markdown-to-jira-confluence-online</a> (Rust WebAssembly converter) and <a href="https://vimkim.dev/vimrc-2026-slides/" target="_blank" rel="noopener">vimrc-2026-slides</a> (Slidev talk).</li>
+                <li><a href="https://vimkim.dev/markdown-to-jira-confluence-online/" target="_blank" rel="noopener">markdown-to-jira-confluence-online</a> (client-side Rust WebAssembly Markdown-to-Jira/Confluence converter).</li>
               </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="talks" class="doc-section">
+        <h2>Talks</h2>
+        <div class="rail-entries">
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-date">2026.12</span>
+              <span class="rail-sub">VIMRC 2026 · vim.kr</span>
+            </div>
+            <div class="rail-body">
+              <div class="entry-title-row">
+                <h3><a href="https://www.youtube.com/watch?v=mfIY_6WAB78" target="_blank" rel="noopener">Rebuilding a 10-Year Neovim Workflow for the Coding-Agent Era</a></h3>
+                <a class="btn btn-live" href="https://www.youtube.com/watch?v=mfIY_6WAB78" target="_blank" rel="noopener">
+                  <span>Video</span>
+                  <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                </a>
+                <a class="btn btn-live" href="https://vimkim.dev/vimrc-2026-slides/" target="_blank" rel="noopener">
+                  <span>Slides</span>
+                  <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                </a>
+                <a class="btn btn-live" href="https://news.hada.io/topic?id=38649" target="_blank" rel="noopener">
+                  <span>GeekNews</span>
+                  <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                </a>
+              </div>
+              <p>One-hour talk at VIMRC 2026 (Seoul, Lablup Office) on building a deterministic CLI and agent workflow for the 1.4M-LOC C/C++ CUBRID database engine.</p>
+              <ul>
+                <li>Addressed LLM errors, nondeterminism, and token blowups by leaving judgment to the model while moving execution state into composable CLIs, SQLite ledgers, and background daemons.</li>
+                <li>Covered isolated worktrees and DB setups, SQLite task ledgers, local CPU RAG for JIRA duplicate search, four-tier agent delegation, CI monitoring, TLA+ design verification, failure ledgers, and why CLI over MCP.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-date">2025.10</span>
+              <span class="rail-sub">CUBRID Engineering</span>
+            </div>
+            <div class="rail-body">
+              <div class="entry-title-row">
+                <h3><a href="https://vimkim.dev/cubool-slides/" target="_blank" rel="noopener">Improving Large-Column Storage Architecture in CUBRID</a></h3>
+                <a class="btn btn-live" href="https://vimkim.dev/cubool-slides/" target="_blank" rel="noopener">
+                  <span>Slides</span>
+                  <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                </a>
+              </div>
+              <p>Technical talk introducing the out-of-row overflow storage (OOS) design for large variable-length columns in CUBRID.</p>
             </div>
           </article>
         </div>

@@ -61,6 +61,7 @@
           <a href="#summary">소개</a>
           <a href="#experience">경력</a>
           <a href="#projects">프로젝트</a>
+          <a href="#talks">발표</a>
           <a href="#education">학력</a>
           <a href="#skills">기술 스택</a>
           <a href="#contact">연락처</a>
@@ -320,7 +321,7 @@
           <article class="entry rail-row">
             <div class="rail-meta">
               <span class="rail-label">워크플로 · 웹</span>
-              <span class="rail-sub">Rust, Python, Slidev</span>
+              <span class="rail-sub">Rust, Python, WASM</span>
             </div>
             <div class="rail-body">
               <div class="entry-title-row">
@@ -330,11 +331,61 @@
                   <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
                 </a>
               </div>
-              <p>이벤트 기반 에이전트 오케스트레이션 CLI, 결정론적 CI 검증기, 브라우저 WebAssembly 도구 및 발표 자료입니다.</p>
+              <p>이벤트 기반 에이전트 오케스트레이션 CLI, 결정론적 CI 검증기 및 브라우저 WebAssembly 변환 도구입니다.</p>
               <ul>
                 <li><a href="https://github.com/vimkim/herdr-commander" target="_blank" rel="noopener">herdr-commander</a>, <a href="https://github.com/vimkim/work-tracker" target="_blank" rel="noopener">work-tracker</a>(Rust SQLite WAL 작업 원장), <a href="https://github.com/vimkim/cubrid-ci" target="_blank" rel="noopener">cubrid-ci</a>(SHA-256 커밋 고정 GitHub Actions 검증기).</li>
-                <li><a href="https://vimkim.dev/markdown-to-jira-confluence-online/" target="_blank" rel="noopener">markdown-to-jira-confluence-online</a>(Rust WebAssembly 변환기) 및 <a href="https://vimkim.dev/vimrc-2026-slides/" target="_blank" rel="noopener">vimrc-2026-slides</a>(Slidev 발표).</li>
+                <li><a href="https://vimkim.dev/markdown-to-jira-confluence-online/" target="_blank" rel="noopener">markdown-to-jira-confluence-online</a>(클라이언트 측 Rust WebAssembly Markdown-Jira/Confluence 변환기).</li>
               </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="talks" class="doc-section">
+        <h2>발표</h2>
+        <div class="rail-entries">
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-date">2026.12</span>
+              <span class="rail-sub">VIMRC 2026 · vim.kr</span>
+            </div>
+            <div class="rail-body">
+              <div class="entry-title-row">
+                <h3><a href="https://www.youtube.com/watch?v=mfIY_6WAB78" target="_blank" rel="noopener">10년 차 Neovim 유저의 에이전트 시대 작업 환경 개조기</a></h3>
+                <a class="btn btn-live" href="https://www.youtube.com/watch?v=mfIY_6WAB78" target="_blank" rel="noopener">
+                  <span>영상</span>
+                  <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                </a>
+                <a class="btn btn-live" href="https://vimkim.dev/vimrc-2026-slides/" target="_blank" rel="noopener">
+                  <span>슬라이드</span>
+                  <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                </a>
+                <a class="btn btn-live" href="https://news.hada.io/topic?id=38649" target="_blank" rel="noopener">
+                  <span>GeekNews</span>
+                  <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                </a>
+              </div>
+              <p>VIMRC 2026(서울 래블업 오피스) 1시간 발표. 140만 줄 C/C++ CUBRID 데이터베이스 엔진 실무에서 결정론적 CLI와 에이전트 협업 환경을 구축한 과정을 공유했습니다.</p>
+              <ul>
+                <li>전 워크플로를 LLM에 맡길 때 발생하는 오류, 비결정성, 토큰 폭주를 줄이기 위해 판단만 LLM에 남기고 실행 상태는 CLI, SQLite 원장, 데몬으로 분리했습니다.</li>
+                <li>워크트리·DB 격리, SQLite 작업 원장, 로컬 CPU RAG 기반 JIRA 중복 검색, 4계층 에이전트 위임, CI 감시, TLA+ 설계 검증, 실패 원장, MCP 대신 CLI를 선택한 기준을 정리했습니다.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-date">2025.10</span>
+              <span class="rail-sub">CUBRID 기술 발표</span>
+            </div>
+            <div class="rail-body">
+              <div class="entry-title-row">
+                <h3><a href="https://vimkim.dev/cubool-slides/" target="_blank" rel="noopener">큐브리드 대용량 컬럼 저장 구조 개선</a></h3>
+                <a class="btn btn-live" href="https://vimkim.dev/cubool-slides/" target="_blank" rel="noopener">
+                  <span>슬라이드</span>
+                  <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                </a>
+              </div>
+              <p>CUBRID에서 대용량 가변 컬럼을 행 외부로 분리 저장하는 OOS 아키텍처 설계 발표입니다.</p>
             </div>
           </article>
         </div>

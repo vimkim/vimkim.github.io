@@ -196,6 +196,31 @@
   ]
 }
 
+#if doc.talks.len() > 0 {
+  section-heading(doc.ui.section_talks)
+  for talk in doc.talks {
+    block(breakable: false, below: 0.40em)[
+      #grid(
+        columns: (1fr, auto),
+        column-gutter: 8pt,
+        align: (left + bottom, right + bottom),
+        [
+          #if talk.title_url != none {
+            link(talk.title_url)[#text(weight: "bold", fill: ink, talk.title)]
+          } else {
+            text(weight: "bold", fill: ink, talk.title)
+          }
+          #text(fill: muted, " · ")
+          #text(fill: body-ink, talk.venue)
+        ],
+        [#text(font: "Source Code Pro", size: 7.9pt, fill: muted, talk.date)],
+      )
+      #v(1.6pt)
+      #render-rich(talk.summary)
+    ]
+  }
+}
+
 #section-heading(doc.ui.section_education)
 #for edu in doc.education {
   block(breakable: false, below: 0.42em)[

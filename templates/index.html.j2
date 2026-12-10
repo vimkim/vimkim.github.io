@@ -61,6 +61,7 @@
           <a href="#summary">{{ locale.ui.nav_summary }}</a>
           <a href="#experience">{{ locale.ui.nav_experience }}</a>
           <a href="#projects">{{ locale.ui.nav_projects }}</a>
+          <a href="#talks">{{ locale.ui.nav_talks }}</a>
           <a href="#education">{{ locale.ui.nav_education }}</a>
           <a href="#skills">{{ locale.ui.nav_skills }}</a>
           <a href="#contact">{{ locale.ui.nav_contact }}</a>
@@ -218,6 +219,45 @@
           {% endfor %}
         </div>
       </section>
+
+      {% if locale.talks %}
+      <section id="talks" class="doc-section">
+        <h2>{{ locale.ui.section_talks }}</h2>
+        <div class="rail-entries">
+          {% for talk in locale.talks %}
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-date">{{ talk.date }}</span>
+              <span class="rail-sub">{{ talk.venue }}</span>
+            </div>
+            <div class="rail-body">
+              <div class="entry-title-row">
+                {% if talk.title_url %}
+                <h3><a href="{{ talk.title_url }}" target="_blank" rel="noopener">{{ talk.title }}</a></h3>
+                {% else %}
+                <h3>{{ talk.title }}</h3>
+                {% endif %}
+                {% for tlink in talk.links %}
+                <a class="btn btn-live" href="{{ tlink.url }}" target="_blank" rel="noopener">
+                  <span>{{ tlink.label }}</span>
+                  <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                </a>
+                {% endfor %}
+              </div>
+              <p>{{ talk.summary | inline_html }}</p>
+              {% if talk.bullets %}
+              <ul>
+                {% for bullet in talk.bullets %}
+                <li>{{ bullet | inline_html }}</li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
 
       <section id="education" class="doc-section">
         <h2>{{ locale.ui.section_education }}</h2>
