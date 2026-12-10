@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify vimkim.dev static site, themes, /architecture, PDFs, and README assets."""
+"""Verify vimkim.dev bilingual site, themes, buttons, PDFs, /architecture, and README assets."""
 
 from __future__ import annotations
 
@@ -10,9 +10,11 @@ import pathlib
 import re
 import socketserver
 import threading
+import urllib.request
 import xml.etree.ElementTree as ET
 
 from playwright.sync_api import sync_playwright
+from pypdf import PdfReader
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -42,6 +44,10 @@ def strip_comments(text: str) -> str:
 
 
 def check_static_artifacts() -> None:
+    assert (REPO_ROOT / "index.html").is_file(), "Missing index.html"
+    assert (REPO_ROOT / "ko" / "index.html").is_file(), "Missing ko/index.html"
+    assert (REPO_ROOT / "images" / "favicon.svg").is_file(), "Missing images/favicon.svg"
+
     raw_arch = REPO_ROOT / "docs" / "architecture.html"
     served_arch = REPO_ROOT / "architecture" / "index.html"
     assert raw_arch.is_file(), f"Missing {raw_arch}"
@@ -52,9 +58,21 @@ def check_static_artifacts() -> None:
     assert "let theme = 'auto';" in raw_text, "Expected `let theme = 'auto';` in docs/architecture.html"
     assert "let theme = 'light';" in served_text, "Expected `let theme = 'light';` in architecture/index.html"
 
-    for pdf_name in ("Daehyun-Kim-CV-a4.pdf", "Daehyun-Kim-CV-letter.pdf", "Daehyun-Kim-CV.pdf"):
+    pdf_checks = (
+        ("Daehyun-Kim-CV-a4.pdf", "Daehyun Kim"),
+        ("Daehyun-Kim-CV-letter.pdf", "Daehyun Kim"),
+        ("Daehyun-Kim-CV.pdf", "Daehyun Kim"),
+        ("Daehyun-Kim-CV-ko-a4.pdf", "김대현"),
+        ("Daehyun-Kim-CV-ko-letter.pdf", "김대현"),
+        ("Daehyun-Kim-CV-ko.pdf", "김대현"),
+    )
+    for pdf_name, expected_token in pdf_checks:
         pdf_path = REPO_ROOT / pdf_name
-        assert pdf_path.is_file() and pdf_path.stat().st_size > 1000, f"Invalid PDF: {pdf_path}"
+        assert pdf_path.is_file() and pdf_path.stat().st_size > 5000, f"Invalid PDF: {pdf_path}"
+        reader = PdfReader(str(pdf_path))
+        assert len(reader.pages) == 1, f"{pdf_name} must be 1 page, got {len(reader.pages)}"
+        extracted = reader.pages[0].extract_text() or ""
+        assert expected_token in extracted, f"{pdf_name} missing expected text {expected_token!r}"
 
     svg_names = (
         "assets/readme/hero-light.svg",
@@ -120,6 +138,45 @@ def check_readme_parity() -> None:
             assert (REPO_ROOT / rel).is_file(), f"{name} references missing asset {rel}"
 
 
+def _verify_download_links(page: object, route_label: str) -> None:
+    urls: list[str] = page.evaluate(
+        "Array.from(document.querySelectorAll('a[download]')).map(a => a.href)"
+    )
+    assert len(urls) >= 4, f"Expected >=4 PDF download links on {route_label}, got {len(urls)}"
+    for url in urls:
+        with urllib.request.urlopen(url) as resp:
+            assert resp.status == 200, f"Download URL {url} returned HTTP {resp.status}"
+
+
+def _verify_button_affordance(page: object, route_label: str) -> None:
+    styles = page.evaluate(
+        """() => {
+            const pick = (sel) => {
+                const el = document.querySelector(sel);
+                if (!el) return null;
+                const s = getComputedStyle(el);
+                return {
+                    borderWidth: parseFloat(s.borderTopWidth) || 0,
+                    bg: s.backgroundColor,
+                    radius: parseFloat(s.borderTopLeftRadius) || 0,
+                };
+            };
+            return {
+                primary: pick('.cv-actions .btn-primary'),
+                secondary: pick('.cv-actions .btn-secondary'),
+                theme: pick('#theme-toggle'),
+                lang: pick('.lang-switch'),
+            };
+        }"""
+    )
+    for key, val in styles.items():
+        assert val is not None, f"Missing button control {key!r} on {route_label}"
+        assert val["borderWidth"] >= 1.0, f"{key} missing visible border on {route_label}"
+        assert val["bg"] not in ("rgba(0, 0, 0, 0)", "transparent"), (
+            f"{key} has transparent background on {route_label}"
+        )
+
+
 def check_browser(screenshots_dir: pathlib.Path | None) -> None:
     handler = functools.partial(QuietHandler, directory=str(REPO_ROOT))
     server = ThreadedHTTPServer(("127.0.0.1", 0), handler)
@@ -134,9 +191,13 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
     chrome_path = find_chromium()
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(executable_path=chrome_path, headless=True)
+            browser = p.chromium.launch(
+                executable_path=chrome_path,
+                headless=True,
+                args=["--disable-gpu", "--disable-dev-shm-usage"],
+            )
 
-            # Desktop with OS dark preference: must open in light theme.
+            # Desktop with OS dark preference: both / and /ko/ must open in light theme.
             ctx = browser.new_context(
                 viewport={"width": 1280, "height": 900},
                 color_scheme="dark",
@@ -147,24 +208,43 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
             page.on("console", lambda m: errors.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)
 
             page.goto(f"{base_url}/", wait_until="networkidle")
-            initial_theme = page.evaluate("document.documentElement.dataset.theme || 'light'")
-            assert initial_theme == "light", f"Expected initial light theme, got {initial_theme}"
-            overflow = page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
-            assert not overflow, "Desktop / has horizontal overflow"
+            assert page.evaluate("document.documentElement.lang") == "en"
+            assert (page.evaluate("document.documentElement.dataset.theme || 'light'")) == "light"
+            assert not page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
+            _verify_download_links(page, "/")
+            _verify_button_affordance(page, "/")
 
             if screenshots_dir:
-                page.screenshot(path=str(screenshots_dir / "site-light.png"), full_page=True)
+                page.screenshot(path=str(screenshots_dir / "site-en-light.png"), full_page=True)
 
-            # Toggle to dark and verify reload persistence.
+            # Switch to /ko/ in light mode first to capture Korean light view.
+            page.click('a.lang-option[lang="ko"]')
+            page.wait_for_load_state("networkidle")
+            assert page.evaluate("document.documentElement.lang") == "ko"
+            assert (page.evaluate("document.documentElement.dataset.theme || 'light'")) == "light"
+            assert not page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
+            _verify_download_links(page, "/ko/")
+            _verify_button_affordance(page, "/ko/")
+
+            if screenshots_dir:
+                page.screenshot(path=str(screenshots_dir / "site-ko-light.png"), full_page=True)
+
+            # Toggle dark on /ko/, verify reload persistence, then switch back to / and verify persistence.
             page.click("#theme-toggle")
-            toggled_theme = page.evaluate("document.documentElement.dataset.theme || 'light'")
-            assert toggled_theme == "dark", f"Expected dark after toggle, got {toggled_theme}"
+            assert page.evaluate("document.documentElement.dataset.theme || 'light'") == "dark"
             page.reload(wait_until="networkidle")
-            reloaded_theme = page.evaluate("document.documentElement.dataset.theme || 'light'")
-            assert reloaded_theme == "dark", f"Expected dark after reload, got {reloaded_theme}"
+            assert page.evaluate("document.documentElement.dataset.theme || 'light'") == "dark"
 
             if screenshots_dir:
-                page.screenshot(path=str(screenshots_dir / "site-dark.png"), full_page=True)
+                page.screenshot(path=str(screenshots_dir / "site-ko-dark.png"), full_page=True)
+
+            page.click('a.lang-option[lang="en"]')
+            page.wait_for_load_state("networkidle")
+            assert page.evaluate("document.documentElement.lang") == "en"
+            assert page.evaluate("document.documentElement.dataset.theme || 'light'") == "dark"
+
+            if screenshots_dir:
+                page.screenshot(path=str(screenshots_dir / "site-en-dark.png"), full_page=True)
                 page.emulate_media(media="print")
                 page.screenshot(path=str(screenshots_dir / "site-print.png"), full_page=True)
                 page.emulate_media(media="screen")
@@ -175,8 +255,7 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
                 "document.documentElement.getAttribute('data-theme') || document.body.getAttribute('data-theme') || ''"
             )
             assert arch_theme == "light", f"Expected /architecture/ data-theme='light', got {arch_theme!r}"
-            arch_overflow = page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
-            assert not arch_overflow, "/architecture/ has horizontal overflow"
+            assert not page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
 
             if screenshots_dir:
                 page.screenshot(path=str(screenshots_dir / "architecture-light.png"))
@@ -184,25 +263,30 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
             assert not errors, f"Desktop browser errors: {errors}"
             ctx.close()
 
-            # Mobile 390px check
-            m_ctx = browser.new_context(
-                viewport={"width": 390, "height": 844},
-                color_scheme="dark",
-            )
-            m_page = m_ctx.new_page()
-            m_errors: list[str] = []
-            m_page.on("pageerror", lambda e: m_errors.append(f"pageerror: {e}"))
-            m_page.on("console", lambda m: m_errors.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)
-
-            m_page.goto(f"{base_url}/", wait_until="networkidle")
-            m_overflow = m_page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
-            assert not m_overflow, "Mobile 390px / has horizontal overflow"
-            assert not m_errors, f"Mobile browser errors: {m_errors}"
+            # Mobile 390px check for both / and /ko/
+            for route, shot_name in (("/", "site-en-mobile.png"), ("/ko/", "site-ko-mobile.png")):
+                m_ctx = browser.new_context(
+                    viewport={"width": 390, "height": 844},
+                    color_scheme="dark",
+                )
+                m_page = m_ctx.new_page()
+                m_errors: list[str] = []
+                m_page.on("pageerror", lambda e: m_errors.append(f"pageerror: {e}"))
+                m_page.on(
+                    "console",
+                    lambda m: m_errors.append(f"console.{m.type}: {m.text}") if m.type == "error" else None,
+                )
+                m_page.goto(f"{base_url}{route}", wait_until="networkidle")
+                assert (m_page.evaluate("document.documentElement.dataset.theme || 'light'")) == "light"
+                assert not m_page.evaluate(
+                    "document.documentElement.scrollWidth > document.documentElement.clientWidth"
+                ), f"Mobile 390px {route} has horizontal overflow"
+                assert not m_errors, f"Mobile browser errors on {route}: {m_errors}"
+                if screenshots_dir:
+                    m_page.screenshot(path=str(screenshots_dir / shot_name), full_page=True)
+                m_ctx.close()
 
             if screenshots_dir:
-                m_page.screenshot(path=str(screenshots_dir / "site-mobile.png"), full_page=True)
-
-                # Render README SVGs at 900px and 360px on GitHub light (#ffffff) / dark (#0d1117).
                 svg_specs = [
                     ("readme-hero-light", "assets/readme/hero-light.svg", "#ffffff"),
                     ("readme-hero-dark", "assets/readme/hero-dark.svg", "#0d1117"),
@@ -227,7 +311,6 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
                         s_page.screenshot(path=str(screenshots_dir / f"{prefix}-{width}.png"))
                         s_ctx.close()
 
-            m_ctx.close()
             browser.close()
     finally:
         server.shutdown()
@@ -241,7 +324,7 @@ def main() -> None:
     check_static_artifacts()
     check_readme_parity()
     check_browser(args.screenshots)
-    print("All site, theme, /architecture, PDF, and README asset checks passed.")
+    print("All site, bilingual, button, /architecture, PDF, and README asset checks passed.")
 
 
 if __name__ == "__main__":

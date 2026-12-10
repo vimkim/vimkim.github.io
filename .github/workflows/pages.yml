@@ -26,8 +26,8 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html style.css CNAME .nojekyll _site/
-          cp Daehyun-Kim-CV.pdf Daehyun-Kim-CV-a4.pdf Daehyun-Kim-CV-letter.pdf _site/
-          cp -r architecture images _site/
+          cp Daehyun-Kim-CV*.pdf _site/
+          cp -r ko architecture images _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

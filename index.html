@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daehyun Kim | CV</title>
-  <meta name="description" content="Daehyun Kim's CV: CUBRID database engineer focused on storage-engine internals, vector search, systems programming, Rust, C, and C++." />
+  <meta name="description" content="Daehyun Kim&#39;s CV: CUBRID database engineer focused on storage-engine internals, vector search, systems programming, Rust, C, and C++." />
   <meta name="author" content="Daehyun Kim" />
   <meta property="og:title" content="Daehyun Kim | CV" />
-  <meta property="og:description" content="CUBRID database engineer focused on storage-engine internals, vector search, and systems programming." />
+  <meta property="og:description" content="Daehyun Kim&#39;s CV: CUBRID database engineer focused on storage-engine internals, vector search, systems programming, Rust, C, and C++." />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://vimkim.dev/" />
-  <meta property="og:image" content="https://vimkim.dev/images/bio-photo.jpg" />
   <link rel="canonical" href="https://vimkim.dev/" />
-  <link rel="icon" href="images/favicon.ico" />
+  <link rel="alternate" hreflang="en" href="https://vimkim.dev/" />
+  <link rel="alternate" hreflang="ko" href="https://vimkim.dev/ko/" />
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <script>
     try {
       if (localStorage.getItem("theme") === "dark") {
@@ -39,283 +40,347 @@
       <path d="M14 3v4h4M9 11h6M9 15h6M9 19h4" fill="none" stroke="currentColor" stroke-width="2" />
     </symbol>
     <symbol id="icon-download" viewBox="0 0 24 24">
-      <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
     </symbol>
   </svg>
 
-  <header class="site-header">
-    <nav class="top-nav" aria-label="Primary">
-      <div class="nav-links">
-        <a href="#summary">Summary</a>
-        <a href="#work">Work</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark</button>
-    </nav>
+  <div class="monograph-shell">
+    <header class="site-header">
+      <nav class="top-nav" aria-label="Primary">
+        <div class="nav-links">
+          <a href="#summary">Summary</a>
+          <a href="#work">Work</a>
+          <a href="#education">Education</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-controls">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <span class="lang-option is-active" aria-current="page">EN</span>
+            <a class="lang-option" href="ko/" lang="ko" hreflang="ko">한국어</a>
+          </div>
+          <button
+            type="button"
+            class="btn btn-control theme-toggle"
+            id="theme-toggle"
+            aria-pressed="false"
+            data-label-dark="Dark"
+            data-label-light="Light"
+          >
+            <svg class="btn-icon" aria-hidden="true"><use id="theme-icon-use" href="#icon-moon" /></svg>
+            <span class="theme-toggle-text">Dark</span>
+          </button>
+        </div>
+      </nav>
 
-    <div class="masthead">
-      <h1>Daehyun Kim</h1>
-      <p class="headline">CUBRID database engineer focused on storage-engine internals, vector search, and systems programming.</p>
+      <div class="masthead">
+        <div class="identity-row">
+          <h1>Daehyun Kim</h1>
+          <span class="name-secondary">김대현</span>
+        </div>
+        <p class="headline">CUBRID database engineer focused on storage-engine internals, vector search, and systems programming.</p>
 
-      <div class="contact-strip" aria-label="Contact links">
-        <a class="icon-link" href="mailto:kimdhyungg@gmail.com"><svg class="link-icon"><use href="#icon-mail" /></svg>kimdhyungg@gmail.com</a>
-        <a class="icon-link" href="https://www.linkedin.com/in/daehyun-kim-519419107/" target="_blank" rel="noopener"><svg class="link-icon"><use href="#icon-linkedin" /></svg>LinkedIn</a>
-        <a class="icon-link" href="https://github.com/vimkim" target="_blank" rel="noopener"><svg class="link-icon"><use href="#icon-github" /></svg>github.com/vimkim</a>
-        <a class="icon-link" href="https://velog.io/@dkvlg" target="_blank" rel="noopener"><svg class="link-icon"><use href="#icon-blog" /></svg>velog.io/@dkvlg</a>
-      </div>
+        <div class="contact-strip" aria-label="Contact links">
+          <a class="btn btn-chip" href="mailto:kimdhyungg@gmail.com">
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-mail" /></svg>
+            <span>kimdhyungg@gmail.com</span>
+          </a>
+          <a class="btn btn-chip" href="https://github.com/vimkim" target="_blank" rel="noopener">
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-github" /></svg>
+            <span>github.com/vimkim</span>
+          </a>
+          <a class="btn btn-chip" href="https://www.linkedin.com/in/daehyun-kim-519419107/" target="_blank" rel="noopener">
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin" /></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="btn btn-chip" href="https://velog.io/@dkvlg" target="_blank" rel="noopener">
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-blog" /></svg>
+            <span>velog.io/@dkvlg</span>
+          </a>
+        </div>
 
-      <div class="cv-download" aria-label="Download CV PDF">
-        <span class="download-label"><svg class="link-icon"><use href="#icon-download" /></svg>Download CV PDF</span>
-        <div class="download-actions">
-          <a class="download-btn" href="Daehyun-Kim-CV-a4.pdf" download>A4</a>
-          <a class="download-btn" href="Daehyun-Kim-CV-letter.pdf" download>Letter</a>
+        <div class="cv-actions" role="group" aria-label="Download PDF">
+          <span class="action-label">Download PDF</span>
+          <div class="action-buttons">
+            <a class="btn btn-primary" href="Daehyun-Kim-CV-a4.pdf" download>
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
+              <span>English A4</span>
+            </a>
+            <a class="btn btn-secondary" href="Daehyun-Kim-CV-letter.pdf" download>
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
+              <span>English Letter</span>
+            </a>
+            <a class="btn btn-secondary" href="Daehyun-Kim-CV-ko-a4.pdf" download>
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
+              <span>Korean A4</span>
+            </a>
+            <a class="btn btn-secondary" href="Daehyun-Kim-CV-ko-letter.pdf" download>
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
+              <span>Korean Letter</span>
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <section id="summary" class="doc-section">
-      <h2>Summary</h2>
-      <p class="lead">
-        I work on CUBRID database engine features across storage, SQL semantics, vector search, and performance.
-        My recent work includes the OOS epic for out-of-line large-column storage and vector types, operators, and
-        functions, alongside CLI tooling and AI-assisted development workflows.
-      </p>
-      <dl class="rail-list">
-        <div class="rail-row">
-          <dt class="rail-meta">Role</dt>
-          <dd class="rail-body">Database engine engineer at CUBRID</dd>
+    <main>
+      <section id="summary" class="doc-section">
+        <h2>Summary</h2>
+        <p class="lead">I work on CUBRID database engine features across storage, SQL semantics, vector search, and performance. My recent work includes the OOS epic for out-of-line large-column storage and vector types, operators, and functions, alongside CLI tooling and AI-assisted development workflows.</p>
+        <dl class="rail-list">
+          <div class="rail-row">
+            <dt class="rail-meta">Role</dt>
+            <dd class="rail-body">Database engine engineer at CUBRID</dd>
+          </div>
+          <div class="rail-row">
+            <dt class="rail-meta">Degrees</dt>
+            <dd class="rail-body">B.Eng. Computer Science, Korea University; B.A. Economics, McGill University</dd>
+          </div>
+          <div class="rail-row">
+            <dt class="rail-meta">Focus</dt>
+            <dd class="rail-body">Storage-engine internals, MVCC and recovery, vector search</dd>
+          </div>
+          <div class="rail-row">
+            <dt class="rail-meta">Recent work</dt>
+            <dd class="rail-body">OOS large-column storage and ANN SIMD distance tuning</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="work" class="doc-section">
+        <h2>Selected work</h2>
+        <div class="rail-entries">
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-code">CBRD-26357</span>
+              <span class="rail-sub">CUBRID engine</span>
+            </div>
+            <div class="rail-body">
+              <h3>CUBRID out-of-line overflow storage (OOS)</h3>
+              <p>I lead the OOS epic in CUBRID to store large column values outside inline heap records. Keeping large values out of line cuts unnecessary I/O and increases heap page density for projection-heavy scans.</p>
+              <ul>
+                <li>Designed around heap records holding compact OOS references while large values live in a separate OOS area.</li>
+                <li>Addressed MVCC, recovery, HA, and existing overflow-record consistency requirements across the storage engine.</li>
+                <li>Maintained <a href="https://vimkim.dev/cubrid-oos-vault/" target="_blank" rel="noopener">CUBRID OOS Project Knowledge Base</a> and <a href="https://vimkim.dev/cubrid-code-analysis/" target="_blank" rel="noopener">CUBRID Code Analysis</a> notes to make the design reviewable.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-code">CUBVEC</span>
+              <span class="rail-sub">Vector search</span>
+            </div>
+            <div class="rail-body">
+              <h3>CUBRID vector type, operators, and ANN performance</h3>
+              <p>I worked on CUBRID vector search support and ANN benchmark performance across low- and high-dimensional vectors.</p>
+              <ul>
+                <li>Implemented vector type handling alongside SQL vector operators and functions.</li>
+                <li>Investigated CUBVEC-99 performance gaps between 20-dimensional and 256-dimensional ANN queries.</li>
+                <li>Applied SIMD and vectorization build options to the usearch distance metric path in CUBVEC-108.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-label">Side projects</span>
+              <span class="rail-sub">Rust, Shell</span>
+            </div>
+            <div class="rail-body">
+              <h3>CUBRID development tooling</h3>
+              <p>I build supporting tools for daily CUBRID development across code navigation, test triage, JIRA and CI automation, OOS knowledge search, and operational utilities.</p>
+              <ul>
+                <li><a href="https://vimkim.dev/my-cubrid-doxygen/" target="_blank" rel="noopener">CUBRID Doxygen</a>, <a href="https://github.com/vimkim/cubrid-oos-search" target="_blank" rel="noopener">cubrid-oos-search</a>, <a href="https://github.com/vimkim/cubrid-test-ai-reporter" target="_blank" rel="noopener">cubrid-test-ai-reporter</a>, and <a href="https://github.com/vimkim/my-cubrid-skills" target="_blank" rel="noopener">my-cubrid-skills</a>.</li>
+                <li><a href="https://github.com/vimkim/cubrid-ha-oneclick" target="_blank" rel="noopener">cubrid-ha-oneclick</a>, <a href="https://github.com/vimkim/cubrid-logtopbind-rs" target="_blank" rel="noopener">cubrid-logtopbind-rs</a>, <a href="https://github.com/vimkim/cubrid-memmondiff" target="_blank" rel="noopener">cubrid-memmondiff</a>, and <a href="https://github.com/vimkim/cubrid-dev2-pr" target="_blank" rel="noopener">cubrid-dev2-pr</a>.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-label">Side project</span>
+              <span class="rail-sub">Rust, TUI</span>
+            </div>
+            <div class="rail-body">
+              <h3><a href="https://github.com/vimkim/patchers" target="_blank" rel="noopener">patchers</a></h3>
+              <p>This interactive terminal tool slices large diff and patch files into smaller hunks for cleaner commits and patch review.</p>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-label">Side project</span>
+              <span class="rail-sub">Rust, WebAssembly</span>
+            </div>
+            <div class="rail-body">
+              <h3><a href="https://vimkim.dev/markdown-to-jira-confluence-online/" target="_blank" rel="noopener">Markdown to Jira and Confluence</a></h3>
+              <p>This WebAssembly browser utility converts Markdown into Jira and Confluence markup locally.</p>
+              <ul>
+                <li>Companion CLI <a href="https://github.com/vimkim/md-to-jira-uploader" target="_blank" rel="noopener">md-to-jira-uploader</a> automates Markdown-to-Jira upload workflows.</li>
+              </ul>
+            </div>
+          </article>
         </div>
-        <div class="rail-row">
-          <dt class="rail-meta">Degrees</dt>
-          <dd class="rail-body">B.Eng. Computer Science, Korea University; B.A. Economics, McGill University</dd>
+      </section>
+
+      <section id="education" class="doc-section">
+        <h2>Education</h2>
+        <div class="rail-entries">
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-date">2019.03 - 2023.02</span>
+            </div>
+            <div class="rail-body">
+              <h3>Korea University</h3>
+              <p class="meta">B.Eng. in Computer Science and Engineering, GPA 4.03 / 4.5</p>
+              <ul>
+                <li>Coursework: operating systems, algorithms, computer architecture, databases, networks.</li>
+                <li>Programming languages coursework included an interpreter, type checker, and garbage collector.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-date">2014.09 - 2018.08</span>
+            </div>
+            <div class="rail-body">
+              <h3>McGill University</h3>
+              <p class="meta">B.A. in Economics, Minor in Finance, GPA 3.11 / 4.0</p>
+              <ul>
+                <li>Completed CS coursework in software systems, computer science, and foundations of programming.</li>
+                <li>Thesis: <em>Skewness in Individual U.S. Stock Log Returns at Different Investment Horizons</em>.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-date">2023.06 - 2023.12</span>
+            </div>
+            <div class="rail-body">
+              <h3>Naver Connect Foundation Boostcamp</h3>
+              <p class="meta">Web and Mobile 8th cohort</p>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-date">2011.09 - 2014.06</span>
+            </div>
+            <div class="rail-body">
+              <h3>EIB The Victor Hugo School, Paris</h3>
+              <p class="meta">International Baccalaureate Diploma</p>
+            </div>
+          </article>
         </div>
-        <div class="rail-row">
-          <dt class="rail-meta">Focus</dt>
-          <dd class="rail-body">Storage-engine internals, MVCC and recovery, vector search</dd>
+      </section>
+
+      <section id="interests" class="doc-section">
+        <h2>Interests</h2>
+        <dl class="rail-list">
+          <div class="rail-row">
+            <dt class="rail-meta">Topics</dt>
+            <dd class="rail-body">Database systems, storage engines, MVCC and concurrency, vector search, runtime systems, programming languages, developer tooling, AI-assisted software engineering.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="skills" class="doc-section">
+        <h2>Skills</h2>
+        <dl class="rail-list">
+          <div class="rail-row">
+            <dt class="rail-meta">Primary</dt>
+            <dd class="rail-body">Rust, C++, C, SQL</dd>
+          </div>
+          <div class="rail-row">
+            <dt class="rail-meta">Systems</dt>
+            <dd class="rail-body">Linux, POSIX, <code>gdb</code>, <code>perf</code>, <code>uftrace</code>, <code>strace</code>, <code>valgrind</code>, <code>make</code>, <code>cmake</code>, <code>docker</code></dd>
+          </div>
+          <div class="rail-row">
+            <dt class="rail-meta">Tooling</dt>
+            <dd class="rail-body"><code>nushell</code>, <code>git</code>, GitHub Actions, <code>bash</code>, <code>zsh</code>, Neovim, <code>fzf</code>, <code>rg</code>, <code>jq</code>, <code>direnv</code>, <code>just</code></dd>
+          </div>
+          <div class="rail-row">
+            <dt class="rail-meta">Platforms</dt>
+            <dd class="rail-body">Arch Linux, Rocky Linux, Ubuntu</dd>
+          </div>
+          <div class="rail-row">
+            <dt class="rail-meta">Familiar</dt>
+            <dd class="rail-body">Python, Go, TypeScript, Java, OCaml, Node.js, MySQL</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="contact" class="doc-section">
+        <h2>Contact</h2>
+        <div class="closing">
+          <p>I am open to software engineering roles, research engineering roles, and graduate programs focused on systems, databases, or programming languages.</p>
+          <div class="contact-links">
+            <a class="btn btn-chip" href="mailto:kimdhyungg@gmail.com">
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-mail" /></svg>
+              <span>kimdhyungg@gmail.com</span>
+            </a>
+            <a class="btn btn-chip" href="https://github.com/vimkim" target="_blank" rel="noopener">
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-github" /></svg>
+              <span>github.com/vimkim</span>
+            </a>
+            <a class="btn btn-chip" href="https://www.linkedin.com/in/daehyun-kim-519419107/" target="_blank" rel="noopener">
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin" /></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a class="btn btn-chip" href="https://velog.io/@dkvlg" target="_blank" rel="noopener">
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-blog" /></svg>
+              <span>velog.io/@dkvlg</span>
+            </a>
+          </div>
+          <div class="closing-pdfs">
+            <span class="action-label">PDF resume</span>
+            <div class="action-buttons">
+              <a class="btn btn-secondary btn-sm" href="Daehyun-Kim-CV-a4.pdf" download>
+                <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
+                <span>English A4</span>
+              </a>
+              <a class="btn btn-secondary btn-sm" href="Daehyun-Kim-CV-letter.pdf" download>
+                <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
+                <span>English Letter</span>
+              </a>
+              <a class="btn btn-secondary btn-sm" href="Daehyun-Kim-CV-ko-a4.pdf" download>
+                <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
+                <span>Korean A4</span>
+              </a>
+              <a class="btn btn-secondary btn-sm" href="Daehyun-Kim-CV-ko-letter.pdf" download>
+                <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
+                <span>Korean Letter</span>
+              </a>
+            </div>
+          </div>
         </div>
-        <div class="rail-row">
-          <dt class="rail-meta">Recent work</dt>
-          <dd class="rail-body">OOS large-column storage and ANN SIMD distance tuning</dd>
-        </div>
-      </dl>
-    </section>
+      </section>
+    </main>
 
-    <section id="work" class="doc-section">
-      <h2>Selected work</h2>
-      <div class="rail-entries">
-        <article class="entry rail-row">
-          <div class="rail-meta">
-            <span class="rail-code">CBRD-26357</span>
-            <span class="rail-sub">CUBRID engine</span>
-          </div>
-          <div class="rail-body">
-            <h3>CUBRID out-of-line overflow storage</h3>
-            <p>
-              I lead the OOS epic in CUBRID to store large column values outside inline heap records. Keeping large
-              values out of line cuts unnecessary I/O and increases heap page density for projection-heavy scans.
-            </p>
-            <ul>
-              <li>Designed around heap records holding compact OOS references while large values live in a separate OOS area.</li>
-              <li>Addressed MVCC, recovery, HA, and existing overflow-record consistency requirements across the storage engine.</li>
-              <li>Maintained <a href="https://vimkim.dev/cubrid-oos-vault/">CUBRID OOS Project Knowledge Base</a> and <a href="https://vimkim.dev/cubrid-code-analysis/">CUBRID Code Analysis</a> notes to make the design reviewable.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="entry rail-row">
-          <div class="rail-meta">
-            <span class="rail-code">CUBVEC</span>
-            <span class="rail-sub">Vector search</span>
-          </div>
-          <div class="rail-body">
-            <h3>CUBRID vector type, operators, and ANN performance</h3>
-            <p>
-              I worked on CUBRID vector search support and ANN benchmark performance across low- and high-dimensional vectors.
-            </p>
-            <ul>
-              <li>Implemented vector type handling alongside SQL vector operators and functions.</li>
-              <li>Investigated CUBVEC-99 performance gaps between 20-dimensional and 256-dimensional ANN queries.</li>
-              <li>Applied SIMD and vectorization build options to the usearch distance metric path in CUBVEC-108.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="entry rail-row">
-          <div class="rail-meta">
-            <span class="rail-label">Side projects</span>
-            <span class="rail-sub">Rust, Shell</span>
-          </div>
-          <div class="rail-body">
-            <h3>CUBRID development tooling</h3>
-            <p>
-              I build supporting tools for daily CUBRID development across code navigation, test triage, JIRA and CI
-              automation, OOS knowledge search, and operational utilities.
-            </p>
-            <ul>
-              <li><a href="https://vimkim.dev/my-cubrid-doxygen/">CUBRID Doxygen</a>, <a href="https://github.com/vimkim/cubrid-oos-search" target="_blank" rel="noopener">cubrid-oos-search</a>, <a href="https://github.com/vimkim/cubrid-test-ai-reporter" target="_blank" rel="noopener">cubrid-test-ai-reporter</a>, and <a href="https://github.com/vimkim/my-cubrid-skills" target="_blank" rel="noopener">my-cubrid-skills</a>.</li>
-              <li><a href="https://github.com/vimkim/cubrid-ha-oneclick" target="_blank" rel="noopener">cubrid-ha-oneclick</a>, <a href="https://github.com/vimkim/cubrid-logtopbind-rs" target="_blank" rel="noopener">cubrid-logtopbind-rs</a>, <a href="https://github.com/vimkim/cubrid-memmondiff" target="_blank" rel="noopener">cubrid-memmondiff</a>, and <a href="https://github.com/vimkim/cubrid-dev2-pr" target="_blank" rel="noopener">cubrid-dev2-pr</a>.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="entry rail-row">
-          <div class="rail-meta">
-            <span class="rail-label">Side project</span>
-            <span class="rail-sub">Rust, TUI</span>
-          </div>
-          <div class="rail-body">
-            <h3><a href="https://github.com/vimkim/patchers" target="_blank" rel="noopener">patchers</a></h3>
-            <p>
-              This interactive terminal tool slices large diff and patch files into smaller hunks for cleaner commits
-              and patch review.
-            </p>
-          </div>
-        </article>
-
-        <article class="entry rail-row">
-          <div class="rail-meta">
-            <span class="rail-label">Side project</span>
-            <span class="rail-sub">Rust, WebAssembly</span>
-          </div>
-          <div class="rail-body">
-            <h3><a href="https://vimkim.dev/markdown-to-jira-confluence-online/">Markdown to Jira and Confluence</a></h3>
-            <p>
-              This WebAssembly browser utility converts Markdown into Jira and Confluence markup locally.
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="education" class="doc-section">
-      <h2>Education</h2>
-      <div class="rail-entries">
-        <article class="entry rail-row">
-          <div class="rail-meta">
-            <span class="rail-date">2019.03–2023.02</span>
-          </div>
-          <div class="rail-body">
-            <h3>Korea University</h3>
-            <p class="meta">B.Eng. in Computer Science and Engineering, GPA 4.03 / 4.5</p>
-            <ul>
-              <li>Coursework: operating systems, algorithms, computer architecture, databases, networks.</li>
-              <li>Programming languages coursework included an interpreter, type checker, and garbage collector.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="entry rail-row">
-          <div class="rail-meta">
-            <span class="rail-date">2014.09–2018.08</span>
-          </div>
-          <div class="rail-body">
-            <h3>McGill University</h3>
-            <p class="meta">B.A. in Economics, Minor in Finance, GPA 3.11 / 4.0</p>
-            <ul>
-              <li>Completed CS coursework in software systems, computer science, and foundations of programming.</li>
-              <li>Thesis: <em>Skewness in Individual U.S. Stock Log Returns at Different Investment Horizons</em>.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="entry rail-row">
-          <div class="rail-meta">
-            <span class="rail-date">2023.06–2023.12</span>
-          </div>
-          <div class="rail-body">
-            <h3>Naver Connect Foundation Boostcamp</h3>
-            <p class="meta">Web and Mobile 8th cohort</p>
-          </div>
-        </article>
-
-        <article class="entry rail-row">
-          <div class="rail-meta">
-            <span class="rail-date">2011.09–2014.06</span>
-          </div>
-          <div class="rail-body">
-            <h3>EIB The Victor Hugo School, Paris</h3>
-            <p class="meta">International Baccalaureate Diploma</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="interests" class="doc-section">
-      <h2>Interests</h2>
-      <dl class="rail-list">
-        <div class="rail-row">
-          <dt class="rail-meta">Topics</dt>
-          <dd class="rail-body">
-            Database systems, storage engines, MVCC and concurrency, vector search, runtime systems, programming
-            languages, developer tooling, AI-assisted software engineering.
-          </dd>
-        </div>
-      </dl>
-    </section>
-
-    <section id="skills" class="doc-section">
-      <h2>Skills</h2>
-      <dl class="rail-list">
-        <div class="rail-row">
-          <dt class="rail-meta">Primary</dt>
-          <dd class="rail-body">Rust, C++, C, SQL</dd>
-        </div>
-        <div class="rail-row">
-          <dt class="rail-meta">Systems</dt>
-          <dd class="rail-body">Linux, POSIX, <code>gdb</code>, <code>perf</code>, <code>uftrace</code>, <code>strace</code>, <code>valgrind</code>, <code>make</code>, <code>cmake</code>, <code>docker</code></dd>
-        </div>
-        <div class="rail-row">
-          <dt class="rail-meta">Tooling</dt>
-          <dd class="rail-body"><code>nushell</code>, <code>git</code>, GitHub Actions, <code>bash</code>, <code>zsh</code>, Neovim, <code>fzf</code>, <code>rg</code>, <code>jq</code>, <code>direnv</code>, <code>just</code></dd>
-        </div>
-        <div class="rail-row">
-          <dt class="rail-meta">Platforms</dt>
-          <dd class="rail-body">Arch Linux, Rocky Linux, Ubuntu</dd>
-        </div>
-        <div class="rail-row">
-          <dt class="rail-meta">Familiar</dt>
-          <dd class="rail-body">Python, Go, TypeScript, Java, OCaml, Node.js, MySQL</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section id="contact" class="doc-section">
-      <h2>Contact</h2>
-      <div class="closing">
-        <p>
-          I am open to software engineering roles, research engineering roles, and graduate programs focused on
-          systems, databases, or programming languages.
-        </p>
-        <div class="contact-links">
-          <a class="icon-link" href="mailto:kimdhyungg@gmail.com"><svg class="link-icon"><use href="#icon-mail" /></svg>kimdhyungg@gmail.com</a>
-          <a class="icon-link" href="https://www.linkedin.com/in/daehyun-kim-519419107/" target="_blank" rel="noopener"><svg class="link-icon"><use href="#icon-linkedin" /></svg>LinkedIn</a>
-          <a class="icon-link" href="https://github.com/vimkim" target="_blank" rel="noopener"><svg class="link-icon"><use href="#icon-github" /></svg>github.com/vimkim</a>
-          <a class="icon-link" href="https://velog.io/@dkvlg" target="_blank" rel="noopener"><svg class="link-icon"><use href="#icon-blog" /></svg>velog.io/@dkvlg</a>
-        </div>
-        <p class="closing-pdfs">
-          PDF resume:
-          <a href="Daehyun-Kim-CV-a4.pdf" download>A4</a>,
-          <a href="Daehyun-Kim-CV-letter.pdf" download>Letter</a>
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>vimkim.dev &middot; <a href="architecture/">Architecture</a></p>
-  </footer>
+    <footer>
+      <p>vimkim.dev &middot; <a href="architecture/">Architecture</a></p>
+    </footer>
+  </div>
 
   <script>
     (function () {
       var btn = document.getElementById("theme-toggle");
       if (!btn) return;
+      var textEl = btn.querySelector(".theme-toggle-text");
+      var iconUse = document.getElementById("theme-icon-use");
+      var darkLabel = btn.getAttribute("data-label-dark") || "Dark";
+      var lightLabel = btn.getAttribute("data-label-light") || "Light";
       function sync() {
         var isDark = document.documentElement.dataset.theme === "dark";
-        btn.textContent = isDark ? "Light" : "Dark";
+        if (textEl) {
+          textEl.textContent = isDark ? lightLabel : darkLabel;
+        }
+        if (iconUse) {
+          iconUse.setAttribute("href", isDark ? "#icon-sun" : "#icon-moon");
+        }
         btn.setAttribute("aria-pressed", isDark ? "true" : "false");
       }
       sync();

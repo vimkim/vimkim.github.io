@@ -1,10 +1,14 @@
-# Ignore the contents of the _site directory
-_site
+# Ignore static staging and build artifacts
+_site/
+build/
 
-# Ignore the Gemfile that is generated
-Gemfile.lock
+# Python / uv environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 
-vendor
+# Local assistant state
 .omc/
 
 # Ignore disposable Archify build receipts and work dirs
