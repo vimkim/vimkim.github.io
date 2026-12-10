@@ -11,7 +11,7 @@
       "url": "https://github.com/vimkim/vimkim.github.io",
       "provider": "github",
       "link_mode": "web",
-      "revision": "c0c7920c4bec26156641d51c533bf6dd1b590794"
+      "revision": "418955778a5994b8f12e5274c4073aab7af89c8e"
     },
     "legend": {
       "entries": {
@@ -33,7 +33,7 @@
     { "id": "compile", "label": "Build & verify", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
     { "id": "host", "label": "Publish", "fromCol": 4, "toCol": 4 }
   ],
-  "mainPath": ["cv_yaml", "cv_build", "web_out", "gh_pages"],
+  "mainPath": ["cv_yaml", "cv_build", "web_out", "local_srv", "gh_pages"],
   "nodes": [
     {
       "id": "cv_yaml",
@@ -48,7 +48,7 @@
     },
     {
       "id": "tpl_files",
-      "lane": "source",
+      "lane": "builder",
       "col": 0,
       "type": "database",
       "label": "Templates & CSS",
