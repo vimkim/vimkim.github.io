@@ -43,6 +43,7 @@ def build_web(doc: CVDocument, repo_root: pathlib.Path) -> list[pathlib.Path]:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         rendered = template.render(
             site_url=doc.site_url,
+            email=doc.email,
             locale=locale,
             root_prefix=root_prefix,
         )
@@ -185,29 +186,25 @@ def build_pdfs(doc: CVDocument, repo_root: pathlib.Path) -> list[pathlib.Path]:
             )
             rel_payload = payload_path.name
 
-            variants = (
-                ("a4", repo_root / locale.pdf_a4_file),
-                ("us-letter", repo_root / locale.pdf_letter_file),
-            )
-            for paper, out_pdf in variants:
-                cmd = [
-                    "typst",
-                    "compile",
-                    "--root",
-                    str(tmp_dir),
-                    "--input",
-                    f"data={rel_payload}",
-                    "--input",
-                    f"paper={paper}",
-                    str(local_tpl),
-                    str(out_pdf),
-                ]
-                subprocess.run(cmd, check=True)
-                _assert_page_count(out_pdf, locale.pdf_expected_pages)
-                outputs.append(out_pdf)
+            out_pdf = repo_root / locale.pdf_file
+            cmd = [
+                "typst",
+                "compile",
+                "--root",
+                str(tmp_dir),
+                "--input",
+                f"data={rel_payload}",
+                "--input",
+                f"paper={locale.pdf_paper}",
+                str(local_tpl),
+                str(out_pdf),
+            ]
+            subprocess.run(cmd, check=True)
+            _assert_page_count(out_pdf, locale.pdf_expected_pages)
+            outputs.append(out_pdf)
 
             default_pdf = repo_root / locale.pdf_default_file
-            shutil.copy2(repo_root / locale.pdf_a4_file, default_pdf)
+            shutil.copy2(out_pdf, default_pdf)
             _assert_page_count(default_pdf, locale.pdf_expected_pages)
             outputs.append(default_pdf)
 

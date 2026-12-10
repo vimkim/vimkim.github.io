@@ -14,6 +14,11 @@
   <link rel="alternate" hreflang="en" href="https://vimkim.dev/" />
   <link rel="alternate" hreflang="ko" href="https://vimkim.dev/ko/" />
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
   <script>
     try {
       if (localStorage.getItem("theme") === "dark") {
@@ -23,7 +28,7 @@
   </script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body id="top">
   <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="icon-mail" viewBox="0 0 24 24">
       <rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
@@ -52,88 +57,101 @@
     <symbol id="icon-external" viewBox="0 0 24 24">
       <path d="M14 4h6v6M10 14 20 4M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
     </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" />
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
   </svg>
 
+  <header class="top-bar">
+    <nav class="top-bar-inner" aria-label="Primary">
+      <a class="brand-mark" href="#top" aria-label="Daehyun Kim">
+        <img src="images/favicon.svg" alt="" width="22" height="22" />
+      </a>
+      <div class="nav-links">
+        <a href="#summary">Summary</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#talks">Talks</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <span class="lang-option is-active" aria-current="page">EN</span>
+          <a class="lang-option" href="ko/" lang="ko" hreflang="ko">한국어</a>
+        </div>
+        <button
+          type="button"
+          class="btn btn-control theme-toggle"
+          id="theme-toggle"
+          aria-pressed="false"
+          data-label-dark="Dark"
+          data-label-light="Light"
+        >
+          <svg class="btn-icon" aria-hidden="true"><use id="theme-icon-use" href="#icon-moon" /></svg>
+          <span class="theme-toggle-text">Dark</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
   <div class="monograph-shell">
-    <header class="site-header">
-      <nav class="top-nav" aria-label="Primary">
-        <div class="nav-links">
-          <a href="#summary">Summary</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#talks">Talks</a>
-          <a href="#education">Education</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <div class="nav-controls">
-          <div class="lang-switch" role="group" aria-label="Language">
-            <span class="lang-option is-active" aria-current="page">EN</span>
-            <a class="lang-option" href="ko/" lang="ko" hreflang="ko">한국어</a>
-          </div>
-          <button
-            type="button"
-            class="btn btn-control theme-toggle"
-            id="theme-toggle"
-            aria-pressed="false"
-            data-label-dark="Dark"
-            data-label-light="Light"
-          >
-            <svg class="btn-icon" aria-hidden="true"><use id="theme-icon-use" href="#icon-moon" /></svg>
-            <span class="theme-toggle-text">Dark</span>
-          </button>
-        </div>
-      </nav>
+    <section class="masthead">
+      <div class="identity-row">
+        <h1>Daehyun Kim</h1>
+        <span class="name-secondary">김대현</span>
+      </div>
+      <p class="headline">CUBRID database engineer focused on storage-engine internals, crash durability, vector search, and systems tooling.</p>
 
-      <div class="masthead">
-        <div class="identity-row">
-          <h1>Daehyun Kim</h1>
-          <span class="name-secondary">김대현</span>
-        </div>
-        <p class="headline">CUBRID database engineer focused on storage-engine internals, crash durability, vector search, and systems tooling.</p>
+      <div class="contact-strip" aria-label="Contact links">
+        <a class="contact-link" href="mailto:kimdhyungg@gmail.com">
+          <svg class="btn-icon" aria-hidden="true"><use href="#icon-mail" /></svg>
+          <span>kimdhyungg@gmail.com</span>
+        </a>
+        <button
+          type="button"
+          class="btn btn-copy"
+          data-email="kimdhyungg@gmail.com"
+          data-label-copy="Copy email"
+          data-label-copied="Copied"
+          aria-label="Copy email: kimdhyungg@gmail.com"
+        >
+          <svg class="btn-icon" aria-hidden="true"><use href="#icon-copy" /></svg>
+          <span class="btn-copy-text">Copy email</span>
+        </button>
+        <a class="contact-link" href="https://github.com/vimkim" target="_blank" rel="noopener">
+          <svg class="btn-icon" aria-hidden="true"><use href="#icon-github" /></svg>
+          <span>github.com/vimkim</span>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/daehyun-kim-519419107/" target="_blank" rel="noopener">
+          <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin" /></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a class="contact-link" href="https://velog.io/@dkvlg" target="_blank" rel="noopener">
+          <svg class="btn-icon" aria-hidden="true"><use href="#icon-blog" /></svg>
+          <span>velog.io/@dkvlg</span>
+        </a>
+      </div>
 
-        <div class="contact-strip" aria-label="Contact links">
-          <a class="btn btn-chip" href="mailto:kimdhyungg@gmail.com">
-            <svg class="btn-icon" aria-hidden="true"><use href="#icon-mail" /></svg>
-            <span>kimdhyungg@gmail.com</span>
+      <div class="cv-actions" role="group" aria-label="Download PDF">
+        <span class="action-label">Download PDF</span>
+        <div class="action-buttons">
+          <a class="btn btn-primary" href="Daehyun-Kim-CV-letter.pdf" download>
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
+            <span>English PDF (Letter)</span>
           </a>
-          <a class="btn btn-chip" href="https://github.com/vimkim" target="_blank" rel="noopener">
-            <svg class="btn-icon" aria-hidden="true"><use href="#icon-github" /></svg>
-            <span>github.com/vimkim</span>
+          <a class="btn btn-secondary" href="Daehyun-Kim-CV-ko-a4.pdf" download>
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
+            <span>Korean PDF (A4)</span>
           </a>
-          <a class="btn btn-chip" href="https://www.linkedin.com/in/daehyun-kim-519419107/" target="_blank" rel="noopener">
-            <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin" /></svg>
-            <span>LinkedIn</span>
-          </a>
-          <a class="btn btn-chip" href="https://velog.io/@dkvlg" target="_blank" rel="noopener">
-            <svg class="btn-icon" aria-hidden="true"><use href="#icon-blog" /></svg>
-            <span>velog.io/@dkvlg</span>
-          </a>
-        </div>
-
-        <div class="cv-actions" role="group" aria-label="Download PDF">
-          <span class="action-label">Download PDF</span>
-          <div class="action-buttons">
-            <a class="btn btn-primary" href="Daehyun-Kim-CV-a4.pdf" download>
-              <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
-              <span>English A4</span>
-            </a>
-            <a class="btn btn-secondary" href="Daehyun-Kim-CV-letter.pdf" download>
-              <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
-              <span>English Letter</span>
-            </a>
-            <a class="btn btn-secondary" href="Daehyun-Kim-CV-ko-a4.pdf" download>
-              <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
-              <span>Korean A4</span>
-            </a>
-            <a class="btn btn-secondary" href="Daehyun-Kim-CV-ko-letter.pdf" download>
-              <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
-              <span>Korean Letter</span>
-            </a>
-          </div>
         </div>
       </div>
-    </header>
+    </section>
 
     <main>
       <section id="summary" class="doc-section">
@@ -480,19 +498,30 @@
         <div class="closing">
           <p>I am open to software engineering roles, research engineering roles, and graduate programs focused on systems, databases, or programming languages.</p>
           <div class="contact-links">
-            <a class="btn btn-chip" href="mailto:kimdhyungg@gmail.com">
+            <a class="contact-link" href="mailto:kimdhyungg@gmail.com">
               <svg class="btn-icon" aria-hidden="true"><use href="#icon-mail" /></svg>
               <span>kimdhyungg@gmail.com</span>
             </a>
-            <a class="btn btn-chip" href="https://github.com/vimkim" target="_blank" rel="noopener">
+            <button
+              type="button"
+              class="btn btn-copy"
+              data-email="kimdhyungg@gmail.com"
+              data-label-copy="Copy email"
+              data-label-copied="Copied"
+              aria-label="Copy email: kimdhyungg@gmail.com"
+            >
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-copy" /></svg>
+              <span class="btn-copy-text">Copy email</span>
+            </button>
+            <a class="contact-link" href="https://github.com/vimkim" target="_blank" rel="noopener">
               <svg class="btn-icon" aria-hidden="true"><use href="#icon-github" /></svg>
               <span>github.com/vimkim</span>
             </a>
-            <a class="btn btn-chip" href="https://www.linkedin.com/in/daehyun-kim-519419107/" target="_blank" rel="noopener">
+            <a class="contact-link" href="https://www.linkedin.com/in/daehyun-kim-519419107/" target="_blank" rel="noopener">
               <svg class="btn-icon" aria-hidden="true"><use href="#icon-linkedin" /></svg>
               <span>LinkedIn</span>
             </a>
-            <a class="btn btn-chip" href="https://velog.io/@dkvlg" target="_blank" rel="noopener">
+            <a class="contact-link" href="https://velog.io/@dkvlg" target="_blank" rel="noopener">
               <svg class="btn-icon" aria-hidden="true"><use href="#icon-blog" /></svg>
               <span>velog.io/@dkvlg</span>
             </a>
@@ -500,21 +529,13 @@
           <div class="closing-pdfs">
             <span class="action-label">PDF resume</span>
             <div class="action-buttons">
-              <a class="btn btn-secondary btn-sm" href="Daehyun-Kim-CV-a4.pdf" download>
-                <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
-                <span>English A4</span>
-              </a>
               <a class="btn btn-secondary btn-sm" href="Daehyun-Kim-CV-letter.pdf" download>
                 <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
-                <span>English Letter</span>
+                <span>English PDF (Letter)</span>
               </a>
               <a class="btn btn-secondary btn-sm" href="Daehyun-Kim-CV-ko-a4.pdf" download>
                 <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
-                <span>Korean A4</span>
-              </a>
-              <a class="btn btn-secondary btn-sm" href="Daehyun-Kim-CV-ko-letter.pdf" download>
-                <svg class="btn-icon" aria-hidden="true"><use href="#icon-download" /></svg>
-                <span>Korean Letter</span>
+                <span>Korean PDF (A4)</span>
               </a>
             </div>
           </div>
@@ -530,33 +551,94 @@
   <script>
     (function () {
       var btn = document.getElementById("theme-toggle");
-      if (!btn) return;
-      var textEl = btn.querySelector(".theme-toggle-text");
-      var iconUse = document.getElementById("theme-icon-use");
-      var darkLabel = btn.getAttribute("data-label-dark") || "Dark";
-      var lightLabel = btn.getAttribute("data-label-light") || "Light";
-      function sync() {
-        var isDark = document.documentElement.dataset.theme === "dark";
-        if (textEl) {
-          textEl.textContent = isDark ? lightLabel : darkLabel;
+      if (btn) {
+        var textEl = btn.querySelector(".theme-toggle-text");
+        var iconUse = document.getElementById("theme-icon-use");
+        var darkLabel = btn.getAttribute("data-label-dark") || "Dark";
+        var lightLabel = btn.getAttribute("data-label-light") || "Light";
+        function sync() {
+          var isDark = document.documentElement.dataset.theme === "dark";
+          if (textEl) textEl.textContent = isDark ? lightLabel : darkLabel;
+          if (iconUse) iconUse.setAttribute("href", isDark ? "#icon-sun" : "#icon-moon");
+          btn.setAttribute("aria-pressed", isDark ? "true" : "false");
         }
-        if (iconUse) {
-          iconUse.setAttribute("href", isDark ? "#icon-sun" : "#icon-moon");
-        }
-        btn.setAttribute("aria-pressed", isDark ? "true" : "false");
-      }
-      sync();
-      btn.addEventListener("click", function () {
-        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        if (next === "dark") {
-          document.documentElement.dataset.theme = "dark";
-        } else {
-          delete document.documentElement.dataset.theme;
-        }
-        try {
-          localStorage.setItem("theme", next);
-        } catch (e) {}
         sync();
+        btn.addEventListener("click", function () {
+          var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          if (next === "dark") {
+            document.documentElement.dataset.theme = "dark";
+          } else {
+            delete document.documentElement.dataset.theme;
+          }
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+          sync();
+        });
+      }
+
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+      var sections = navLinks
+        .map(function (link) { return document.querySelector(link.getAttribute("href")); })
+        .filter(Boolean);
+      function setActive(id) {
+        navLinks.forEach(function (link) {
+          link.classList.toggle("is-active", link.getAttribute("href") === "#" + id);
+        });
+      }
+      if ("IntersectionObserver" in window && sections.length) {
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) setActive(entry.target.id);
+            });
+          },
+          { rootMargin: "-22% 0px -68% 0px" }
+        );
+        sections.forEach(function (sec) { observer.observe(sec); });
+        window.addEventListener("scroll", function () {
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
+            setActive(sections[sections.length - 1].id);
+          }
+        }, { passive: true });
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll(".btn-copy").forEach(function (copyBtn) {
+        var timer = null;
+        copyBtn.addEventListener("click", function () {
+          var addr = copyBtn.getAttribute("data-email") || "";
+          if (!addr) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addr).catch(function () { fallbackCopy(addr); });
+          } else {
+            fallbackCopy(addr);
+          }
+          var txt = copyBtn.querySelector(".btn-copy-text");
+          var useEl = copyBtn.querySelector("use");
+          var copyLabel = copyBtn.getAttribute("data-label-copy") || "Copy";
+          var copiedLabel = copyBtn.getAttribute("data-label-copied") || "Copied";
+          if (txt) txt.textContent = copiedLabel;
+          if (useEl) useEl.setAttribute("href", "#icon-check");
+          copyBtn.classList.add("is-copied");
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function () {
+            if (txt) txt.textContent = copyLabel;
+            if (useEl) useEl.setAttribute("href", "#icon-copy");
+            copyBtn.classList.remove("is-copied");
+          }, 1800);
+        });
       });
     })();
   </script>

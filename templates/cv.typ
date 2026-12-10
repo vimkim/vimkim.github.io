@@ -43,11 +43,7 @@
 } else {
   if is-letter { 0.28em } else { 0.35em }
 }
-#let font-stack = if is-ko {
-  ("Noto Sans CJK KR",)
-} else {
-  ("PT Sans", "Liberation Sans", "Noto Sans CJK KR")
-}
+#let font-stack = ("Pretendard", "Noto Sans CJK KR")
 
 #set document(
   title: doc.page_title,
@@ -91,7 +87,7 @@
     } else if seg.kind == "link" {
       link(seg.url)[#text(fill: accent, underline(offset: 1.5pt, stroke: 0.35pt + link-underline, seg.value))]
     } else if seg.kind == "code" {
-      text(font: "Source Code Pro", size: body-size * 0.88, fill: ink, seg.value)
+      text(font: ("IBM Plex Mono", "Source Code Pro"), size: body-size * 0.86, fill: ink, seg.value)
     } else if seg.kind == "strong" {
       text(weight: "bold", fill: ink, seg.value)
     } else if seg.kind == "emph" {

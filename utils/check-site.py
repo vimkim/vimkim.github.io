@@ -65,13 +65,13 @@ def check_static_artifacts() -> None:
     assert "let theme = 'light';" in served_text, "Expected `let theme = 'light';` in architecture/index.html"
 
     pdf_checks = (
-        ("Daehyun-Kim-CV-a4.pdf", 1, "Daehyun Kim"),
         ("Daehyun-Kim-CV-letter.pdf", 1, "Daehyun Kim"),
         ("Daehyun-Kim-CV.pdf", 1, "Daehyun Kim"),
         ("Daehyun-Kim-CV-ko-a4.pdf", 2, "김대현"),
-        ("Daehyun-Kim-CV-ko-letter.pdf", 2, "김대현"),
         ("Daehyun-Kim-CV-ko.pdf", 2, "김대현"),
     )
+    for obsolete_pdf in ("Daehyun-Kim-CV-a4.pdf", "Daehyun-Kim-CV-ko-letter.pdf"):
+        assert not (REPO_ROOT / obsolete_pdf).exists(), f"Obsolete PDF still present: {obsolete_pdf}"
     for pdf_name, expected_pages, expected_token in pdf_checks:
         pdf_path = REPO_ROOT / pdf_name
         assert pdf_path.is_file() and pdf_path.stat().st_size > 5000, f"Invalid PDF: {pdf_path}"
@@ -150,7 +150,11 @@ def _verify_download_links(page: object, route_label: str) -> None:
     urls: list[str] = page.evaluate(
         "Array.from(document.querySelectorAll('a[download]')).map(a => a.href)"
     )
-    assert len(urls) >= 4, f"Expected >=4 PDF download links on {route_label}, got {len(urls)}"
+    assert len(urls) == 4, f"Expected 4 PDF download links (2 masthead + 2 closing) on {route_label}, got {len(urls)}"
+    basenames = {url.rsplit("/", 1)[-1] for url in urls}
+    assert basenames == {"Daehyun-Kim-CV-letter.pdf", "Daehyun-Kim-CV-ko-a4.pdf"}, (
+        f"Unexpected PDF download targets on {route_label}: {basenames}"
+    )
     for url in urls:
         with urllib.request.urlopen(url) as resp:
             assert resp.status == 200, f"Download URL {url} returned HTTP {resp.status}"
@@ -169,14 +173,20 @@ def _verify_button_affordance(page: object, route_label: str) -> None:
                     radius: parseFloat(s.borderTopLeftRadius) || 0,
                 };
             };
+            const topBar = document.querySelector('.top-bar');
+            const copyBtn = document.querySelector('.btn-copy');
             return {
                 primary: pick('.cv-actions .btn-primary'),
                 secondary: pick('.cv-actions .btn-secondary'),
                 theme: pick('#theme-toggle'),
                 lang: pick('.lang-switch'),
+                copyPresent: Boolean(copyBtn),
+                topBarPosition: topBar ? getComputedStyle(topBar).position : null,
             };
         }"""
     )
+    assert styles.pop("copyPresent") is True, f"Missing .btn-copy on {route_label}"
+    assert styles.pop("topBarPosition") == "sticky", f"Expected .top-bar position: sticky on {route_label}"
     for key, val in styles.items():
         assert val is not None, f"Missing button control {key!r} on {route_label}"
         assert val["borderWidth"] >= 1.0, f"{key} missing visible border on {route_label}"

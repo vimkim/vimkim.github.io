@@ -169,10 +169,10 @@ class LocaleUI(StrictModel):
     theme_dark: str
     theme_light: str
     download_group_label: str
-    download_primary_a4: str
-    download_letter: str
-    download_alt_a4: str
-    download_alt_letter: str
+    download_primary: str
+    download_alt: str
+    copy_email: str
+    copied_email: str
     closing_pdf_label: str
     footer_architecture: str
 
@@ -196,12 +196,11 @@ class LocaleCV(StrictModel):
     interests: str
     skills: list[SkillRow]
     contact_note: str
-    pdf_a4_file: str
-    pdf_letter_file: str
+    pdf_paper: Literal["a4", "us-letter"]
+    pdf_file: str
     pdf_default_file: str
     pdf_expected_pages: int = 1
-    alt_pdf_a4_file: str
-    alt_pdf_letter_file: str
+    alt_pdf_file: str
     links: list[LinkItem]
     ui: LocaleUI
 
