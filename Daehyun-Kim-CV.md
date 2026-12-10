@@ -14,29 +14,29 @@ fontsize: 10pt
 
 ## Summary
 
-Database engineer focused on CUBRID engine development, storage internals, vector search, and systems programming. Recent work includes the OOS epic for out-of-line large-column storage and vector type/operator/function support, with side projects in CLI tooling and AI-assisted development workflows.
+Database engineer focused on CUBRID engine development, storage internals, vector search, and systems programming. Recent work includes the OOS epic for out-of-line large-column storage and vector types, operators, and functions, with side projects in CLI tooling and AI-assisted development workflows.
 
 ## Education
 
-**Korea University** — B.Eng. in Computer Science and Engineering, GPA 4.03 / 4.5 \cvmeta{2019.03--2023.02}\
+**Korea University**, B.Eng. in Computer Science and Engineering, GPA 4.03 / 4.5 \cvmeta{2019.03--2023.02}\
 Coursework: operating systems, algorithms, computer architecture, databases, networks. Programming languages coursework included an interpreter, type checker, and garbage collector.
 
-**McGill University** — B.A. Economics, Minor in Finance, GPA 3.11 / 4.0 \cvmeta{2014.09--2018.08}\
+**McGill University**, B.A. Economics, Minor in Finance, GPA 3.11 / 4.0 \cvmeta{2014.09--2018.08}\
 CS coursework in software systems, computer science, and foundations of programming. Thesis: *Skewness in Individual U.S. Stock Log Returns at Different Investment Horizons*.
 
-**Naver Connect Foundation Boostcamp** — Web/Mobile 8th cohort \cvmeta{2023.06--2023.12}
+**Naver Connect Foundation Boostcamp**, Web and Mobile 8th cohort \cvmeta{2023.06--2023.12}
 
 ## Selected Work
 
 **CUBRID Out-of-line Overflow Storage (OOS)** \cvmeta{CBRD-26357 / CUBRID engine}
 
-- Driving OOS, an engine feature that stores large column values out of line instead of always keeping every column inline in heap records.
+- Lead the OOS epic to store large column values out of line instead of keeping every column inline in heap records.
 - Designed around compact OOS references in heap records to reduce unnecessary I/O and improve heap page density for projection-heavy scans.
 - Worked through MVCC, recovery, HA, and existing overflow-record consistency constraints; maintained \href{https://vimkim.dev/cubrid-oos-vault/}{OOS design notes}.
 
 **CUBRID Vector Type, Operators, and ANN Performance** \cvmeta{CUBVEC / vector search}
 
-- Implemented vector type support and vector-related SQL operators/functions in CUBRID.
+- Implemented vector type support and SQL vector operators and functions in CUBRID.
 - Investigated CUBVEC-99 performance gaps between 20-dimensional and 256-dimensional ANN queries.
 - Applied SIMD/vectorization build options to the usearch distance metric path in CUBVEC-108.
 
@@ -47,7 +47,7 @@ CS coursework in software systems, computer science, and foundations of programm
 
 **patchers** \cvmeta{Side project / Rust / terminal UI}
 
-- \href{https://github.com/vimkim/patchers}{Terminal-based interactive tool} for reviewing and slicing large diff/patch files into smaller, reviewable hunks.
+- \href{https://github.com/vimkim/patchers}{Terminal-based interactive tool} for reviewing and slicing large diff and patch files into smaller, reviewable hunks.
 - Designed around keyboard-driven Git workflows for cleaner commits, review preparation, and patch sharing.
 
 **Markdown to Jira/Confluence** \cvmeta{Side project / Rust / WebAssembly}

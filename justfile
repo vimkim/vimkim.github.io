@@ -1,9 +1,33 @@
 cv := "Daehyun-Kim-CV"
 pdf_flags := "--pdf-engine=xelatex -H cv-pdf.tex"
+host := env_var_or_default("HOST", "0.0.0.0")
+dev2_host := "192.168.4.2"
+port := env_var_or_default("PORT", "8775")
+archify := env_var_or_default("ARCHIFY", "/home/vimkim/.agents/skills/archify")
 
-# Live preview with auto-reload
+[private]
+default:
+    @just --list
+
+# Serve the static site on all interfaces.
 serve:
-    python3 -m http.server 8000
+    python3 -m http.server --bind {{host}} {{port}}
+
+# Serve the static site on the dev2 interface.
+serve-dev2:
+    python3 -m http.server --bind {{dev2_host}} {{port}}
+
+# Verify site, theme toggle, /architecture, and README assets.
+check:
+    uv run --with playwright utils/check-site.py
+
+# Build the Archify /architecture explainer.
+docs:
+    ARCHIFY="{{archify}}" utils/build-docs.sh
+
+# Regenerate README Archify light/dark SVGs.
+readme-diagrams:
+    ARCHIFY="{{archify}}" utils/build-readme-diagrams.sh
 
 # Regenerate all downloadable one-page PDF CVs.
 pdf:

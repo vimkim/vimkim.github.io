@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "vimkim.dev build and serving workflow",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "output": "assets/readme/how-it-works.html",
+    "repository": {
+      "url": "https://github.com/vimkim/vimkim.github.io",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "254094b61b572dfc65358c2c3785777c9cdffee7"
+    },
+    "legend": {
+      "entries": {
+        "frontend": { "label": "Web assets" },
+        "database": { "label": "CV source & PDFs" },
+        "backend": { "label": "Build runner" },
+        "messagebus": { "label": "Local server" },
+        "cloud": { "label": "Static hosting" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "web", "label": "Web CV & Hosting" },
+    { "id": "runner", "label": "Task Runner" },
+    { "id": "pdf", "label": "CV PDF Pipeline" }
+  ],
+  "phases": [
+    { "id": "edit", "label": "Author", "fromCol": 0, "toCol": 1 },
+    { "id": "compile", "label": "Build & preview", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "host", "label": "Deliver", "fromCol": 4, "toCol": 4 }
+  ],
+  "mainPath": ["web_src", "just_cli", "local_srv", "gh_pages"],
+  "nodes": [
+    {
+      "id": "web_src",
+      "lane": "web",
+      "col": 0,
+      "type": "frontend",
+      "label": "Web CV source",
+      "sublabel": "index.html + style.css",
+      "sources": [
+        { "path": "index.html", "line": 1, "end_line": 40 },
+        { "path": "style.css", "line": 1, "end_line": 30 }
+      ]
+    },
+    {
+      "id": "cv_src",
+      "lane": "pdf",
+      "col": 0,
+      "type": "database",
+      "label": "CV Markdown",
+      "sublabel": "Daehyun-Kim-CV.md + tex",
+      "sources": [
+        { "path": "Daehyun-Kim-CV.md", "line": 1, "end_line": 20 },
+        { "path": "cv-pdf.tex", "line": 1, "end_line": 35 }
+      ]
+    },
+    {
+      "id": "just_cli",
+      "lane": "runner",
+      "col": 1,
+      "type": "backend",
+      "label": "just recipes",
+      "sublabel": "just --choose entry",
+      "sources": [
+        { "path": "justfile", "line": 1, "end_line": 20 }
+      ]
+    },
+    {
+      "id": "local_srv",
+      "lane": "web",
+      "col": 2,
+      "type": "messagebus",
+      "label": "HTTP preview",
+      "sublabel": "just serve / serve-dev2",
+      "sources": [
+        { "path": "justfile", "line": 4, "end_line": 6 }
+      ]
+    },
+    {
+      "id": "pandoc",
+      "lane": "pdf",
+      "col": 2,
+      "type": "backend",
+      "label": "Pandoc + XeLaTeX",
+      "sublabel": "just pdf",
+      "sources": [
+        { "path": "justfile", "line": 8, "end_line": 20 }
+      ]
+    },
+    {
+      "id": "pdf_out",
+      "lane": "pdf",
+      "col": 3,
+      "type": "database",
+      "label": "One-page PDFs",
+      "sublabel": "A4, Letter, default",
+      "sources": [
+        { "path": "justfile", "line": 9, "end_line": 12 }
+      ]
+    },
+    {
+      "id": "gh_pages",
+      "lane": "web",
+      "col": 4,
+      "type": "cloud",
+      "label": "vimkim.dev",
+      "sublabel": "GitHub Pages + CNAME",
+      "sources": [
+        { "path": "CNAME", "line": 1 }
+      ]
+    }
+  ],
+  "edges": [
+    { "id": "web-to-just", "from": "web_src", "to": "just_cli", "variant": "default" },
+    { "id": "cv-to-just", "from": "cv_src", "to": "just_cli", "variant": "default" },
+    { "id": "just-to-srv", "from": "just_cli", "to": "local_srv", "label": "serve", "variant": "emphasis" },
+    { "id": "just-to-pandoc", "from": "just_cli", "to": "pandoc", "label": "pdf", "variant": "default" },
+    { "id": "pandoc-to-pdf", "from": "pandoc", "to": "pdf_out", "label": "A4 + Letter", "variant": "emphasis" },
+    { "id": "srv-to-pages", "from": "local_srv", "to": "gh_pages", "label": "static files", "variant": "emphasis" },
+    { "id": "pdf-to-pages", "from": "pdf_out", "to": "gh_pages", "label": "download links", "variant": "dashed" }
+  ]
+}

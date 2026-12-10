@@ -13,6 +13,13 @@
   <meta property="og:image" content="https://vimkim.dev/images/bio-photo.jpg" />
   <link rel="canonical" href="https://vimkim.dev/" />
   <link rel="icon" href="images/favicon.ico" />
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -42,12 +49,13 @@
       <a href="#education">Education</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark</button>
     </nav>
 
     <div class="masthead">
       <img class="avatar" src="images/vim.svg" alt="Daehyun Kim" />
       <div class="intro">
-        <p class="eyebrow">CV / Resume</p>
+        <p class="eyebrow">CV and resume</p>
         <h1>Daehyun Kim</h1>
         <p class="headline">CUBRID database engineer focused on storage-engine internals, vector search, and systems programming.</p>
         <div class="contact-strip" aria-label="Contact links">
@@ -73,44 +81,43 @@
       <div class="section-body">
         <p class="lead">
           I work on CUBRID database engine features across storage, SQL semantics, vector search, and performance.
-          My recent work includes the OOS epic for out-of-line large-column storage and vector type/operator/function
-          support, with side projects in CLI tooling and AI-assisted development workflows.
+          My recent work includes the OOS epic for out-of-line large-column storage and vector types, operators, and
+          functions, alongside CLI tooling and AI-assisted development workflows.
         </p>
-        <div class="highlight-grid">
-          <div class="highlight">
-            <span class="metric">B.Eng.</span>
-            <span>Computer Science and Engineering, Korea University</span>
+        <dl class="summary-facts">
+          <div class="fact-row">
+            <dt>Role</dt>
+            <dd>Database engine engineer at CUBRID</dd>
           </div>
-          <div class="highlight">
-            <span class="metric">B.A.</span>
-            <span>Economics, McGill University; minor in Finance</span>
+          <div class="fact-row">
+            <dt>Degrees</dt>
+            <dd>B.Eng. Computer Science (Korea University) and B.A. Economics (McGill University)</dd>
           </div>
-          <div class="highlight">
-            <span class="metric">Focus</span>
-            <span>CUBRID engine development, storage internals, vector search</span>
+          <div class="fact-row">
+            <dt>Focus</dt>
+            <dd>Storage-engine internals, MVCC and recovery, vector search</dd>
           </div>
-          <div class="highlight">
-            <span class="metric">Builds</span>
-            <span>OOS storage, vector SQL support, profiling-driven performance fixes</span>
+          <div class="fact-row">
+            <dt>Recent work</dt>
+            <dd>Out-of-line overflow storage (OOS) and ANN SIMD distance tuning</dd>
           </div>
-        </div>
+        </dl>
       </div>
     </section>
 
     <section id="work" class="section-grid">
       <div class="section-label">
-        <h2>Selected Work</h2>
+        <h2>Selected work</h2>
       </div>
       <div class="section-body timeline">
         <article class="entry">
           <div class="entry-heading">
-            <h3>CUBRID Out-of-line Overflow Storage</h3>
+            <h3>CUBRID out-of-line overflow storage</h3>
             <span class="period">CBRD-26357 &middot; CUBRID database engine</span>
           </div>
           <p>
-            Driving the OOS epic to store large column values out of line instead of always keeping every column
-            inline in heap records, reducing unnecessary I/O and improving heap page density for projection-heavy
-            scans.
+            I lead the OOS epic in CUBRID to store large column values outside inline heap records. Keeping large
+            values out of line cuts unnecessary I/O and increases heap page density for projection-heavy scans.
           </p>
           <ul>
             <li>Designed around heap records holding compact OOS references while large values live in a separate OOS area.</li>
@@ -121,27 +128,27 @@
 
         <article class="entry">
           <div class="entry-heading">
-            <h3>CUBRID Vector Type, Operators, and ANN Performance</h3>
+            <h3>CUBRID vector type, operators, and ANN performance</h3>
             <span class="period">CUBVEC &middot; vector search</span>
           </div>
           <p>
-            Implemented vector type support and vector-related SQL operators/functions in CUBRID, then worked on
-            ANN benchmark performance as vector dimensionality increased.
+            I implemented vector type support and SQL vector operators and functions in CUBRID, then investigated ANN
+            benchmark performance as vector dimensionality increased.
           </p>
           <ul>
-            <li>Added database-facing vector semantics: type handling plus vector operators/functions for SQL use.</li>
+            <li>Added database-facing vector semantics: type handling plus vector operators and functions for SQL use.</li>
             <li>Investigated CUBVEC-99 performance gaps between 20-dimensional and 256-dimensional ANN queries.</li>
-            <li>Applied SIMD/vectorization build options to the usearch distance metric path in CUBVEC-108.</li>
+            <li>Applied SIMD and vectorization build options to the usearch distance metric path in CUBVEC-108.</li>
           </ul>
         </article>
 
         <article class="entry">
           <div class="entry-heading">
-            <h3>CUBRID Development Tooling</h3>
-            <span class="period">Side projects &middot; Rust / Shell / AI automation</span>
+            <h3>CUBRID development tooling</h3>
+            <span class="period">Side projects &middot; Rust, Shell, AI automation</span>
           </div>
           <p>
-            Built supporting tools around day-to-day CUBRID development: code navigation, test triage, JIRA/CI
+            I build supporting tools for daily CUBRID development across code navigation, test triage, JIRA and CI
             automation, OOS knowledge search, and operational utilities.
           </p>
           <ul>
@@ -153,22 +160,21 @@
         <article class="entry">
           <div class="entry-heading">
             <h3><a href="https://github.com/vimkim/patchers" target="_blank" rel="noopener">patchers</a></h3>
-            <span class="period">Side project &middot; Rust / terminal UI</span>
+            <span class="period">Side project &middot; Rust, terminal UI</span>
           </div>
           <p>
-            Terminal-based interactive tool for reviewing and slicing large diff/patch files into smaller,
-            reviewable hunks for cleaner commits and patch sharing.
+            Terminal-based interactive tool that slices large diff and patch files into smaller hunks for cleaner
+            commits and patch review.
           </p>
         </article>
 
         <article class="entry">
           <div class="entry-heading">
-            <h3><a href="https://vimkim.dev/markdown-to-jira-confluence-online/">Markdown to Jira/Confluence</a></h3>
-            <span class="period">Side project &middot; Rust / WebAssembly</span>
+            <h3><a href="https://vimkim.dev/markdown-to-jira-confluence-online/">Markdown to Jira and Confluence</a></h3>
+            <span class="period">Side project &middot; Rust, WebAssembly</span>
           </div>
           <p>
-            Browser-based utility for converting Markdown into Jira/Confluence-friendly markup, aimed at reducing
-            friction when moving technical notes into team documentation systems.
+            Browser converter compiled to WebAssembly that turns Markdown into Jira and Confluence markup locally.
           </p>
         </article>
       </div>
@@ -208,7 +214,7 @@
             <h3>Naver Connect Foundation Boostcamp</h3>
             <span class="period">2023.06 &ndash; 2023.12</span>
           </div>
-          <p class="meta">Web/Mobile 8th cohort</p>
+          <p class="meta">Web and Mobile 8th cohort</p>
         </article>
 
         <article class="entry">
@@ -292,7 +298,32 @@
   </main>
 
   <footer>
-    <p>vimkim.dev</p>
+    <p>vimkim.dev &middot; <a href="architecture/">Architecture</a></p>
   </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      function sync() {
+        var isDark = document.documentElement.dataset.theme === "dark";
+        btn.textContent = isDark ? "Light" : "Dark";
+        btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      }
+      sync();
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        if (next === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        } else {
+          delete document.documentElement.dataset.theme;
+        }
+        try {
+          localStorage.setItem("theme", next);
+        } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
 </body>
 </html>
