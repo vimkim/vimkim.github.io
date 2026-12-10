@@ -15,7 +15,7 @@ serve:
 serve-dev2:
     python3 -m http.server --bind {{dev2_host}} {{port}}
 
-# Build bilingual HTML pages and Typst one-page PDFs from data/cv.yaml.
+# Build bilingual HTML pages and Typst PDFs from data/cv.yaml.
 build:
     uv run cv-build
 
@@ -23,7 +23,7 @@ build:
 web:
     uv run cv-build --web-only
 
-# Compile all English and Korean A4/Letter Typst PDFs.
+# Compile English US Letter and Korean A4 Typst PDFs.
 pdf:
     uv run cv-build --pdf-only
 

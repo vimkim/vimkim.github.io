@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="hero-light-title hero-light-desc">
   <title id="hero-light-title">vimkim.dev bilingual CV site and Typst PDF pipeline</title>
-  <desc id="hero-light-desc">Editorial hero banner showing vimkim.dev bilingual web CV and Typst one-page PDF build targets.</desc>
-  <rect x="1" y="1" width="1198" height="238" rx="10" fill="#ffffff" stroke="#dce3ec" stroke-width="1" />
-  <rect x="44" y="48" width="5" height="144" rx="2" fill="#1e3a5f" />
+  <desc id="hero-light-desc">Editorial hero banner showing vimkim.dev bilingual web CV and Typst PDF build targets.</desc>
+  <rect x="1" y="1" width="1198" height="238" rx="10" fill="#ffffff" stroke="#e4e9f0" stroke-width="1" />
+  <rect x="44" y="48" width="5" height="144" rx="2" fill="#1b3b6f" />
   <text x="68" y="74" fill="#586679" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="600" letter-spacing="1.2">BILINGUAL CV MONOGRAPH</text>
   <text x="68" y="132" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="700">vimkim.dev</text>
   <text x="68" y="176" fill="#2d3a4b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="400">Single-source EN/KO web CV and Typst PDF pipeline.</text>
 
-  <rect x="618" y="34" width="534" height="172" rx="6" fill="#f3f5f8" stroke="#dce3ec" stroke-width="1" />
-  <text x="644" y="70" fill="#1e3a5f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18" font-weight="600">$ just build</text>
-  <text x="802" y="70" fill="#586679" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18"># uv + jinja2 + typst</text>
-  <text x="644" y="98" fill="#2d3a4b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="17">data/cv.yaml -&gt; /, /ko/, A4 &amp; Letter PDFs</text>
-  <line x1="644" y1="120" x2="1126" y2="120" stroke="#dce3ec" stroke-width="1" />
-  <text x="644" y="152" fill="#1e3a5f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18" font-weight="600">$ just check</text>
-  <text x="802" y="152" fill="#586679" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18"># playwright + pypdf</text>
-  <text x="644" y="180" fill="#2d3a4b" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="17">light default, EN/KO routes, 1-page PDFs</text>
+  <rect x="618" y="34" width="534" height="172" rx="6" fill="#f4f6f9" stroke="#e4e9f0" stroke-width="1" />
+  <text x="644" y="70" fill="#1b3b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18" font-weight="600">$ just build</text>
+  <text x="802" y="70" fill="#5c6a7d" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18"># uv + jinja2 + typst</text>
+  <text x="644" y="98" fill="#2c3849" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="17">data/cv.yaml -&gt; /, /ko/, EN Letter &amp; KO A4</text>
+  <line x1="644" y1="120" x2="1126" y2="120" stroke="#e4e9f0" stroke-width="1" />
+  <text x="644" y="152" fill="#1b3b6f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18" font-weight="600">$ just check</text>
+  <text x="802" y="152" fill="#5c6a7d" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18"># playwright + pypdf</text>
+  <text x="644" y="180" fill="#2c3849" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="17">light default, EN/KO routes, 1p/2p PDFs</text>
 </svg>

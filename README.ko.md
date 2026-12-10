@@ -67,3 +67,5 @@ just readme-diagrams
 ```
 
 `just check`는 브라우저가 다크 모드를 선호하더라도 `/`, `/ko/`, `/architecture/`가 라이트 테마로 열리는지 확인합니다. 또한 다크 모드 토글이 새로고침과 언어 전환 후에도 유지되는지, `390px` 모바일 너비에서 가로 스크롤이 없는지, 영문 PDF가 1페이지이고 국문 PDF가 2페이지인지, README 에셋 정합성이 맞는지 함께 검사합니다.
+
+로컬 Typst PDF 빌드(`just pdf` / `just build`)는 로컬에 설치된 `Pretendard`와 `IBM Plex Mono` 폰트를 사용하며, 해당 폰트가 없는 환경에서는 `Noto Sans CJK KR`과 `Source Code Pro`로 자동 폴백됩니다.

@@ -67,3 +67,5 @@ just readme-diagrams
 ```
 
 `just check` verifies that `/` and `/ko/` and `/architecture/` open in light theme even when the browser prefers dark mode, confirms the dark toggle persists across reloads and language switches, checks `390px` mobile width for horizontal overflow, verifies English PDFs stay one page and Korean PDFs stay two pages, and validates README asset parity.
+
+Local Typst PDF builds (`just pdf` / `just build`) use locally installed `Pretendard` and `IBM Plex Mono` fonts (falling back to `Noto Sans CJK KR` and `Source Code Pro` when absent).
