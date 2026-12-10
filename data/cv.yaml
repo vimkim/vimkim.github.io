@@ -14,6 +14,7 @@ en:
   pdf_a4_file: "Daehyun-Kim-CV-a4.pdf"
   pdf_letter_file: "Daehyun-Kim-CV-letter.pdf"
   pdf_default_file: "Daehyun-Kim-CV.pdf"
+  pdf_expected_pages: 1
   alt_pdf_a4_file: "Daehyun-Kim-CV-ko-a4.pdf"
   alt_pdf_letter_file: "Daehyun-Kim-CV-ko-letter.pdf"
   links:
@@ -31,7 +32,7 @@ en:
       url: "https://www.linkedin.com/in/daehyun-kim-519419107/"
       icon: "linkedin"
     - label: "velog.io/@dkvlg"
-      pdf_label: "Technical blog"
+      pdf_label: "velog.io/@dkvlg"
       url: "https://velog.io/@dkvlg"
       icon: "blog"
   ui:
@@ -60,7 +61,7 @@ en:
     download_alt_letter: "Korean Letter"
     closing_pdf_label: "PDF resume"
     footer_architecture: "Architecture"
-  summary_lead: "Database engine engineer at CUBRID since May 2024 with 204 merged public pull requests across CUBRID repositories and 184 resolved public CBRD tickets. My work centers on out-of-row storage architecture, WAL crash durability, buffer-pool concurrency, vector search, and Rust and C++ developer tooling."
+  summary_lead: "Database engine engineer at CUBRID since May 2024 with **204 merged public pull requests** across CUBRID repositories and **184 resolved public CBRD tickets**. My work centers on out-of-row storage architecture, WAL crash durability, buffer-pool concurrency, vector search, and Rust/C++ terminal tooling for deterministic engineering workflows."
   summary_facts:
     - label: "Role"
       value: "Database Engine Engineer at CUBRID (2024.05 - Present)"
@@ -74,7 +75,7 @@ en:
     - company: "CUBRID"
       role: "Database Engine Engineer"
       period: "2024.05 - Present"
-      summary: "Design, implement, and verify core engine features in C and C++ across storage management, transaction recovery, concurrency control, vector execution, and compiler build tooling."
+      summary: "Design, implement, and verify core engine features in C and C++ across storage management, transaction recovery, concurrency control, vector execution, and build/test tooling."
       tracks:
         - meta_code: "CBRD-26357"
           meta_sub: "Storage engine"
@@ -82,53 +83,51 @@ en:
           title: "Out-of-row overflow storage (OOS)"
           summary: "Led the OOS architecture separating large variable-length columns from inline 16 KB heap pages to raise row density and avoid unnecessary I/O on projection scans."
           bullets:
-            - "Designed and merged OOS into `develop` ([CUBRID/cubrid#7990](https://github.com/CUBRID/cubrid/pull/7990), 183 files) with 24-byte inline stubs, 3-tier `OOS_BESTSPACE_CACHE`, WAL recovery, HA replication, TDE encryption, and DDL `STORAGE` clauses."
-            - "Replaced reversible chain deletes with ADR-0008 postpone-only reclamation ([CUBRID/cubrid#8434](https://github.com/CUBRID/cubrid/pull/8434)) and unmodified `UPDATE` chain reuse ([CUBRID/cubrid#8559](https://github.com/CUBRID/cubrid/pull/8559), [#8956](https://github.com/CUBRID/cubrid/pull/8956)), cutting 8 KB `UPDATE` CPU instructions to `0.15x` (I/O) and `0.28x` (warm) while verifying 3 safety invariants and liveness in TLA+."
-            - "Eliminated per-row DML heap allocations via per-thread scratch ([CUBRID/cubrid#9033](https://github.com/CUBRID/cubrid/pull/9033), `-4.60%` CPU instructions on OOS `UPDATE`) and shrank reader stack frames from `16.8 KB` to `128-336 B` ([CUBRID/cubrid#8299](https://github.com/CUBRID/cubrid/pull/8299), `+9.64%` wide-scan instructions)."
-            - "Published architecture notes and talks at [CUBRID OOS Vault](https://vimkim.dev/cubrid-oos-vault/) and [OOS Storage Slides](https://vimkim.dev/cubool-slides/)."
+            - "Designed and merged OOS into `develop` ([CUBRID/cubrid#7990](https://github.com/CUBRID/cubrid/pull/7990), **183 files**) with 24-byte inline stubs, 3-tier `OOS_BESTSPACE_CACHE`, WAL recovery, HA replication, TDE encryption, and DDL `STORAGE` clauses."
+            - "Replaced reversible chain deletes with ADR-0008 postpone-only reclamation ([CUBRID/cubrid#8434](https://github.com/CUBRID/cubrid/pull/8434)) and unmodified `UPDATE` chain reuse ([CUBRID/cubrid#8559](https://github.com/CUBRID/cubrid/pull/8559), [#8956](https://github.com/CUBRID/cubrid/pull/8956)), cutting 8 KB `UPDATE` CPU instructions to **0.15x** (I/O) / **0.28x** (warm) while verifying 3 safety invariants and liveness in TLA+."
+            - "Eliminated per-row DML heap allocations via per-thread scratch ([CUBRID/cubrid#9033](https://github.com/CUBRID/cubrid/pull/9033), **-4.60%** OOS `UPDATE` CPU), shrank reader stack frames from 16.8 KB to 128–336 B ([CUBRID/cubrid#8299](https://github.com/CUBRID/cubrid/pull/8299), **+9.64%** wide scan), and batched partitioned `loaddb -C` inserts via `locator_multi_insert_force()` ([CUBRID/cubrid#8839](https://github.com/CUBRID/cubrid/pull/8839), **1.5–1.9x** faster on 200K-row 4-partition loads, 4.19s → 2.18s)."
+            - "Published architecture notes and talk slides at [CUBRID OOS Vault](https://vimkim.dev/cubrid-oos-vault/) and [OOS Storage Slides](https://vimkim.dev/cubool-slides/)."
           pdf_bullets:
-            - "Led and merged OOS into `develop` ([CBRD-26357](https://jira.cubrid.org/browse/CBRD-26357), [#7990](https://github.com/CUBRID/cubrid/pull/7990), 183 files) with 24 B inline stubs, 3-tier space cache, WAL/HA, and TDE."
-            - "Built postpone-only reclaim ([#8434](https://github.com/CUBRID/cubrid/pull/8434)) and `UPDATE` chain reuse ([#8559](https://github.com/CUBRID/cubrid/pull/8559), `0.15x-0.28x` CPU instructions), verified with TLA+."
-            - "Removed per-row DML heap allocations ([#9033](https://github.com/CUBRID/cubrid/pull/9033), `-4.60%` CPU) and cut reader stack frames from `16.8 KB` to `336 B` ([#8299](https://github.com/CUBRID/cubrid/pull/8299), `+9.64%` scan)."
+            - "Led and merged OOS into `develop` ([CBRD-26357](https://jira.cubrid.org/browse/CBRD-26357), [#7990](https://github.com/CUBRID/cubrid/pull/7990), **183 files**): 24 B inline stubs, 3-tier space cache, WAL/HA, TDE, and DDL `STORAGE`."
+            - "Built postpone-only reclaim ([#8434](https://github.com/CUBRID/cubrid/pull/8434)) and `UPDATE` chain reuse ([#8559](https://github.com/CUBRID/cubrid/pull/8559), **0.15x–0.28x** 8 KB `UPDATE` CPU), verified with TLA+."
+            - "Cut DML heap allocations ([#9033](https://github.com/CUBRID/cubrid/pull/9033), **-4.60%** CPU), shrank reader stack frames 16.8 KB → 336 B ([#8299](https://github.com/CUBRID/cubrid/pull/8299), **+9.64%** scan), and batched partitioned `loaddb -C` ([#8839](https://github.com/CUBRID/cubrid/pull/8839), **1.5–1.9x**)."
         - meta_code: "WAL / PGBUF"
           meta_sub: "Durability & concurrency"
           meta_is_code: true
           title: "WAL crash durability, checkpoints, and page-buffer concurrency"
-          summary: "Root-caused and resolved commit-loss, disabled-DWB checkpoint sync, and buffer-pool latch starvation bugs under crash and multi-session load."
+          summary: "Root-caused and resolved commit-loss, redundant flush, disabled-DWB checkpoint sync, and buffer-pool latch starvation bugs under crash and multi-session load."
           bullets:
-            - "Fixed a `logpb_flush_pages()` boundary condition ([CBRD-28065](https://jira.cubrid.org/browse/CBRD-28065), [CUBRID/cubrid#8642](https://github.com/CUBRID/cubrid/pull/8642)), eliminating `20/20` lost acknowledged commits under `SIGKILL` crash tests with unchanged `fsync`/commit rate."
-            - "Restored direct permanent-volume `fsync` on checkpoints when `double_write_buffer_size=0` ([CBRD-27093](https://jira.cubrid.org/browse/CBRD-27093), [CUBRID/cubrid#7521](https://github.com/CUBRID/cubrid/pull/7521)), verified `0 -> 4` base-volume `fsync` calls via `strace` and backported across `10.2` through `11.4`."
-            - "Eliminated buffer-pool LRU frame leaks from refused conditional latches ([CBRD-28379](https://jira.cubrid.org/browse/CBRD-28379), [CUBRID/cubrid#8753](https://github.com/CUBRID/cubrid/pull/8753), `57-167 -> 0` stranded frames out of `1,024`) and broke a 300s vacuum-vs-insert latch cycle ([CUBRID/cubrid#8350](https://github.com/CUBRID/cubrid/pull/8350))."
+            - "Fixed `logpb_flush_pages()` boundary condition ([CBRD-28065](https://jira.cubrid.org/browse/CBRD-28065), [CUBRID/cubrid#8642](https://github.com/CUBRID/cubrid/pull/8642)), eliminating **20/20** lost acknowledged commits under `SIGKILL` crash tests with unchanged `fsync`/commit rate, and removed redundant synchronous `fdatasync` calls on postpone commits ([CBRD-28046](https://jira.cubrid.org/browse/CBRD-28046), recovering a **+65%** single-row OOS `UPDATE` latency regression)."
+            - "Restored direct permanent-volume `fsync` on checkpoints when `double_write_buffer_size=0` ([CBRD-27093](https://jira.cubrid.org/browse/CBRD-27093), [CUBRID/cubrid#7521](https://github.com/CUBRID/cubrid/pull/7521), verified 0 → 4 base-volume `fsync` calls via `strace`) and backported across `10.2` through `11.4`."
+            - "Eliminated buffer-pool LRU frame leaks from refused conditional latches ([CBRD-28379](https://jira.cubrid.org/browse/CBRD-28379), [CUBRID/cubrid#8753](https://github.com/CUBRID/cubrid/pull/8753), 57–167 → **0** stranded frames out of 1,024) and broke a 300s vacuum-vs-insert page-latch deadlock ([CUBRID/cubrid#8350](https://github.com/CUBRID/cubrid/pull/8350))."
             - "Documented page-buffer internals at [CUBRID Code Analysis](https://vimkim.dev/cubrid-code-analysis/)."
           pdf_bullets:
-            - "Fixed WAL commit flush boundary ([CBRD-28065](https://jira.cubrid.org/browse/CBRD-28065), [#8642](https://github.com/CUBRID/cubrid/pull/8642)), cutting `SIGKILL` lost commits from `20/20` to `0/20`."
-            - "Restored DWB-disabled checkpoint `fsync` ([#7521](https://github.com/CUBRID/cubrid/pull/7521), `0 -> 4` via `strace`, 4 release backports) and fixed conditional-latch LRU frame leaks ([#8753](https://github.com/CUBRID/cubrid/pull/8753), `57-167 -> 0`)."
-        - meta_code: "Vector / Core"
-          meta_sub: "Search & layout"
+            - "Fixed WAL commit flush boundary ([CBRD-28065](https://jira.cubrid.org/browse/CBRD-28065), [#8642](https://github.com/CUBRID/cubrid/pull/8642), **20/20 → 0/20** `SIGKILL` lost commits) and removed duplicate postpone-commit `fdatasync` ([CBRD-28046](https://jira.cubrid.org/browse/CBRD-28046), recovering **+65%** latency)."
+            - "Restored DWB-off checkpoint `fsync` ([#7521](https://github.com/CUBRID/cubrid/pull/7521), 4 release backports), fixed conditional-latch LRU frame leaks ([#8753](https://github.com/CUBRID/cubrid/pull/8753), 57–167 → **0**), and broke a 300s vacuum-insert latch cycle ([#8350](https://github.com/CUBRID/cubrid/pull/8350))."
+        - meta_code: "Vector / SIMD"
+          meta_sub: "Search & kernels"
           meta_is_code: true
-          title: "Vector search, SIMD kernels, and core value memory layout"
-          summary: "Implemented vector storage, SQL distance operators, HNSW index DDL, AVX2 vectorization, and `DB_VALUE` footprint reductions."
+          title: "Vector search engine and SIMD acceleration"
+          summary: "Implemented native vector storage, SQL distance operators, HNSW index DDL, and targeted AVX2 vectorization."
           bullets:
-            - "Built `DB_TYPE_VECTOR`, SQL distance functions, infix operators (`<->`, `<c>`, `<#>`), and `CREATE VECTOR INDEX` DDL ([CUBRID/cubrid#5693](https://github.com/CUBRID/cubrid/pull/5693), [#5999](https://github.com/CUBRID/cubrid/pull/5999), [#6168](https://github.com/CUBRID/cubrid/pull/6168), [#6208](https://github.com/CUBRID/cubrid/pull/6208)), then rewrote storage to contiguous `DB_VECTOR_FLOAT` ([#6117](https://github.com/CUBRID/cubrid/pull/6117))."
-            - "Profiled `usearch` `metric_cos_gt` at `>69%` of `perf` CPU samples and enabled per-target AVX2 SIMD vectorization ([CUBRID/cubrid#6350](https://github.com/CUBRID/cubrid/pull/6350), verified via `objdump`), alongside `ann-benchmarks` harness fixes ([CUBRID/ann-benchmarks#4](https://github.com/CUBRID/ann-benchmarks/pull/4))."
-            - "Reordered the `DB_CHAR` union ([CBRD-26026](https://jira.cubrid.org/browse/CBRD-26026), [CUBRID/cubrid#6190](https://github.com/CUBRID/cubrid/pull/6190)) to shrink `sizeof(DB_VALUE)` from `72 B` to `64 B` engine-wide."
+            - "Built `DB_TYPE_VECTOR`, SQL distance functions, infix operators (`<->`, `<c>`, `<#>`), and `CREATE VECTOR INDEX` DDL ([CUBRID/cubrid#5693](https://github.com/CUBRID/cubrid/pull/5693), [#5999](https://github.com/CUBRID/cubrid/pull/5999), [#6168](https://github.com/CUBRID/cubrid/pull/6168), [#6208](https://github.com/CUBRID/cubrid/pull/6208)), then rewrote internal storage to contiguous `DB_VECTOR_FLOAT` ([#6117](https://github.com/CUBRID/cubrid/pull/6117))."
+            - "Profiled `usearch` `metric_cos_gt` at **>69%** of `perf` CPU samples and enabled per-target AVX2 SIMD vectorization ([CUBRID/cubrid#6350](https://github.com/CUBRID/cubrid/pull/6350), verified via `objdump`), alongside `ann-benchmarks` throughput fixes ([CUBRID/ann-benchmarks#4](https://github.com/CUBRID/ann-benchmarks/pull/4))."
           pdf_bullets:
-            - "Implemented `DB_VECTOR_FLOAT` storage, SQL distance operators, `CREATE VECTOR INDEX`, and `usearch` AVX2 SIMD flags ([#6117](https://github.com/CUBRID/cubrid/pull/6117), [#6350](https://github.com/CUBRID/cubrid/pull/6350), `ann-benchmarks#4`)."
-            - "Shrank `sizeof(DB_VALUE)` from `72 B` to `64 B` across the engine by reordering `DB_CHAR` union members ([#6190](https://github.com/CUBRID/cubrid/pull/6190))."
-        - meta_code: "Build / Perf"
-          meta_sub: "Toolchains & loading"
+            - "Implemented `DB_VECTOR_FLOAT` storage, SQL distance operators, `CREATE VECTOR INDEX`, and `usearch` AVX2 SIMD acceleration ([#6117](https://github.com/CUBRID/cubrid/pull/6117), [#6350](https://github.com/CUBRID/cubrid/pull/6350), `ann-benchmarks#4`)."
+        - meta_code: "Build / Test"
+          meta_sub: "Toolchains & CI"
           meta_is_code: true
-          title: "Partition batch loading and modern C/C++ build tooling"
-          summary: "Improved bulk partition loading throughput and brought Clang, CMake presets, and Git worktree support to the engine build."
+          title: "C/C++ build system and test infrastructure modernization"
+          summary: "Modernized compiler support, local developer workflows, and server-booting automated test coverage across the engine."
           include_in_pdf: false
           bullets:
-            - "Batched server-side partitioned `loaddb -C` inserts with `locator_multi_insert_force()` ([CUBRID/cubrid#8839](https://github.com/CUBRID/cubrid/pull/8839)), speeding up 200K-row 4-partition loads by `1.5-1.9x` (`4.19s -> 2.18s`)."
-            - "Added Clang 14/17 and GCC 11/14 build support ([#6189](https://github.com/CUBRID/cubrid/pull/6189)), `CMakePresets.json` ([#5311](https://github.com/CUBRID/cubrid/pull/5311)), Git worktree builds ([#5275](https://github.com/CUBRID/cubrid/pull/5275)), and expanded OOS CTest coverage to 80+ suites."
+            - "Added Clang 14/17 and GCC 11/14 build support ([CUBRID/cubrid#6189](https://github.com/CUBRID/cubrid/pull/6189)), `CMakePresets.json` with Ninja and `compile_commands.json` ([#5311](https://github.com/CUBRID/cubrid/pull/5311)), and Git worktree build support ([#5275](https://github.com/CUBRID/cubrid/pull/5275))."
+            - "Built standalone server-booting OOS GoogleTest fixtures and expanded OOS CTest coverage to **80+** suites across storage, recovery, and concurrency invariants."
     - company: "Eighth United States Army, USAG Daegu (KATUSA)"
       role: "Sergeant, Senior KATUSA"
       period: "2020.06 - 2021.12"
       summary: "Served as Senior KATUSA at U.S. Army Garrison Daegu, acting as the primary liaison between ROK Army KATUSA personnel and U.S. Army command in a bilingual English-Korean environment."
-      pdf_summary: "Liaison between KATUSA personnel and U.S. Army command in bilingual operations (completed mandatory military service)."
+      pdf_summary: "Primary liaison between ROK Army KATUSA personnel and U.S. Army command in bilingual operations (completed mandatory military service)."
       tracks: []
   projects:
     - meta_code: "Systems / CLI"
@@ -145,44 +144,44 @@ en:
       summary: "Read-only SQLite on-disk storage inspector with a local Page Atlas web UI mapping physical pages, B-tree roles, overflow chains, and cell byte ranges."
       pdf_summary: "Read-only SQLite physical page inspector mapping B-trees, overflow chains, and cell byte offsets."
       include_in_pdf: true
-    - meta_code: "SQL Tooling"
-      meta_sub: "Python, Rust, Lua"
+    - meta_code: "Agent Tooling"
+      meta_sub: "Python, Rust, Go"
+      title: "Herdr & Coding-Agent Terminal Suite"
+      title_url: "https://github.com/vimkim/herdr-commander"
+      summary: "Event-driven multi-agent orchestration and interactive terminal tools built around the Herdr multiplexer and deterministic SQLite task ledgers."
+      pdf_summary: "Event-driven Herdr orchestrator (`herdr-commander`), `herdr-next-to-current`, Rust SQLite WAL ledger (`work-tracker`), and agent TUIs (`pathfinder-tui`, `grill-tui`)."
+      include_in_pdf: true
+      bullets:
+        - "[herdr-commander](https://github.com/vimkim/herdr-commander) (event-driven Unix-socket multi-agent orchestrator for Herdr) and [herdr-next-to-current](https://github.com/vimkim/herdr-next-to-current) (opens Herdr tabs and workspaces beside the active item)."
+        - "[work-tracker](https://github.com/vimkim/work-tracker) (Rust SQLite WAL task ledger), [pathfinder-tui](https://github.com/vimkim/pathfinder-tui) (Rust `path:line` finder for agent prompting), and [grill-tui](https://github.com/vimkim/grill-tui) (Go Q&A worksheet TUI)."
+    - meta_code: "DB Tooling"
+      meta_sub: "Python, Rust, Go, Lua"
       title: "CUBRID SQL Language & Diagnostics Suite"
       title_url: "https://github.com/vimkim/cubrid-language-tools"
-      summary: "Shared CUBRID SQL LSP engine, offline diagnostics CLI, and editor/terminal integrations alongside native broker log and memory-dump analyzers."
-      pdf_summary: "CUBRID SQL LSP server, Neovim plugin (`cubrid.nvim`), `csql` wrapper, and Rust/Go log/memmon analyzers."
+      summary: "Shared CUBRID SQL LSP engine, offline diagnostics CLI, commit-pinned CI verifier, and native broker log and memory-dump analyzers."
+      pdf_summary: "Shared CUBRID SQL LSP (`cubrid-language-tools`), `cubrid.nvim`, `csql-future`, SHA-256 CI verifier (`cubrid-ci`), and Rust/Go log/memory analyzers."
       include_in_pdf: true
       bullets:
         - "[cubrid-language-tools](https://github.com/vimkim/cubrid-language-tools) powers completion and offline SQL diagnostics across [cubrid.nvim](https://github.com/vimkim/cubrid.nvim) and [csql-future](https://github.com/vimkim/csql-future)."
-        - "[cubrid-logtopbind-rs](https://github.com/vimkim/cubrid-logtopbind-rs) (Rust) and [cubrid-memmondiff](https://github.com/vimkim/cubrid-memmondiff) (Go) parse broker SQL binds and diff engine memory dumps."
-    - meta_code: "Terminal & WASM"
+        - "[cubrid-ci](https://github.com/vimkim/cubrid-ci) (SHA-256 commit-pinned GitHub Actions verifier), [cubrid-logtopbind-rs](https://github.com/vimkim/cubrid-logtopbind-rs) (Rust broker log analyzer), and [cubrid-memmondiff](https://github.com/vimkim/cubrid-memmondiff) (Go memory-dump differ)."
+    - meta_code: "Terminal / Rust"
       meta_sub: "Rust, Ratatui, WASM"
-      title: "patchers & zellij-new-tab-next-to-current"
-      title_url: "https://github.com/vimkim/patchers"
-      summary: "Developer terminal utilities in Rust: an interactive Ratatui diff-hunk slicer ([patchers](https://github.com/vimkim/patchers)) and a Zellij WebAssembly tab-placement plugin ([zellij-new-tab-next-to-current](https://github.com/vimkim/zellij-new-tab-next-to-current))."
-      pdf_summary: "Rust Ratatui interactive diff-hunk slicer (`patchers`) and Zellij WASM tab-placement plugin."
-      include_in_pdf: true
+      title: "Terminal Productivity TUIs & Plugins"
+      title_url: "https://github.com/vimkim/zellij-new-tab-next-to-current"
+      summary: "Focused Rust terminal plugins and TUI utilities for multiplexer tab navigation, code search, and diff curation."
+      include_in_pdf: false
+      bullets:
+        - "[zellij-new-tab-next-to-current](https://github.com/vimkim/zellij-new-tab-next-to-current): Zellij WebAssembly plugin opening new tabs immediately beside the focused tab."
+        - "[dirpick](https://github.com/vimkim/dirpick) (keyboard-driven filesystem workbench with fuzzy content search and syntax previews) and [patchers](https://github.com/vimkim/patchers) (interactive Ratatui diff-hunk slicer)."
     - meta_code: "Linux Systems"
-      meta_sub: "Python, Go, Rust"
-      title: "Linux CPU Policy, HID Hardware, and Filesystem TUIs"
+      meta_sub: "Python, Go"
+      title: "Linux Kernel & Hardware TUIs"
       title_url: "https://github.com/vimkim/cpuperf-tui"
-      summary: "Terminal system utilities combining domain-validated planning with hardware and filesystem control."
+      summary: "Terminal system utilities combining domain-validated planning with Linux kernel and hardware interfaces."
       include_in_pdf: false
       bullets:
         - "[cpuperf-tui](https://github.com/vimkim/cpuperf-tui): five-layer Linux CPU frequency policy inspector and Textual TUI reconciling TuneD, `cpupower`, and `sysfs`."
         - "[ledtui](https://github.com/vimkim/ledtui): Go Bubble Tea TUI controlling motherboard ARGB headers over Linux `/dev/hidraw`."
-        - "[dirpick](https://github.com/vimkim/dirpick): Rust keyboard-driven filesystem workbench with fuzzy content search and syntax-highlighted previews."
-    - meta_code: "Workflows & Web"
-      meta_sub: "Rust, Python, WASM"
-      title: "Multi-Agent Orchestration, CI Evidence, and Live Web Utilities"
-      title_url: "https://github.com/vimkim/herdr-commander"
-      live_url: "https://vimkim.dev/markdown-to-jira-confluence-online/"
-      live_label: "WASM Converter"
-      summary: "Event-driven developer workflow CLIs, deterministic CI verifiers, and browser WebAssembly converters."
-      include_in_pdf: false
-      bullets:
-        - "[herdr-commander](https://github.com/vimkim/herdr-commander), [work-tracker](https://github.com/vimkim/work-tracker) (Rust SQLite WAL ledger), and [cubrid-ci](https://github.com/vimkim/cubrid-ci) (SHA-256 commit-pinned GitHub Actions verifier)."
-        - "[markdown-to-jira-confluence-online](https://vimkim.dev/markdown-to-jira-confluence-online/) (client-side Rust WebAssembly Markdown-to-Jira/Confluence converter)."
   talks:
     - date: "2026.12"
       venue: "VIMRC 2026 · vim.kr"
@@ -217,12 +216,16 @@ en:
       bullets:
         - "Coursework: operating systems, algorithms, computer architecture, databases, networks."
         - "Programming languages coursework included an interpreter, type checker, and garbage collector."
+      pdf_bullets:
+        - "OS, algorithms, computer architecture, databases, networks; built an interpreter, type checker, and GC."
     - period: "2014.09 - 2018.08"
       institution: "McGill University"
       credential: "B.A. in Economics, Minor in Finance, GPA 3.11 / 4.0"
       bullets:
         - "Completed CS coursework in software systems, computer science, and foundations of programming."
         - "Thesis: *Skewness in Individual U.S. Stock Log Returns at Different Investment Horizons*."
+      pdf_bullets:
+        - "CS coursework in software systems and foundations of programming; thesis on U.S. stock log-return skewness."
     - period: "2023.06 - 2023.12"
       institution: "Naver Connect Foundation Boostcamp"
       credential: "Web and Mobile 8th cohort"
@@ -234,14 +237,14 @@ en:
       include_in_pdf: false
   interests: "Database systems, storage engines, MVCC and crash recovery, vector search, formal verification (TLA+), programming languages, and AI-assisted systems engineering."
   skills:
-    - category: "Primary"
+    - category: "Languages"
       items: "C++, C, Rust, SQL, Python"
-    - category: "Systems & Verify"
-      items: "Linux, POSIX, `TLA+`, `gdb`, `perf`, `strace`, `uftrace`, `ASAN/LSAN`, `objdump`, `clang`, `cmake`"
+    - category: "Systems & Profiling"
+      items: "Linux, gdb, perf, strace, uftrace, CMake"
     - category: "Tooling"
-      items: "`git`, GitHub Actions, `nushell`, `bash`, `zsh`, Neovim, `just`, `uv`, `docker`"
-    - category: "Platforms"
-      items: "Arch Linux, Rocky Linux, Ubuntu"
+      items: "git, GitHub Actions, nushell, bash, zsh, Neovim, just, uv, docker"
+    - category: "Operating Systems"
+      items: "Fedora, Arch Linux, Rocky Linux, Ubuntu"
     - category: "Familiar"
       items: "Go, TypeScript, Java, OCaml, WebAssembly, SQLite, MySQL"
   contact_note: "I am open to software engineering roles, research engineering roles, and graduate programs focused on systems, databases, or programming languages."
@@ -259,6 +262,7 @@ ko:
   pdf_a4_file: "Daehyun-Kim-CV-ko-a4.pdf"
   pdf_letter_file: "Daehyun-Kim-CV-ko-letter.pdf"
   pdf_default_file: "Daehyun-Kim-CV-ko.pdf"
+  pdf_expected_pages: 2
   alt_pdf_a4_file: "Daehyun-Kim-CV-a4.pdf"
   alt_pdf_letter_file: "Daehyun-Kim-CV-letter.pdf"
   links:
@@ -266,7 +270,7 @@ ko:
       url: "mailto:kimdhyungg@gmail.com"
       icon: "mail"
     - label: "vimkim.dev"
-      pdf_label: "vimkim.dev"
+      pdf_label: "vimkim.dev/ko"
       url: "https://vimkim.dev/ko/"
       icon: "web"
     - label: "github.com/vimkim"
@@ -276,7 +280,7 @@ ko:
       url: "https://www.linkedin.com/in/daehyun-kim-519419107/"
       icon: "linkedin"
     - label: "velog.io/@dkvlg"
-      pdf_label: "기술 블로그"
+      pdf_label: "velog.io/@dkvlg"
       url: "https://velog.io/@dkvlg"
       icon: "blog"
   ui:
@@ -305,7 +309,7 @@ ko:
     download_alt_letter: "영문 Letter"
     closing_pdf_label: "PDF 이력서"
     footer_architecture: "Architecture"
-  summary_lead: "2024년 5월부터 CUBRID 데이터베이스 엔진 개발자로 근무하며 공개 CUBRID 저장소에서 204건의 머지된 PR과 184건의 완료된 공개 CBRD 이슈를 수행했습니다. 대용량 컬럼 분리 저장 아키텍처, WAL 커밋 내구성, 버퍼 풀 동시성, 벡터 검색, Rust·C++ 시스템 도구 개발에 집중합니다."
+  summary_lead: "2024년 5월부터 CUBRID 데이터베이스 엔진 개발자로 근무하며 공개 CUBRID 저장소에서 **PR 204건 머지**와 **공개 CBRD 이슈 184건 해결**을 수행했습니다. 대용량 컬럼 분리 저장 아키텍처, WAL 커밋 내구성, 버퍼 풀 동시성, 벡터 검색, 결정론적 개발 워크플로를 위한 Rust·C++ 터미널 도구 개발에 집중합니다."
   summary_facts:
     - label: "직무"
       value: "CUBRID 데이터베이스 엔진 개발자 (2024.05 - 현재)"
@@ -319,7 +323,7 @@ ko:
     - company: "CUBRID"
       role: "데이터베이스 엔진 개발자"
       period: "2024.05 - 현재"
-      summary: "C와 C++ 기반으로 스토리지 관리, 트랜잭션 복구, 동시성 제어, 벡터 검색 실행, 컴파일러 빌드 체계를 설계·구현·검증합니다."
+      summary: "C와 C++ 기반으로 스토리지 관리, 트랜잭션 복구, 동시성 제어, 벡터 검색 실행, 빌드·테스트 체계를 설계·구현·검증합니다."
       tracks:
         - meta_code: "CBRD-26357"
           meta_sub: "스토리지 엔진"
@@ -327,48 +331,37 @@ ko:
           title: "대용량 컬럼 외부 저장 구조 (OOS)"
           summary: "16 KB 인라인 힙 페이지에서 대용량 가변 컬럼을 분리 저장해 페이지 행 밀도를 높이고 프로젝션 스캔 I/O를 줄이는 OOS 아키텍처를 주도했습니다."
           bullets:
-            - "24바이트 스텁, 3계층 `OOS_BESTSPACE_CACHE`, WAL 복구, HA 복제, TDE 암호화, DDL `STORAGE` 정책을 구현해 `develop`에 병합했습니다([CUBRID/cubrid#7990](https://github.com/CUBRID/cubrid/pull/7990), 183개 파일)."
-            - "ADR-0008 기반 postpone 전용 회수([CUBRID/cubrid#8434](https://github.com/CUBRID/cubrid/pull/8434))와 비수정 `UPDATE` 체인 재사용([CUBRID/cubrid#8559](https://github.com/CUBRID/cubrid/pull/8559), [#8956](https://github.com/CUBRID/cubrid/pull/8956))으로 8 KB `UPDATE` 서버 CPU 명령을 `0.15x`(I/O)·`0.28x`(warm)로 낮추고 TLA+로 3개 안전성 불변식과 활성을 검증했습니다."
-            - "스레드별 DML 스크래치 재사용으로 OOS `UPDATE` CPU 명령을 `4.60%` 줄이고([CUBRID/cubrid#9033](https://github.com/CUBRID/cubrid/pull/9033)), 리더 스택 프레임을 `16.8 KB`에서 `128-336 B`로 축소해 와이드 스캔 명령을 `9.64%` 개선했습니다([CUBRID/cubrid#8299](https://github.com/CUBRID/cubrid/pull/8299))."
+            - "24바이트 스텁, 3계층 `OOS_BESTSPACE_CACHE`, WAL 복구, HA 복제, TDE 암호화, DDL `STORAGE` 정책을 구현해 `develop`에 병합했습니다([CUBRID/cubrid#7990](https://github.com/CUBRID/cubrid/pull/7990), **183개 파일**)."
+            - "ADR-0008 기반 postpone 전용 회수([CUBRID/cubrid#8434](https://github.com/CUBRID/cubrid/pull/8434))와 비수정 `UPDATE` 체인 재사용([CUBRID/cubrid#8559](https://github.com/CUBRID/cubrid/pull/8559), [#8956](https://github.com/CUBRID/cubrid/pull/8956))으로 8 KB `UPDATE` 서버 CPU 명령을 **0.15x**(I/O)·**0.28x**(warm)로 낮추고 TLA+로 3개 안전성 불변식과 활성을 검증했습니다."
+            - "스레드별 DML 스크래치 재사용으로 OOS `UPDATE` CPU 명령을 **4.60%** 줄이고([CUBRID/cubrid#9033](https://github.com/CUBRID/cubrid/pull/9033)), 리더 스택 프레임을 16.8 KB에서 128–336 B로 축소해 와이드 스캔을 **9.64%** 개선했으며([#8299](https://github.com/CUBRID/cubrid/pull/8299)), 파티션 테이블 `loaddb -C`를 `locator_multi_insert_force()` 배치 경로로 전환해([#8839](https://github.com/CUBRID/cubrid/pull/8839)) 20만 행 적재를 **1.5–1.9x**(4.19s → 2.18s) 가속했습니다."
             - "아키텍처 문서와 발표 자료를 [CUBRID OOS Vault](https://vimkim.dev/cubrid-oos-vault/)와 [OOS 발표 슬라이드](https://vimkim.dev/cubool-slides/)에 공개했습니다."
-          pdf_bullets:
-            - "OOS 구조를 설계·구현해 `develop`에 병합했습니다([CBRD-26357](https://jira.cubrid.org/browse/CBRD-26357), [#7990](https://github.com/CUBRID/cubrid/pull/7990), 183개 파일, WAL/HA/TDE/DDL 지원)."
-            - "Postpone 전용 회수([#8434](https://github.com/CUBRID/cubrid/pull/8434))와 `UPDATE` 체인 재사용([#8559](https://github.com/CUBRID/cubrid/pull/8559), 8 KB `UPDATE` CPU `0.15x-0.28x`)을 구현하고 TLA+로 검증했습니다."
-            - "행 단위 DML 힙 할당 제거([#9033](https://github.com/CUBRID/cubrid/pull/9033), CPU `-4.60%`)와 리더 스택 `16.8 KB -> 336 B` 축소([#8299](https://github.com/CUBRID/cubrid/pull/8299), 스캔 `+9.64%`)를 달성했습니다."
         - meta_code: "WAL / PGBUF"
           meta_sub: "내구성 · 동시성"
           meta_is_code: true
           title: "WAL 커밋 내구성, 체크포인트 및 버퍼 풀 동시성"
-          summary: "서버 강제 종료와 다중 세션 경합 환경에서 드러난 커밋 유실, DWB 비활성 체크포인트 `fsync` 누락, 버퍼 프레임 유실을 추적해 수정했습니다."
+          summary: "서버 강제 종료와 다중 세션 경합 환경에서 드러난 커밋 유실, 중복 플러시, DWB 비활성 체크포인트 `fsync` 누락, 버퍼 프레임 유실을 추적해 수정했습니다."
           bullets:
-            - "`logpb_flush_pages()` 경계 조건 버그를 수정해([CBRD-28065](https://jira.cubrid.org/browse/CBRD-28065), [CUBRID/cubrid#8642](https://github.com/CUBRID/cubrid/pull/8642)) `SIGKILL` 테스트에서 `20/20`건 발생하던 커밋 유실을 `0/20`건으로 없앴습니다."
-            - "`double_write_buffer_size=0` 환경의 체크포인트 영구 볼륨 `fsync` 누락을 수정해([CBRD-27093](https://jira.cubrid.org/browse/CBRD-27093), [CUBRID/cubrid#7521](https://github.com/CUBRID/cubrid/pull/7521), `strace` 기준 `0 -> 4`회) `10.2`~`11.4` 릴리스에 백포트했습니다."
-            - "조건부 래치 거절 시 `waiter_exists`가 남아 `1,024`개 프레임 중 `57-167`개가 유실되던 결함을 `0`건으로 해결했고([CBRD-28379](https://jira.cubrid.org/browse/CBRD-28379), [#8753](https://github.com/CUBRID/cubrid/pull/8753)), Vacuum-Insert 300초 래치 교착을 제거했습니다([#8350](https://github.com/CUBRID/cubrid/pull/8350))."
+            - "`logpb_flush_pages()` 경계 조건 버그를 수정해([CBRD-28065](https://jira.cubrid.org/browse/CBRD-28065), [CUBRID/cubrid#8642](https://github.com/CUBRID/cubrid/pull/8642)) `SIGKILL` 테스트에서 **20/20**건 발생하던 커밋 유실을 **0/20**건으로 없앴고, postpone 커밋 시 중복 `fdatasync`를 제거해([CBRD-28046](https://jira.cubrid.org/browse/CBRD-28046)) 단건 OOS `UPDATE`의 **+65%** 지연 회귀를 복구했습니다."
+            - "`double_write_buffer_size=0` 환경의 체크포인트 영구 볼륨 `fsync` 누락을 수정해([CBRD-27093](https://jira.cubrid.org/browse/CBRD-27093), [CUBRID/cubrid#7521](https://github.com/CUBRID/cubrid/pull/7521), `strace` 기준 0 → 4회) 10.2~11.4 릴리스에 백포트했습니다."
+            - "조건부 래치 거절 시 `waiter_exists`가 남아 1,024개 프레임 중 57–167개가 유실되던 결함을 **0**건으로 해결했고([CBRD-28379](https://jira.cubrid.org/browse/CBRD-28379), [#8753](https://github.com/CUBRID/cubrid/pull/8753)), Vacuum-Insert 300초 래치 교착을 제거했습니다([#8350](https://github.com/CUBRID/cubrid/pull/8350))."
             - "페이지 버퍼 내부 분석 노트를 [CUBRID 코드 분석](https://vimkim.dev/cubrid-code-analysis/)에 정리했습니다."
-          pdf_bullets:
-            - "WAL 커밋 플러시 경계 조건을 수정해([CBRD-28065](https://jira.cubrid.org/browse/CBRD-28065), [#8642](https://github.com/CUBRID/cubrid/pull/8642)) `SIGKILL` 커밋 유실을 `20/20 -> 0/20`으로 제거했습니다."
-            - "DWB 비활성 체크포인트 `fsync`를 복구하고([#7521](https://github.com/CUBRID/cubrid/pull/7521), 4개 릴리스 백포트) 조건부 래치 LRU 프레임 유실([#8753](https://github.com/CUBRID/cubrid/pull/8753), `57-167 -> 0`)을 해결했습니다."
-        - meta_code: "Vector / Core"
-          meta_sub: "검색 · 메모리"
+        - meta_code: "Vector / SIMD"
+          meta_sub: "검색 · 커널"
           meta_is_code: true
-          title: "벡터 검색 엔진, SIMD 커널 및 핵심 자료구조"
-          summary: "네이티브 벡터 타입, SQL 거리 연산자, HNSW 인덱스 DDL, AVX2 벡터화, `DB_VALUE` 메모리 절감을 구현했습니다."
+          title: "벡터 검색 엔진 및 SIMD 가속"
+          summary: "네이티브 벡터 타입, SQL 거리 연산자, HNSW 인덱스 DDL, 타깃 AVX2 벡터화를 구현했습니다."
           bullets:
             - "`DB_TYPE_VECTOR`, SQL 거리 함수, 중위 연산자(`<->`, `<c>`, `<#>`), `CREATE VECTOR INDEX` DDL을 구현하고([CUBRID/cubrid#5693](https://github.com/CUBRID/cubrid/pull/5693), [#5999](https://github.com/CUBRID/cubrid/pull/5999), [#6168](https://github.com/CUBRID/cubrid/pull/6168), [#6208](https://github.com/CUBRID/cubrid/pull/6208)) 내부 저장소를 연속 `DB_VECTOR_FLOAT` 구조로 재설계했습니다([#6117](https://github.com/CUBRID/cubrid/pull/6117))."
-            - "`perf` CPU 샘플 `69%` 이상을 차지하던 `usearch` `metric_cos_gt` 경로에 AVX2 SIMD 플래그를 적용하고(`objdump` 검증, [#6350](https://github.com/CUBRID/cubrid/pull/6350)), `ann-benchmarks` 준비 오버헤드를 제거했습니다([CUBRID/ann-benchmarks#4](https://github.com/CUBRID/ann-benchmarks/pull/4))."
-            - "`DB_CHAR` 공용체 멤버 배치를 조정해([CBRD-26026](https://jira.cubrid.org/browse/CBRD-26026), [#6190](https://github.com/CUBRID/cubrid/pull/6190)) 엔진 전역 `sizeof(DB_VALUE)`를 `72 B`에서 `64 B`로 줄였습니다."
-          pdf_bullets:
-            - "`DB_VECTOR_FLOAT` 저장소, SQL 거리 연산자, `CREATE VECTOR INDEX`, `usearch` AVX2 SIMD를 구현했습니다([#6117](https://github.com/CUBRID/cubrid/pull/6117), [#6350](https://github.com/CUBRID/cubrid/pull/6350), `ann-benchmarks#4`)."
-            - "`DB_CHAR` 공용체 멤버 재배치로 엔진 전역 `sizeof(DB_VALUE)`를 `72 B`에서 `64 B`로 축소했습니다([#6190](https://github.com/CUBRID/cubrid/pull/6190))."
-        - meta_code: "Build / Perf"
-          meta_sub: "툴체인 · 적재"
+            - "`perf` CPU 샘플 **69%** 이상을 차지하던 `usearch` `metric_cos_gt` 경로에 AVX2 SIMD 플래그를 적용하고(`objdump` 검증, [#6350](https://github.com/CUBRID/cubrid/pull/6350)), `ann-benchmarks` 준비 오버헤드를 제거했습니다([CUBRID/ann-benchmarks#4](https://github.com/CUBRID/ann-benchmarks/pull/4))."
+        - meta_code: "Build / Test"
+          meta_sub: "툴체인 · CI"
           meta_is_code: true
-          title: "파티션 배치 적재 및 C/C++ 빌드 현대화"
-          summary: "파티션 테이블 대량 적재 성능을 개선하고 Clang, CMake 프리셋, Git 워크트리 빌드를 도입했습니다."
-          include_in_pdf: false
+          title: "C/C++ 빌드 시스템 및 테스트 인프라 현대화"
+          summary: "컴파일러 호환성, 로컬 워크플로, 서버 기동 기반 자동화 테스트 스위트를 확장했습니다."
+          include_in_pdf: true
           bullets:
-            - "파티션 테이블 `loaddb -C`를 `locator_multi_insert_force()` 배치 경로로 전환해([CUBRID/cubrid#8839](https://github.com/CUBRID/cubrid/pull/8839)) 20만 행 적재를 `1.5-1.9x`(`4.19s -> 2.18s`) 가속했습니다."
-            - "Clang 14/17 및 GCC 11/14 빌드 지원([#6189](https://github.com/CUBRID/cubrid/pull/6189)), `CMakePresets.json`([#5311](https://github.com/CUBRID/cubrid/pull/5311)), Git worktree 빌드([#5275](https://github.com/CUBRID/cubrid/pull/5275))를 추가하고 OOS CTest를 80+ 스위트로 확장했습니다."
+            - "Clang 14/17 및 GCC 11/14 빌드 지원([CUBRID/cubrid#6189](https://github.com/CUBRID/cubrid/pull/6189)), Ninja·`compile_commands.json` 기반 `CMakePresets.json`([#5311](https://github.com/CUBRID/cubrid/pull/5311)), Git worktree 빌드([#5275](https://github.com/CUBRID/cubrid/pull/5275))를 도입했습니다."
+            - "독립 서버 기동형 OOS GoogleTest 픽스처를 구축하고 스토리지·복구·동시성 불변식을 검증하는 OOS CTest를 **80+** 스위트로 확장했습니다."
     - company: "주한미군 제8군 대구기지사령부 (USAG Daegu, KATUSA)"
       role: "병장, 선임병장 (Senior KATUSA) · 만기전역"
       period: "2020.06 - 2021.12"
@@ -381,53 +374,49 @@ ko:
       title: "simdscan"
       title_url: "https://github.com/vimkim/simdscan"
       summary: "x86-64 바이너리에서 SSE부터 AVX-512까지 SIMD 명령어를 탐지·분류해 JSON/YAML로 출력하는 Rust 정적 분석기입니다(`cargo install simdscan`)."
-      pdf_summary: "x86-64 바이너리의 SSE~AVX-512 SIMD 명령어를 탐지·분류하는 Rust 분석 도구."
       include_in_pdf: true
     - meta_code: "스토리지 분석"
       meta_sub: "Rust, SQLite"
       title: "volmap-sqlite"
       title_url: "https://github.com/vimkim/volmap-sqlite"
       summary: "SQLite 디스크 파일을 읽기 전용으로 열어 물리 페이지, B-트리 역할, 오버플로 체인, 셀 바이트 오프셋을 Page Atlas 웹 UI로 시각화합니다."
-      pdf_summary: "SQLite 물리 페이지, B-트리, 오버플로 체인, 셀 오프셋을 시각화하는 읽기 전용 인스펙터."
       include_in_pdf: true
-    - meta_code: "SQL · 진단 도구"
-      meta_sub: "Python, Rust, Lua"
+    - meta_code: "에이전트 도구"
+      meta_sub: "Python, Rust, Go"
+      title: "Herdr 및 코딩 에이전트 터미널 도구 모음"
+      title_url: "https://github.com/vimkim/herdr-commander"
+      summary: "Herdr 멀티플렉서와 결정론적 SQLite 작업 원장을 중심으로 설계한 이벤트 기반 멀티에이전트 오케스트레이션 및 TUI 생태계입니다."
+      include_in_pdf: true
+      bullets:
+        - "[herdr-commander](https://github.com/vimkim/herdr-commander)(Unix 소켓 이벤트 기반 Herdr 멀티에이전트 오케스트레이터) 및 [herdr-next-to-current](https://github.com/vimkim/herdr-next-to-current)(현재 탭·워크스페이스 바로 옆 배치 유틸리티)."
+        - "[work-tracker](https://github.com/vimkim/work-tracker)(Rust SQLite WAL 작업 원장), [pathfinder-tui](https://github.com/vimkim/pathfinder-tui)(에이전트 프롬프트용 `path:line` 검색 TUI), [grill-tui](https://github.com/vimkim/grill-tui)(Go 기반 질의응답 워크시트 TUI)."
+    - meta_code: "DB 진단 도구"
+      meta_sub: "Python, Rust, Go, Lua"
       title: "CUBRID SQL 언어 엔진 및 진단 도구 모음"
       title_url: "https://github.com/vimkim/cubrid-language-tools"
-      summary: "공용 CUBRID SQL LSP 엔진과 오프라인 진단 CLI를 중심으로 에디터·터미널·운영 로그 분석 도구를 구축했습니다."
-      pdf_summary: "CUBRID SQL LSP(`cubrid-language-tools`), `cubrid.nvim`, `csql-future`, Rust/Go 로그·메모리 분석기."
+      summary: "공용 CUBRID SQL LSP 엔진, 커밋 고정 CI 검증기, 네이티브 브로커 로그·메모리 덤프 분석기를 구축했습니다."
       include_in_pdf: true
       bullets:
         - "[cubrid-language-tools](https://github.com/vimkim/cubrid-language-tools)를 기반으로 [cubrid.nvim](https://github.com/vimkim/cubrid.nvim)과 [csql-future](https://github.com/vimkim/csql-future)에 구문 완성 및 오프라인 진단을 제공합니다."
-        - "[cubrid-logtopbind-rs](https://github.com/vimkim/cubrid-logtopbind-rs)(Rust)와 [cubrid-memmondiff](https://github.com/vimkim/cubrid-memmondiff)(Go)로 브로커 SQL 바인드 로그와 메모리 덤프를 분석합니다."
-    - meta_code: "터미널 · WASM"
+        - "[cubrid-ci](https://github.com/vimkim/cubrid-ci)(SHA-256 커밋 고정 GitHub Actions 검증기), [cubrid-logtopbind-rs](https://github.com/vimkim/cubrid-logtopbind-rs)(Rust 브로커 로그 분석기), [cubrid-memmondiff](https://github.com/vimkim/cubrid-memmondiff)(Go 메모리 덤프 비교기)."
+    - meta_code: "터미널 · Rust"
       meta_sub: "Rust, Ratatui, WASM"
-      title: "patchers & zellij-new-tab-next-to-current"
-      title_url: "https://github.com/vimkim/patchers"
-      summary: "대형 diff를 hunk 단위로 자르는 Ratatui TUI([patchers](https://github.com/vimkim/patchers))와 현재 탭 오른쪽에 새 탭을 여는 Zellij WebAssembly 플러그인([zellij-new-tab-next-to-current](https://github.com/vimkim/zellij-new-tab-next-to-current))입니다."
-      pdf_summary: "Rust Ratatui diff 분할 TUI(`patchers`) 및 Zellij WebAssembly 탭 배치 플러그인."
+      title: "터미널 생산성 TUI 및 플러그인"
+      title_url: "https://github.com/vimkim/zellij-new-tab-next-to-current"
+      summary: "멀티플렉서 탭 배치, 파일·코드 검색, diff 선별을 위한 Rust 기반 터미널 유틸리티입니다."
       include_in_pdf: true
+      bullets:
+        - "[zellij-new-tab-next-to-current](https://github.com/vimkim/zellij-new-tab-next-to-current): 현재 포커스된 탭 바로 오른쪽에 새 탭을 여는 Zellij WebAssembly 플러그인."
+        - "[dirpick](https://github.com/vimkim/dirpick)(퍼지 내용 검색·문법 강조 미리보기 파일시스템 워크벤치) 및 [patchers](https://github.com/vimkim/patchers)(Ratatui 기반 hunk 단위 diff 분할 TUI)."
     - meta_code: "Linux 시스템"
-      meta_sub: "Python, Go, Rust"
-      title: "Linux CPU 정책, HID 제어 및 파일시스템 TUI"
+      meta_sub: "Python, Go"
+      title: "Linux 커널 정책 및 하드웨어 제어 TUI"
       title_url: "https://github.com/vimkim/cpuperf-tui"
-      summary: "도메인 검증 플래너를 기반으로 하드웨어와 Linux 커널 인터페이스를 다루는 터미널 도구입니다."
-      include_in_pdf: false
+      summary: "도메인 검증 플래너를 기반으로 Linux 커널과 하드웨어 인터페이스를 다루는 터미널 도구입니다."
+      include_in_pdf: true
       bullets:
         - "[cpuperf-tui](https://github.com/vimkim/cpuperf-tui): TuneD, `cpupower`, `sysfs`를 통합 검증하는 5계층 Linux CPU 주파수 정책 TUI/CLI."
         - "[ledtui](https://github.com/vimkim/ledtui): Linux `/dev/hidraw`로 메인보드 ARGB 헤더를 직접 제어하는 Go Bubble Tea TUI."
-        - "[dirpick](https://github.com/vimkim/dirpick): 퍼지 내용 검색과 문법 강조 미리보기를 지원하는 Rust 파일시스템 워크벤치."
-    - meta_code: "워크플로 · 웹"
-      meta_sub: "Rust, Python, WASM"
-      title: "에이전트 오케스트레이션, CI 검증 및 라이브 웹 도구"
-      title_url: "https://github.com/vimkim/herdr-commander"
-      live_url: "https://vimkim.dev/markdown-to-jira-confluence-online/"
-      live_label: "WASM 변환기"
-      summary: "이벤트 기반 에이전트 오케스트레이션 CLI, 결정론적 CI 검증기 및 브라우저 WebAssembly 변환 도구입니다."
-      include_in_pdf: false
-      bullets:
-        - "[herdr-commander](https://github.com/vimkim/herdr-commander), [work-tracker](https://github.com/vimkim/work-tracker)(Rust SQLite WAL 작업 원장), [cubrid-ci](https://github.com/vimkim/cubrid-ci)(SHA-256 커밋 고정 GitHub Actions 검증기)."
-        - "[markdown-to-jira-confluence-online](https://vimkim.dev/markdown-to-jira-confluence-online/)(클라이언트 측 Rust WebAssembly Markdown-Jira/Confluence 변환기)."
   talks:
     - date: "2026.12"
       venue: "VIMRC 2026 · vim.kr"
@@ -444,7 +433,8 @@ ko:
       bullets:
         - "전 워크플로를 LLM에 맡길 때 발생하는 오류, 비결정성, 토큰 폭주를 줄이기 위해 판단만 LLM에 남기고 실행 상태는 CLI, SQLite 원장, 데몬으로 분리했습니다."
         - "워크트리·DB 격리, SQLite 작업 원장, 로컬 CPU RAG 기반 JIRA 중복 검색, 4계층 에이전트 위임, CI 감시, TLA+ 설계 검증, 실패 원장, MCP 대신 CLI를 선택한 기준을 정리했습니다."
-      pdf_summary: "1시간 발표([영상](https://www.youtube.com/watch?v=mfIY_6WAB78), [슬라이드](https://vimkim.dev/vimrc-2026-slides/)). 140만 줄 C/C++ DB 실무에서 판단만 LLM에 남기고 CLI·SQLite·TLA+로 결정론화한 작업 환경 설계."
+      pdf_bullets:
+        - "판단만 LLM에 남기고 실행 상태는 조합 가능한 CLI·SQLite 원장·데몬으로 분리해 오류·비결정성·토큰 폭주를 억제했습니다."
       include_in_pdf: true
     - date: "2025.10"
       venue: "CUBRID 기술 발표"
@@ -454,7 +444,7 @@ ko:
         - label: "슬라이드"
           url: "https://vimkim.dev/cubool-slides/"
       summary: "CUBRID에서 대용량 가변 컬럼을 행 외부로 분리 저장하는 OOS 아키텍처 설계 발표입니다."
-      include_in_pdf: false
+      include_in_pdf: true
   education:
     - period: "2019.03 - 2023.02"
       institution: "고려대학교"
@@ -481,12 +471,12 @@ ko:
   skills:
     - category: "주력 언어"
       items: "C++, C, Rust, SQL, Python"
-    - category: "시스템 · 검증"
-      items: "Linux, POSIX, `TLA+`, `gdb`, `perf`, `strace`, `uftrace`, `ASAN/LSAN`, `objdump`, `clang`, `cmake`"
+    - category: "시스템 · 분석"
+      items: "Linux, gdb, perf, strace, uftrace, CMake"
     - category: "개발 도구"
-      items: "`git`, GitHub Actions, `nushell`, `bash`, `zsh`, Neovim, `just`, `uv`, `docker`"
+      items: "git, GitHub Actions, nushell, bash, zsh, Neovim, just, uv, docker"
     - category: "운영체제"
-      items: "Arch Linux, Rocky Linux, Ubuntu"
-    - category: "경험 언어·환경"
+      items: "Fedora, Arch Linux, Rocky Linux, Ubuntu"
+    - category: "경험 환경"
       items: "Go, TypeScript, Java, OCaml, WebAssembly, SQLite, MySQL"
   contact_note: "시스템, 데이터베이스, 프로그래밍 언어 분야의 소프트웨어 엔지니어링, 리서치 엔지니어링, 대학원 연구 기회에 열려 있습니다."

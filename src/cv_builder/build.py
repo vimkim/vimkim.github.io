@@ -53,6 +53,7 @@ def build_web(doc: CVDocument, repo_root: pathlib.Path) -> list[pathlib.Path]:
 
 def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
     site_host = doc.site_url.removeprefix("https://").removeprefix("http://").rstrip("/")
+    is_multipage = locale.pdf_expected_pages > 1
     links = [
         {"label": item.pdf_label or item.label, "url": item.url}
         for item in locale.links
@@ -71,6 +72,7 @@ def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
                 {
                     "title": track.title,
                     "meta_text": f"{track.meta_code} · {track.meta_sub}",
+                    "summary": parse_inline_segments(track.summary) if is_multipage else None,
                     "bullets": [parse_inline_segments(b) for b in bullets],
                 }
             )
@@ -90,6 +92,10 @@ def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
             "title_url": proj.title_url or proj.live_url,
             "meta_text": proj.meta_sub,
             "summary": parse_inline_segments(proj.pdf_summary or proj.summary),
+            "bullets": [
+                parse_inline_segments(b)
+                for b in (proj.pdf_bullets if proj.pdf_bullets is not None else (proj.bullets if is_multipage else []))
+            ],
         }
         for proj in locale.projects
         if proj.include_in_pdf
@@ -102,6 +108,10 @@ def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
             "title": talk.title,
             "title_url": talk.title_url,
             "summary": parse_inline_segments(talk.pdf_summary or talk.summary),
+            "bullets": [
+                parse_inline_segments(b)
+                for b in (talk.pdf_bullets if talk.pdf_bullets is not None else (talk.bullets if is_multipage else []))
+            ],
         }
         for talk in locale.talks
         if talk.include_in_pdf
@@ -112,7 +122,7 @@ def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
             "period": edu.period,
             "institution": edu.institution,
             "credential": edu.credential,
-            "bullets": [parse_inline_segments(b) for b in edu.bullets],
+            "bullets": [parse_inline_segments(b) for b in (edu.pdf_bullets if edu.pdf_bullets is not None else edu.bullets)],
         }
         for edu in locale.education
         if edu.include_in_pdf
@@ -129,6 +139,7 @@ def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
         "lang": locale.lang,
         "page_title": locale.page_title,
         "site_host": site_host,
+        "pdf_expected_pages": locale.pdf_expected_pages,
         "name": locale.name,
         "secondary_name": locale.secondary_name,
         "pdf_tagline": locale.pdf_tagline,
@@ -150,11 +161,11 @@ def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
     }
 
 
-def _assert_one_page(pdf_path: pathlib.Path) -> None:
+def _assert_page_count(pdf_path: pathlib.Path, expected_pages: int) -> None:
     reader = PdfReader(str(pdf_path))
     count = len(reader.pages)
-    if count != 1:
-        raise RuntimeError(f"Expected 1 page for {pdf_path.name}, got {count} pages")
+    if count != expected_pages:
+        raise RuntimeError(f"Expected {expected_pages} page(s) for {pdf_path.name}, got {count} pages")
 
 
 def build_pdfs(doc: CVDocument, repo_root: pathlib.Path) -> list[pathlib.Path]:
@@ -192,12 +203,12 @@ def build_pdfs(doc: CVDocument, repo_root: pathlib.Path) -> list[pathlib.Path]:
                     str(out_pdf),
                 ]
                 subprocess.run(cmd, check=True)
-                _assert_one_page(out_pdf)
+                _assert_page_count(out_pdf, locale.pdf_expected_pages)
                 outputs.append(out_pdf)
 
             default_pdf = repo_root / locale.pdf_default_file
             shutil.copy2(repo_root / locale.pdf_a4_file, default_pdf)
-            _assert_one_page(default_pdf)
+            _assert_page_count(default_pdf, locale.pdf_expected_pages)
             outputs.append(default_pdf)
 
     return outputs

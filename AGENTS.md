@@ -10,7 +10,7 @@ Tier 1 solo repository for `https://vimkim.dev/`.
 
 ## Content and build invariants
 
-- Edit CV content only in `data/cv.yaml`, then run `just build` (`uv run cv-build`) to regenerate `index.html`, `ko/index.html`, and all English/Korean A4 and Letter one-page Typst PDFs.
+- Edit CV content only in `data/cv.yaml`, then run `just build` (`uv run cv-build`) to regenerate `index.html`, `ko/index.html`, and all English 1-page and Korean 2-page A4 and Letter Typst PDFs.
 - Keep `index.html` and `ko/index.html` light by default with `:root[data-theme="dark"]` opt-in via `localStorage` and no `prefers-color-scheme` switching.
 - Rebuild `/architecture` with `just docs`, which verifies `let theme = 'auto';` in `docs/architecture.html` and patches `architecture/index.html` to `'light'`.
 - Keep `README.md` and `README.ko.md` matching in structure, code blocks, and `assets/readme/*.svg` links (`just readme-diagrams`).

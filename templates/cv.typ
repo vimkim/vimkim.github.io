@@ -2,25 +2,47 @@
 #let paper-size = sys.inputs.at("paper", default: "a4")
 #let doc = json(data-path)
 
-#let accent = rgb("#1E3A5F")
-#let ink = rgb("#0F172A")
-#let body-ink = rgb("#273449")
-#let muted = rgb("#586679")
+#let accent = rgb("#1B3B6F")
+#let ink = rgb("#111827")
+#let body-ink = rgb("#1F2937")
+#let muted = rgb("#526071")
 #let rule-line = rgb("#CBD5E1")
-#let chip-bg = rgb("#F1F5F9")
-#let chip-border = rgb("#DCE3EC")
+#let link-underline = rgb("#9BB0CE")
 
 #let is-ko = doc.lang == "ko"
 #let is-letter = paper-size == "us-letter"
+#let is-multipage = doc.at("pdf_expected_pages", default: 1) > 1
 
-#let page-margin = if is-letter {
-  (top: 0.42in, bottom: 0.40in, left: 0.52in, right: 0.52in)
+#let page-margin = if is-multipage {
+  if is-letter {
+    (top: 0.50in, bottom: 0.54in, left: 0.58in, right: 0.58in)
+  } else {
+    (top: 15.5mm, bottom: 16mm, left: 15mm, right: 15mm)
+  }
 } else {
-  (top: 11mm, bottom: 10.5mm, left: 13mm, right: 13mm)
+  if is-letter {
+    (top: 0.44in, bottom: 0.42in, left: 0.55in, right: 0.55in)
+  } else {
+    (top: 14mm, bottom: 13mm, left: 14.5mm, right: 14.5mm)
+  }
 }
 
-#let body-size = if is-ko { 8.65pt } else { 8.85pt }
-#let body-leading = if is-ko { 0.54em } else { 0.50em }
+#let body-size = 9.4pt
+#let body-leading = if is-ko {
+  if is-letter { 0.80em } else { 0.84em }
+} else {
+  if is-letter { 0.66em } else { 0.72em }
+}
+#let par-spacing = if is-ko {
+  if is-letter { 0.78em } else { 0.82em }
+} else {
+  if is-letter { 0.62em } else { 0.68em }
+}
+#let bullet-gap = if is-ko {
+  if is-letter { 0.36em } else { 0.40em }
+} else {
+  if is-letter { 0.28em } else { 0.35em }
+}
 #let font-stack = if is-ko {
   ("Noto Sans CJK KR",)
 } else {
@@ -35,6 +57,16 @@
 #set page(
   paper: paper-size,
   margin: page-margin,
+  footer-descent: 30%,
+  footer: if is-multipage {
+    context align(right)[
+      #text(size: 8pt, fill: muted)[
+        #doc.name #h(4pt) · #h(4pt) #counter(page).display("1 / 1", both: true)
+      ]
+    ]
+  } else {
+    none
+  },
 )
 
 #set text(
@@ -42,27 +74,14 @@
   size: body-size,
   fill: body-ink,
   lang: doc.lang,
+  ligatures: false,
   cjk-latin-spacing: auto,
 )
 
 #set par(
   leading: body-leading,
-  spacing: 0.48em,
+  spacing: par-spacing,
   justify: false,
-)
-
-#let cvcode(label) = box(
-  fill: chip-bg,
-  stroke: 0.4pt + chip-border,
-  radius: 2pt,
-  inset: (x: 2.6pt, y: 0.8pt),
-  outset: (y: 0.4pt),
-  text(font: "Source Code Pro", size: body-size * 0.84, fill: ink, label),
-)
-
-#let bullet-mark = box(
-  baseline: -0.22em,
-  rect(width: 2.5pt, height: 2.5pt, fill: accent, radius: 0.4pt),
 )
 
 #let render-rich(segments) = {
@@ -70,66 +89,84 @@
     if seg.kind == "text" {
       seg.value
     } else if seg.kind == "link" {
-      link(seg.url)[#text(fill: accent, underline(offset: 1.5pt, stroke: 0.45pt + rgb("#93A8C4"), seg.value))]
+      link(seg.url)[#text(fill: accent, underline(offset: 1.5pt, stroke: 0.35pt + link-underline, seg.value))]
     } else if seg.kind == "code" {
-      cvcode(seg.value)
+      text(font: "Source Code Pro", size: body-size * 0.88, fill: ink, seg.value)
+    } else if seg.kind == "strong" {
+      text(weight: "bold", fill: ink, seg.value)
     } else if seg.kind == "emph" {
       emph(seg.value)
     }
   }
 }
 
+#let bullet-mark = text(fill: accent, weight: "bold", "•")
+
+#let render-bullet(segments) = {
+  pad(left: 0.45em, bottom: bullet-gap)[
+    #grid(
+      columns: (0.85em, 1fr),
+      align: (left + top, left + top),
+      [#bullet-mark],
+      [#render-rich(segments)],
+    )
+  ]
+}
+
+#let section-above = if is-multipage {
+  if is-letter { 1.25em } else { 1.42em }
+} else if is-letter {
+  0.96em
+} else {
+  1.32em
+}
+
+#let section-below = if is-multipage {
+  if is-letter { 0.58em } else { 0.64em }
+} else if is-letter {
+  0.50em
+} else {
+  0.56em
+}
+
 #let section-heading(title) = {
-  v(0.76em, weak: true)
-  block(breakable: false, below: 0.36em)[
+  v(section-above, weak: true)
+  block(sticky: true, breakable: false, below: section-below)[
     #stack(
       dir: ttb,
-      spacing: 3pt,
+      spacing: 3.5pt,
       text(
-        size: if is-ko { 9.1pt } else { 8.9pt },
+        size: 10.2pt,
         weight: "bold",
         fill: accent,
-        tracking: if is-ko { 0.02em } else { 0.06em },
+        tracking: if is-ko { 0.01em } else { 0.06em },
         if is-ko { title } else { upper(title) },
       ),
-      line(length: 100%, stroke: 0.65pt + rule-line),
+      line(length: 100%, stroke: 0.6pt + accent.lighten(62%)),
     )
   ]
 }
 
 #show regex("\p{Hangul}+"): it => if is-ko { box(it) } else { it }
 
-// Top Swiss Technical Monograph accent bar
-#rect(width: 100%, height: 2.2pt, fill: accent)
-#v(4.5pt)
-
-// Editorial Header
-#block(below: 0.62em)[
-  #grid(
-    columns: (1fr, auto),
-    align: (bottom + left, bottom + right),
-    [
-      #text(size: 19pt, weight: "bold", fill: ink, doc.name)
-      #h(6pt)
-      #text(size: 10pt, weight: "regular", fill: muted, doc.secondary_name)
-    ],
-    [
-      #text(font: "Source Code Pro", size: 8pt, fill: muted, doc.site_host)
-    ],
-  )
-  #v(2pt)
-  #text(size: 9pt, weight: "medium", fill: accent, doc.pdf_tagline)
-  #v(3.5pt)
-  #text(size: 8.1pt, fill: muted)[
+// Editorial Header (RenderCV classic inspired)
+#block(below: if is-multipage { 0.85em } else { 0.72em })[
+  #text(size: 21pt, weight: "bold", fill: accent, doc.name)
+  #h(7pt)
+  #text(size: 10.5pt, weight: "regular", fill: muted, doc.secondary_name)
+  #v(3pt)
+  #text(size: 9.4pt, weight: "regular", fill: muted, doc.pdf_tagline)
+  #v(4.5pt)
+  #text(size: 8.6pt, fill: body-ink)[
     #let first = true
     #for item in doc.links {
       if not first {
-        h(5pt)
-        text(fill: rule-line, "|")
-        h(5pt)
+        h(5.5pt)
+        text(fill: rule-line, "·")
+        h(5.5pt)
       }
       first = false
-      link(item.url)[#text(fill: ink, item.label)]
+      link(item.url)[#text(fill: body-ink, item.label)]
     }
   ]
 ]
@@ -138,38 +175,40 @@
 #render-rich(doc.summary_lead)
 
 #section-heading(doc.ui.section_experience)
-#for role in doc.experience {
-  block(breakable: false, below: if role.tracks.len() == 0 { 0.42em } else { 0.35em })[
+#for (role-idx, role) in doc.experience.enumerate() {
+  if role-idx > 0 {
+    v(if is-multipage { 0.95em } else { 0.78em }, weak: true)
+  }
+  block(sticky: role.tracks.len() > 0, breakable: false, below: if role.tracks.len() == 0 { 0.45em } else { 0.42em })[
     #grid(
       columns: (1fr, auto),
-      column-gutter: 8pt,
-      align: (left + bottom, right + bottom),
-      [#text(weight: "bold", size: body-size * 1.05, fill: ink, role.company) #text(fill: muted, "·") #text(weight: "medium", fill: body-ink, role.role)],
-      [#text(font: "Source Code Pro", size: 7.9pt, weight: "bold", fill: accent, role.period)],
+      column-gutter: 10pt,
+      align: (left + top, right + top),
+      [#text(weight: "bold", size: body-size * 1.06, fill: ink, role.company) #text(fill: muted, " · ") #text(weight: "medium", fill: body-ink, role.role)],
+      [#text(size: 8.4pt, weight: "medium", fill: muted, role.period)],
     )
     #if role.tracks.len() == 0 and role.summary != none {
-      v(2pt)
+      v(2.5pt)
       render-rich(role.summary)
     }
   ]
   for track in role.tracks {
-    block(breakable: false, below: 0.45em)[
-      #grid(
-        columns: (1fr, auto),
-        column-gutter: 8pt,
-        align: (left + bottom, right + bottom),
-        [#text(weight: "bold", fill: ink, track.title)],
-        [#text(font: "Source Code Pro", size: 7.6pt, fill: muted, track.meta_text)],
-      )
-      #v(1.8pt)
+    block(breakable: is-multipage, below: if is-multipage { if is-letter { 0.68em } else { 0.78em } } else { if is-letter { 0.52em } else { 0.64em } })[
+      #block(sticky: true, breakable: false, below: 0.24em)[
+        #grid(
+          columns: (1fr, auto),
+          column-gutter: 10pt,
+          align: (left + top, right + top),
+          [#text(weight: "bold", fill: ink, track.title)],
+          [#text(size: 8.1pt, fill: muted, track.meta_text)],
+        )
+        #if track.summary != none {
+          v(2pt)
+          text(fill: body-ink)[#render-rich(track.summary)]
+        }
+      ]
       #for bullet in track.bullets {
-        pad(left: 0.55em, bottom: 1.5pt)[
-          #grid(
-            columns: (0.78em, 1fr),
-            [#bullet-mark],
-            [#render-rich(bullet)],
-          )
-        ]
+        render-bullet(bullet)
       }
     ]
   }
@@ -177,11 +216,11 @@
 
 #section-heading(doc.ui.section_projects)
 #for proj in doc.projects {
-  block(breakable: false, below: 0.36em)[
+  block(breakable: false, below: if is-multipage { 0.62em } else { 0.46em })[
     #grid(
       columns: (1fr, auto),
-      column-gutter: 8pt,
-      align: (left + bottom, right + bottom),
+      column-gutter: 10pt,
+      align: (left + top, right + top),
       [
         #if proj.title_url != none {
           link(proj.title_url)[#text(weight: "bold", fill: ink, proj.title)]
@@ -191,19 +230,25 @@
         #text(fill: muted, " · ")
         #render-rich(proj.summary)
       ],
-      [#text(font: "Source Code Pro", size: 7.6pt, fill: muted, proj.meta_text)],
+      [#text(size: 8.1pt, fill: muted, proj.meta_text)],
     )
+    #if proj.bullets.len() > 0 {
+      v(2.5pt)
+      for bullet in proj.bullets {
+        render-bullet(bullet)
+      }
+    }
   ]
 }
 
 #if doc.talks.len() > 0 {
   section-heading(doc.ui.section_talks)
   for talk in doc.talks {
-    block(breakable: false, below: 0.40em)[
+    block(breakable: false, below: if is-multipage { 0.60em } else { 0.45em })[
       #grid(
         columns: (1fr, auto),
-        column-gutter: 8pt,
-        align: (left + bottom, right + bottom),
+        column-gutter: 10pt,
+        align: (left + top, right + top),
         [
           #if talk.title_url != none {
             link(talk.title_url)[#text(weight: "bold", fill: ink, talk.title)]
@@ -213,34 +258,34 @@
           #text(fill: muted, " · ")
           #text(fill: body-ink, talk.venue)
         ],
-        [#text(font: "Source Code Pro", size: 7.9pt, fill: muted, talk.date)],
+        [#text(size: 8.4pt, fill: muted, talk.date)],
       )
-      #v(1.6pt)
+      #v(2pt)
       #render-rich(talk.summary)
+      #if talk.bullets.len() > 0 {
+        v(2.5pt)
+        for bullet in talk.bullets {
+          render-bullet(bullet)
+        }
+      }
     ]
   }
 }
 
 #section-heading(doc.ui.section_education)
 #for edu in doc.education {
-  block(breakable: false, below: 0.42em)[
+  block(breakable: false, below: if is-multipage { 0.56em } else { 0.45em })[
     #grid(
       columns: (1fr, auto),
-      column-gutter: 8pt,
-      align: (left + bottom, right + bottom),
-      [#text(weight: "bold", fill: ink, edu.institution) #text(fill: muted, "·") #text(fill: body-ink, edu.credential)],
-      [#text(font: "Source Code Pro", size: 7.9pt, fill: muted, edu.period)],
+      column-gutter: 10pt,
+      align: (left + top, right + top),
+      [#text(weight: "bold", fill: ink, edu.institution) #text(fill: muted, " · ") #text(fill: body-ink, edu.credential)],
+      [#text(size: 8.4pt, fill: muted, edu.period)],
     )
     #if edu.bullets.len() > 0 {
-      v(1.8pt)
+      v(2.5pt)
       for bullet in edu.bullets {
-        pad(left: 0.55em, bottom: 1.3pt)[
-          #grid(
-            columns: (0.78em, 1fr),
-            [#bullet-mark],
-            [#render-rich(bullet)],
-          )
-        ]
+        render-bullet(bullet)
       }
     }
   ]
@@ -249,8 +294,9 @@
 #section-heading(doc.ui.section_skills)
 #grid(
   columns: (auto, 1fr),
-  column-gutter: 10pt,
-  row-gutter: 3.4pt,
+  column-gutter: 12pt,
+  row-gutter: if is-ko { 5.5pt } else { 4.6pt },
+  align: (left + top, left + top),
   ..for row in doc.skills {
     (
       text(weight: "bold", fill: ink, row.category),

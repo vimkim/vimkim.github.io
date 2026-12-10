@@ -8,7 +8,7 @@
 
 <p align="center"><a href="./README.md">English</a> · <strong>한국어</strong></p>
 
-`vimkim.dev`는 GitHub Pages에서 운영하는 한영 정적 이력서 사이트입니다. `uv` 기반 Python 프로젝트로 구성되어 있으며, Pydantic으로 검증된 단일 소스 `data/cv.yaml`에서 `/` (`index.html`), `/ko/` (`ko/index.html`), 그리고 6종의 1페이지 Typst PDF를 생성합니다.
+`vimkim.dev`는 GitHub Pages에서 운영하는 한영 정적 이력서 사이트입니다. `uv` 기반 Python 프로젝트로 구성되어 있으며, Pydantic으로 검증된 단일 소스 `data/cv.yaml`에서 `/` (`index.html`), `/ko/` (`ko/index.html`), 그리고 6종의 Typst PDF(영문 1페이지 이력서, 국문 2페이지 경력기술서)를 생성합니다.
 
 ## 동작 방식
 
@@ -40,7 +40,7 @@ just serve
 | `just serve-dev2` | dev2 호스트 IP에서 정적 사이트 미리보기 실행 | `192.168.4.2:8775` |
 | `just build` | 한영 HTML 페이지 및 전체 PDF 빌드 | `index.html`, `ko/index.html`, `Daehyun-Kim-CV*.pdf` |
 | `just web` | 영문 및 국문 HTML 페이지만 빌드 | `index.html`, `ko/index.html` |
-| `just pdf` | 한영 1페이지 PDF 전체 컴파일 | `Daehyun-Kim-CV{,-ko}-{a4,letter}.pdf`, 기본 PDF |
+| `just pdf` | 영문 1p·국문 2p PDF 전체 컴파일 | `Daehyun-Kim-CV{,-ko}-{a4,letter}.pdf`, 기본 PDF |
 | `just docs` | Archify 아키텍처 설명 페이지 빌드 | `docs/architecture.html`, `architecture/index.html` |
 | `just readme-diagrams` | README용 라이트/다크 SVG 내보내기 | `assets/readme/how-it-works-{light,dark}.svg` |
 | `just check` | Playwright 및 pypdf 검증 실행 | 실패 시 0이 아닌 종료 코드 반환 |
@@ -51,7 +51,7 @@ just serve
 - `data/cv.yaml`: 영문 및 국문 이력서 콘텐츠 단일 원본 데이터.
 - `src/cv_builder/`: Pydantic 스키마(`schema.py`) 및 Jinja2/Typst 빌드 CLI(`build.py`).
 - `templates/index.html.j2`, `style.css`: Swiss Technical Monograph 웹 템플릿과 테마 토큰.
-- `templates/cv.typ`: 한영 A4 및 US Letter 1페이지 레이아웃을 지원하는 Typst PDF 템플릿.
+- `templates/cv.typ`: 영문 1페이지 및 국문 2페이지 A4·US Letter 레이아웃을 지원하는 Typst PDF 템플릿.
 - `docs/architecture.archify.md`, `architecture/index.html`: Archify 설명 페이지 소스와 라이트 기본 출력물.
 - `utils/`: `justfile` 레시피가 호출하는 보조 스크립트(`build-docs.sh`, `build-readme-diagrams.sh`, `check-site.py`, `publish.sh`).
 
@@ -66,4 +66,4 @@ just docs
 just readme-diagrams
 ```
 
-`just check`는 브라우저가 다크 모드를 선호하더라도 `/`, `/ko/`, `/architecture/`가 라이트 테마로 열리는지 확인합니다. 또한 다크 모드 토글이 새로고침과 언어 전환 후에도 유지되는지, `390px` 모바일 너비에서 가로 스크롤이 없는지, 6종의 PDF가 모두 1페이지인지, README 에셋 정합성이 맞는지 함께 검사합니다.
+`just check`는 브라우저가 다크 모드를 선호하더라도 `/`, `/ko/`, `/architecture/`가 라이트 테마로 열리는지 확인합니다. 또한 다크 모드 토글이 새로고침과 언어 전환 후에도 유지되는지, `390px` 모바일 너비에서 가로 스크롤이 없는지, 영문 PDF가 1페이지이고 국문 PDF가 2페이지인지, README 에셋 정합성이 맞는지 함께 검사합니다.

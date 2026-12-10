@@ -107,6 +107,11 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
+strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
 code {
   display: inline-block;
   padding: 0.06em 0.38em;

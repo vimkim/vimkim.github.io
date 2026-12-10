@@ -138,7 +138,7 @@
     <main>
       <section id="summary" class="doc-section">
         <h2>Summary</h2>
-        <p class="lead">Database engine engineer at CUBRID since May 2024 with 204 merged public pull requests across CUBRID repositories and 184 resolved public CBRD tickets. My work centers on out-of-row storage architecture, WAL crash durability, buffer-pool concurrency, vector search, and Rust and C++ developer tooling.</p>
+        <p class="lead">Database engine engineer at CUBRID since May 2024 with <strong>204 merged public pull requests</strong> across CUBRID repositories and <strong>184 resolved public CBRD tickets</strong>. My work centers on out-of-row storage architecture, WAL crash durability, buffer-pool concurrency, vector search, and Rust/C++ terminal tooling for deterministic engineering workflows.</p>
         <dl class="rail-list">
           <div class="rail-row">
             <dt class="rail-meta">Role</dt>
@@ -169,7 +169,7 @@
             </div>
             <span class="role-period">2024.05 - Present</span>
           </div>
-          <p class="role-summary">Design, implement, and verify core engine features in C and C++ across storage management, transaction recovery, concurrency control, vector execution, and compiler build tooling.</p>
+          <p class="role-summary">Design, implement, and verify core engine features in C and C++ across storage management, transaction recovery, concurrency control, vector execution, and build/test tooling.</p>
           <div class="rail-entries">
             <article class="entry rail-row">
               <div class="rail-meta">
@@ -180,10 +180,10 @@
                 <h4>Out-of-row overflow storage (OOS)</h4>
                 <p>Led the OOS architecture separating large variable-length columns from inline 16 KB heap pages to raise row density and avoid unnecessary I/O on projection scans.</p>
                 <ul>
-                  <li>Designed and merged OOS into <code>develop</code> (<a href="https://github.com/CUBRID/cubrid/pull/7990" target="_blank" rel="noopener">CUBRID/cubrid#7990</a>, 183 files) with 24-byte inline stubs, 3-tier <code>OOS_BESTSPACE_CACHE</code>, WAL recovery, HA replication, TDE encryption, and DDL <code>STORAGE</code> clauses.</li>
-                  <li>Replaced reversible chain deletes with ADR-0008 postpone-only reclamation (<a href="https://github.com/CUBRID/cubrid/pull/8434" target="_blank" rel="noopener">CUBRID/cubrid#8434</a>) and unmodified <code>UPDATE</code> chain reuse (<a href="https://github.com/CUBRID/cubrid/pull/8559" target="_blank" rel="noopener">CUBRID/cubrid#8559</a>, <a href="https://github.com/CUBRID/cubrid/pull/8956" target="_blank" rel="noopener">#8956</a>), cutting 8 KB <code>UPDATE</code> CPU instructions to <code>0.15x</code> (I/O) and <code>0.28x</code> (warm) while verifying 3 safety invariants and liveness in TLA+.</li>
-                  <li>Eliminated per-row DML heap allocations via per-thread scratch (<a href="https://github.com/CUBRID/cubrid/pull/9033" target="_blank" rel="noopener">CUBRID/cubrid#9033</a>, <code>-4.60%</code> CPU instructions on OOS <code>UPDATE</code>) and shrank reader stack frames from <code>16.8 KB</code> to <code>128-336 B</code> (<a href="https://github.com/CUBRID/cubrid/pull/8299" target="_blank" rel="noopener">CUBRID/cubrid#8299</a>, <code>+9.64%</code> wide-scan instructions).</li>
-                  <li>Published architecture notes and talks at <a href="https://vimkim.dev/cubrid-oos-vault/" target="_blank" rel="noopener">CUBRID OOS Vault</a> and <a href="https://vimkim.dev/cubool-slides/" target="_blank" rel="noopener">OOS Storage Slides</a>.</li>
+                  <li>Designed and merged OOS into <code>develop</code> (<a href="https://github.com/CUBRID/cubrid/pull/7990" target="_blank" rel="noopener">CUBRID/cubrid#7990</a>, <strong>183 files</strong>) with 24-byte inline stubs, 3-tier <code>OOS_BESTSPACE_CACHE</code>, WAL recovery, HA replication, TDE encryption, and DDL <code>STORAGE</code> clauses.</li>
+                  <li>Replaced reversible chain deletes with ADR-0008 postpone-only reclamation (<a href="https://github.com/CUBRID/cubrid/pull/8434" target="_blank" rel="noopener">CUBRID/cubrid#8434</a>) and unmodified <code>UPDATE</code> chain reuse (<a href="https://github.com/CUBRID/cubrid/pull/8559" target="_blank" rel="noopener">CUBRID/cubrid#8559</a>, <a href="https://github.com/CUBRID/cubrid/pull/8956" target="_blank" rel="noopener">#8956</a>), cutting 8 KB <code>UPDATE</code> CPU instructions to <strong>0.15x</strong> (I/O) / <strong>0.28x</strong> (warm) while verifying 3 safety invariants and liveness in TLA+.</li>
+                  <li>Eliminated per-row DML heap allocations via per-thread scratch (<a href="https://github.com/CUBRID/cubrid/pull/9033" target="_blank" rel="noopener">CUBRID/cubrid#9033</a>, <strong>-4.60%</strong> OOS <code>UPDATE</code> CPU), shrank reader stack frames from 16.8 KB to 128–336 B (<a href="https://github.com/CUBRID/cubrid/pull/8299" target="_blank" rel="noopener">CUBRID/cubrid#8299</a>, <strong>+9.64%</strong> wide scan), and batched partitioned <code>loaddb -C</code> inserts via <code>locator_multi_insert_force()</code> (<a href="https://github.com/CUBRID/cubrid/pull/8839" target="_blank" rel="noopener">CUBRID/cubrid#8839</a>, <strong>1.5–1.9x</strong> faster on 200K-row 4-partition loads, 4.19s → 2.18s).</li>
+                  <li>Published architecture notes and talk slides at <a href="https://vimkim.dev/cubrid-oos-vault/" target="_blank" rel="noopener">CUBRID OOS Vault</a> and <a href="https://vimkim.dev/cubool-slides/" target="_blank" rel="noopener">OOS Storage Slides</a>.</li>
                 </ul>
               </div>
             </article>
@@ -194,41 +194,40 @@
               </div>
               <div class="rail-body">
                 <h4>WAL crash durability, checkpoints, and page-buffer concurrency</h4>
-                <p>Root-caused and resolved commit-loss, disabled-DWB checkpoint sync, and buffer-pool latch starvation bugs under crash and multi-session load.</p>
+                <p>Root-caused and resolved commit-loss, redundant flush, disabled-DWB checkpoint sync, and buffer-pool latch starvation bugs under crash and multi-session load.</p>
                 <ul>
-                  <li>Fixed a <code>logpb_flush_pages()</code> boundary condition (<a href="https://jira.cubrid.org/browse/CBRD-28065" target="_blank" rel="noopener">CBRD-28065</a>, <a href="https://github.com/CUBRID/cubrid/pull/8642" target="_blank" rel="noopener">CUBRID/cubrid#8642</a>), eliminating <code>20/20</code> lost acknowledged commits under <code>SIGKILL</code> crash tests with unchanged <code>fsync</code>/commit rate.</li>
-                  <li>Restored direct permanent-volume <code>fsync</code> on checkpoints when <code>double_write_buffer_size=0</code> (<a href="https://jira.cubrid.org/browse/CBRD-27093" target="_blank" rel="noopener">CBRD-27093</a>, <a href="https://github.com/CUBRID/cubrid/pull/7521" target="_blank" rel="noopener">CUBRID/cubrid#7521</a>), verified <code>0 -&gt; 4</code> base-volume <code>fsync</code> calls via <code>strace</code> and backported across <code>10.2</code> through <code>11.4</code>.</li>
-                  <li>Eliminated buffer-pool LRU frame leaks from refused conditional latches (<a href="https://jira.cubrid.org/browse/CBRD-28379" target="_blank" rel="noopener">CBRD-28379</a>, <a href="https://github.com/CUBRID/cubrid/pull/8753" target="_blank" rel="noopener">CUBRID/cubrid#8753</a>, <code>57-167 -&gt; 0</code> stranded frames out of <code>1,024</code>) and broke a 300s vacuum-vs-insert latch cycle (<a href="https://github.com/CUBRID/cubrid/pull/8350" target="_blank" rel="noopener">CUBRID/cubrid#8350</a>).</li>
+                  <li>Fixed <code>logpb_flush_pages()</code> boundary condition (<a href="https://jira.cubrid.org/browse/CBRD-28065" target="_blank" rel="noopener">CBRD-28065</a>, <a href="https://github.com/CUBRID/cubrid/pull/8642" target="_blank" rel="noopener">CUBRID/cubrid#8642</a>), eliminating <strong>20/20</strong> lost acknowledged commits under <code>SIGKILL</code> crash tests with unchanged <code>fsync</code>/commit rate, and removed redundant synchronous <code>fdatasync</code> calls on postpone commits (<a href="https://jira.cubrid.org/browse/CBRD-28046" target="_blank" rel="noopener">CBRD-28046</a>, recovering a <strong>+65%</strong> single-row OOS <code>UPDATE</code> latency regression).</li>
+                  <li>Restored direct permanent-volume <code>fsync</code> on checkpoints when <code>double_write_buffer_size=0</code> (<a href="https://jira.cubrid.org/browse/CBRD-27093" target="_blank" rel="noopener">CBRD-27093</a>, <a href="https://github.com/CUBRID/cubrid/pull/7521" target="_blank" rel="noopener">CUBRID/cubrid#7521</a>, verified 0 → 4 base-volume <code>fsync</code> calls via <code>strace</code>) and backported across <code>10.2</code> through <code>11.4</code>.</li>
+                  <li>Eliminated buffer-pool LRU frame leaks from refused conditional latches (<a href="https://jira.cubrid.org/browse/CBRD-28379" target="_blank" rel="noopener">CBRD-28379</a>, <a href="https://github.com/CUBRID/cubrid/pull/8753" target="_blank" rel="noopener">CUBRID/cubrid#8753</a>, 57–167 → <strong>0</strong> stranded frames out of 1,024) and broke a 300s vacuum-vs-insert page-latch deadlock (<a href="https://github.com/CUBRID/cubrid/pull/8350" target="_blank" rel="noopener">CUBRID/cubrid#8350</a>).</li>
                   <li>Documented page-buffer internals at <a href="https://vimkim.dev/cubrid-code-analysis/" target="_blank" rel="noopener">CUBRID Code Analysis</a>.</li>
                 </ul>
               </div>
             </article>
             <article class="entry rail-row">
               <div class="rail-meta">
-                <span class="rail-code">Vector / Core</span>
-                <span class="rail-sub">Search &amp; layout</span>
+                <span class="rail-code">Vector / SIMD</span>
+                <span class="rail-sub">Search &amp; kernels</span>
               </div>
               <div class="rail-body">
-                <h4>Vector search, SIMD kernels, and core value memory layout</h4>
-                <p>Implemented vector storage, SQL distance operators, HNSW index DDL, AVX2 vectorization, and <code>DB_VALUE</code> footprint reductions.</p>
+                <h4>Vector search engine and SIMD acceleration</h4>
+                <p>Implemented native vector storage, SQL distance operators, HNSW index DDL, and targeted AVX2 vectorization.</p>
                 <ul>
-                  <li>Built <code>DB_TYPE_VECTOR</code>, SQL distance functions, infix operators (<code>&lt;-&gt;</code>, <code>&lt;c&gt;</code>, <code>&lt;#&gt;</code>), and <code>CREATE VECTOR INDEX</code> DDL (<a href="https://github.com/CUBRID/cubrid/pull/5693" target="_blank" rel="noopener">CUBRID/cubrid#5693</a>, <a href="https://github.com/CUBRID/cubrid/pull/5999" target="_blank" rel="noopener">#5999</a>, <a href="https://github.com/CUBRID/cubrid/pull/6168" target="_blank" rel="noopener">#6168</a>, <a href="https://github.com/CUBRID/cubrid/pull/6208" target="_blank" rel="noopener">#6208</a>), then rewrote storage to contiguous <code>DB_VECTOR_FLOAT</code> (<a href="https://github.com/CUBRID/cubrid/pull/6117" target="_blank" rel="noopener">#6117</a>).</li>
-                  <li>Profiled <code>usearch</code> <code>metric_cos_gt</code> at <code>&gt;69%</code> of <code>perf</code> CPU samples and enabled per-target AVX2 SIMD vectorization (<a href="https://github.com/CUBRID/cubrid/pull/6350" target="_blank" rel="noopener">CUBRID/cubrid#6350</a>, verified via <code>objdump</code>), alongside <code>ann-benchmarks</code> harness fixes (<a href="https://github.com/CUBRID/ann-benchmarks/pull/4" target="_blank" rel="noopener">CUBRID/ann-benchmarks#4</a>).</li>
-                  <li>Reordered the <code>DB_CHAR</code> union (<a href="https://jira.cubrid.org/browse/CBRD-26026" target="_blank" rel="noopener">CBRD-26026</a>, <a href="https://github.com/CUBRID/cubrid/pull/6190" target="_blank" rel="noopener">CUBRID/cubrid#6190</a>) to shrink <code>sizeof(DB_VALUE)</code> from <code>72 B</code> to <code>64 B</code> engine-wide.</li>
+                  <li>Built <code>DB_TYPE_VECTOR</code>, SQL distance functions, infix operators (<code>&lt;-&gt;</code>, <code>&lt;c&gt;</code>, <code>&lt;#&gt;</code>), and <code>CREATE VECTOR INDEX</code> DDL (<a href="https://github.com/CUBRID/cubrid/pull/5693" target="_blank" rel="noopener">CUBRID/cubrid#5693</a>, <a href="https://github.com/CUBRID/cubrid/pull/5999" target="_blank" rel="noopener">#5999</a>, <a href="https://github.com/CUBRID/cubrid/pull/6168" target="_blank" rel="noopener">#6168</a>, <a href="https://github.com/CUBRID/cubrid/pull/6208" target="_blank" rel="noopener">#6208</a>), then rewrote internal storage to contiguous <code>DB_VECTOR_FLOAT</code> (<a href="https://github.com/CUBRID/cubrid/pull/6117" target="_blank" rel="noopener">#6117</a>).</li>
+                  <li>Profiled <code>usearch</code> <code>metric_cos_gt</code> at <strong>&gt;69%</strong> of <code>perf</code> CPU samples and enabled per-target AVX2 SIMD vectorization (<a href="https://github.com/CUBRID/cubrid/pull/6350" target="_blank" rel="noopener">CUBRID/cubrid#6350</a>, verified via <code>objdump</code>), alongside <code>ann-benchmarks</code> throughput fixes (<a href="https://github.com/CUBRID/ann-benchmarks/pull/4" target="_blank" rel="noopener">CUBRID/ann-benchmarks#4</a>).</li>
                 </ul>
               </div>
             </article>
             <article class="entry rail-row">
               <div class="rail-meta">
-                <span class="rail-code">Build / Perf</span>
-                <span class="rail-sub">Toolchains &amp; loading</span>
+                <span class="rail-code">Build / Test</span>
+                <span class="rail-sub">Toolchains &amp; CI</span>
               </div>
               <div class="rail-body">
-                <h4>Partition batch loading and modern C/C++ build tooling</h4>
-                <p>Improved bulk partition loading throughput and brought Clang, CMake presets, and Git worktree support to the engine build.</p>
+                <h4>C/C++ build system and test infrastructure modernization</h4>
+                <p>Modernized compiler support, local developer workflows, and server-booting automated test coverage across the engine.</p>
                 <ul>
-                  <li>Batched server-side partitioned <code>loaddb -C</code> inserts with <code>locator_multi_insert_force()</code> (<a href="https://github.com/CUBRID/cubrid/pull/8839" target="_blank" rel="noopener">CUBRID/cubrid#8839</a>), speeding up 200K-row 4-partition loads by <code>1.5-1.9x</code> (<code>4.19s -&gt; 2.18s</code>).</li>
-                  <li>Added Clang 14/17 and GCC 11/14 build support (<a href="https://github.com/CUBRID/cubrid/pull/6189" target="_blank" rel="noopener">#6189</a>), <code>CMakePresets.json</code> (<a href="https://github.com/CUBRID/cubrid/pull/5311" target="_blank" rel="noopener">#5311</a>), Git worktree builds (<a href="https://github.com/CUBRID/cubrid/pull/5275" target="_blank" rel="noopener">#5275</a>), and expanded OOS CTest coverage to 80+ suites.</li>
+                  <li>Added Clang 14/17 and GCC 11/14 build support (<a href="https://github.com/CUBRID/cubrid/pull/6189" target="_blank" rel="noopener">CUBRID/cubrid#6189</a>), <code>CMakePresets.json</code> with Ninja and <code>compile_commands.json</code> (<a href="https://github.com/CUBRID/cubrid/pull/5311" target="_blank" rel="noopener">#5311</a>), and Git worktree build support (<a href="https://github.com/CUBRID/cubrid/pull/5275" target="_blank" rel="noopener">#5275</a>).</li>
+                  <li>Built standalone server-booting OOS GoogleTest fixtures and expanded OOS CTest coverage to <strong>80+</strong> suites across storage, recovery, and concurrency invariants.</li>
                 </ul>
               </div>
             </article>
@@ -275,66 +274,65 @@
           </article>
           <article class="entry rail-row">
             <div class="rail-meta">
-              <span class="rail-label">SQL Tooling</span>
-              <span class="rail-sub">Python, Rust, Lua</span>
+              <span class="rail-label">Agent Tooling</span>
+              <span class="rail-sub">Python, Rust, Go</span>
+            </div>
+            <div class="rail-body">
+              <div class="entry-title-row">
+                <h3><a href="https://github.com/vimkim/herdr-commander" target="_blank" rel="noopener">Herdr &amp; Coding-Agent Terminal Suite</a></h3>
+              </div>
+              <p>Event-driven multi-agent orchestration and interactive terminal tools built around the Herdr multiplexer and deterministic SQLite task ledgers.</p>
+              <ul>
+                <li><a href="https://github.com/vimkim/herdr-commander" target="_blank" rel="noopener">herdr-commander</a> (event-driven Unix-socket multi-agent orchestrator for Herdr) and <a href="https://github.com/vimkim/herdr-next-to-current" target="_blank" rel="noopener">herdr-next-to-current</a> (opens Herdr tabs and workspaces beside the active item).</li>
+                <li><a href="https://github.com/vimkim/work-tracker" target="_blank" rel="noopener">work-tracker</a> (Rust SQLite WAL task ledger), <a href="https://github.com/vimkim/pathfinder-tui" target="_blank" rel="noopener">pathfinder-tui</a> (Rust <code>path:line</code> finder for agent prompting), and <a href="https://github.com/vimkim/grill-tui" target="_blank" rel="noopener">grill-tui</a> (Go Q&amp;A worksheet TUI).</li>
+              </ul>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-label">DB Tooling</span>
+              <span class="rail-sub">Python, Rust, Go, Lua</span>
             </div>
             <div class="rail-body">
               <div class="entry-title-row">
                 <h3><a href="https://github.com/vimkim/cubrid-language-tools" target="_blank" rel="noopener">CUBRID SQL Language &amp; Diagnostics Suite</a></h3>
               </div>
-              <p>Shared CUBRID SQL LSP engine, offline diagnostics CLI, and editor/terminal integrations alongside native broker log and memory-dump analyzers.</p>
+              <p>Shared CUBRID SQL LSP engine, offline diagnostics CLI, commit-pinned CI verifier, and native broker log and memory-dump analyzers.</p>
               <ul>
                 <li><a href="https://github.com/vimkim/cubrid-language-tools" target="_blank" rel="noopener">cubrid-language-tools</a> powers completion and offline SQL diagnostics across <a href="https://github.com/vimkim/cubrid.nvim" target="_blank" rel="noopener">cubrid.nvim</a> and <a href="https://github.com/vimkim/csql-future" target="_blank" rel="noopener">csql-future</a>.</li>
-                <li><a href="https://github.com/vimkim/cubrid-logtopbind-rs" target="_blank" rel="noopener">cubrid-logtopbind-rs</a> (Rust) and <a href="https://github.com/vimkim/cubrid-memmondiff" target="_blank" rel="noopener">cubrid-memmondiff</a> (Go) parse broker SQL binds and diff engine memory dumps.</li>
+                <li><a href="https://github.com/vimkim/cubrid-ci" target="_blank" rel="noopener">cubrid-ci</a> (SHA-256 commit-pinned GitHub Actions verifier), <a href="https://github.com/vimkim/cubrid-logtopbind-rs" target="_blank" rel="noopener">cubrid-logtopbind-rs</a> (Rust broker log analyzer), and <a href="https://github.com/vimkim/cubrid-memmondiff" target="_blank" rel="noopener">cubrid-memmondiff</a> (Go memory-dump differ).</li>
               </ul>
             </div>
           </article>
           <article class="entry rail-row">
             <div class="rail-meta">
-              <span class="rail-label">Terminal &amp; WASM</span>
+              <span class="rail-label">Terminal / Rust</span>
               <span class="rail-sub">Rust, Ratatui, WASM</span>
             </div>
             <div class="rail-body">
               <div class="entry-title-row">
-                <h3><a href="https://github.com/vimkim/patchers" target="_blank" rel="noopener">patchers &amp; zellij-new-tab-next-to-current</a></h3>
+                <h3><a href="https://github.com/vimkim/zellij-new-tab-next-to-current" target="_blank" rel="noopener">Terminal Productivity TUIs &amp; Plugins</a></h3>
               </div>
-              <p>Developer terminal utilities in Rust: an interactive Ratatui diff-hunk slicer (<a href="https://github.com/vimkim/patchers" target="_blank" rel="noopener">patchers</a>) and a Zellij WebAssembly tab-placement plugin (<a href="https://github.com/vimkim/zellij-new-tab-next-to-current" target="_blank" rel="noopener">zellij-new-tab-next-to-current</a>).</p>
+              <p>Focused Rust terminal plugins and TUI utilities for multiplexer tab navigation, code search, and diff curation.</p>
+              <ul>
+                <li><a href="https://github.com/vimkim/zellij-new-tab-next-to-current" target="_blank" rel="noopener">zellij-new-tab-next-to-current</a>: Zellij WebAssembly plugin opening new tabs immediately beside the focused tab.</li>
+                <li><a href="https://github.com/vimkim/dirpick" target="_blank" rel="noopener">dirpick</a> (keyboard-driven filesystem workbench with fuzzy content search and syntax previews) and <a href="https://github.com/vimkim/patchers" target="_blank" rel="noopener">patchers</a> (interactive Ratatui diff-hunk slicer).</li>
+              </ul>
             </div>
           </article>
           <article class="entry rail-row">
             <div class="rail-meta">
               <span class="rail-label">Linux Systems</span>
-              <span class="rail-sub">Python, Go, Rust</span>
+              <span class="rail-sub">Python, Go</span>
             </div>
             <div class="rail-body">
               <div class="entry-title-row">
-                <h3><a href="https://github.com/vimkim/cpuperf-tui" target="_blank" rel="noopener">Linux CPU Policy, HID Hardware, and Filesystem TUIs</a></h3>
+                <h3><a href="https://github.com/vimkim/cpuperf-tui" target="_blank" rel="noopener">Linux Kernel &amp; Hardware TUIs</a></h3>
               </div>
-              <p>Terminal system utilities combining domain-validated planning with hardware and filesystem control.</p>
+              <p>Terminal system utilities combining domain-validated planning with Linux kernel and hardware interfaces.</p>
               <ul>
                 <li><a href="https://github.com/vimkim/cpuperf-tui" target="_blank" rel="noopener">cpuperf-tui</a>: five-layer Linux CPU frequency policy inspector and Textual TUI reconciling TuneD, <code>cpupower</code>, and <code>sysfs</code>.</li>
                 <li><a href="https://github.com/vimkim/ledtui" target="_blank" rel="noopener">ledtui</a>: Go Bubble Tea TUI controlling motherboard ARGB headers over Linux <code>/dev/hidraw</code>.</li>
-                <li><a href="https://github.com/vimkim/dirpick" target="_blank" rel="noopener">dirpick</a>: Rust keyboard-driven filesystem workbench with fuzzy content search and syntax-highlighted previews.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="entry rail-row">
-            <div class="rail-meta">
-              <span class="rail-label">Workflows &amp; Web</span>
-              <span class="rail-sub">Rust, Python, WASM</span>
-            </div>
-            <div class="rail-body">
-              <div class="entry-title-row">
-                <h3><a href="https://github.com/vimkim/herdr-commander" target="_blank" rel="noopener">Multi-Agent Orchestration, CI Evidence, and Live Web Utilities</a></h3>
-                <a class="btn btn-live" href="https://vimkim.dev/markdown-to-jira-confluence-online/" target="_blank" rel="noopener">
-                  <span>WASM Converter</span>
-                  <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
-                </a>
-              </div>
-              <p>Event-driven developer workflow CLIs, deterministic CI verifiers, and browser WebAssembly converters.</p>
-              <ul>
-                <li><a href="https://github.com/vimkim/herdr-commander" target="_blank" rel="noopener">herdr-commander</a>, <a href="https://github.com/vimkim/work-tracker" target="_blank" rel="noopener">work-tracker</a> (Rust SQLite WAL ledger), and <a href="https://github.com/vimkim/cubrid-ci" target="_blank" rel="noopener">cubrid-ci</a> (SHA-256 commit-pinned GitHub Actions verifier).</li>
-                <li><a href="https://vimkim.dev/markdown-to-jira-confluence-online/" target="_blank" rel="noopener">markdown-to-jira-confluence-online</a> (client-side Rust WebAssembly Markdown-to-Jira/Confluence converter).</li>
               </ul>
             </div>
           </article>
@@ -455,20 +453,20 @@
         <h2>Skills</h2>
         <dl class="rail-list">
           <div class="rail-row">
-            <dt class="rail-meta">Primary</dt>
+            <dt class="rail-meta">Languages</dt>
             <dd class="rail-body">C++, C, Rust, SQL, Python</dd>
           </div>
           <div class="rail-row">
-            <dt class="rail-meta">Systems &amp; Verify</dt>
-            <dd class="rail-body">Linux, POSIX, <code>TLA+</code>, <code>gdb</code>, <code>perf</code>, <code>strace</code>, <code>uftrace</code>, <code>ASAN/LSAN</code>, <code>objdump</code>, <code>clang</code>, <code>cmake</code></dd>
+            <dt class="rail-meta">Systems &amp; Profiling</dt>
+            <dd class="rail-body">Linux, gdb, perf, strace, uftrace, CMake</dd>
           </div>
           <div class="rail-row">
             <dt class="rail-meta">Tooling</dt>
-            <dd class="rail-body"><code>git</code>, GitHub Actions, <code>nushell</code>, <code>bash</code>, <code>zsh</code>, Neovim, <code>just</code>, <code>uv</code>, <code>docker</code></dd>
+            <dd class="rail-body">git, GitHub Actions, nushell, bash, zsh, Neovim, just, uv, docker</dd>
           </div>
           <div class="rail-row">
-            <dt class="rail-meta">Platforms</dt>
-            <dd class="rail-body">Arch Linux, Rocky Linux, Ubuntu</dd>
+            <dt class="rail-meta">Operating Systems</dt>
+            <dd class="rail-body">Fedora, Arch Linux, Rocky Linux, Ubuntu</dd>
           </div>
           <div class="rail-row">
             <dt class="rail-meta">Familiar</dt>

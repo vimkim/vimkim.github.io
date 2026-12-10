@@ -65,19 +65,21 @@ def check_static_artifacts() -> None:
     assert "let theme = 'light';" in served_text, "Expected `let theme = 'light';` in architecture/index.html"
 
     pdf_checks = (
-        ("Daehyun-Kim-CV-a4.pdf", "Daehyun Kim"),
-        ("Daehyun-Kim-CV-letter.pdf", "Daehyun Kim"),
-        ("Daehyun-Kim-CV.pdf", "Daehyun Kim"),
-        ("Daehyun-Kim-CV-ko-a4.pdf", "김대현"),
-        ("Daehyun-Kim-CV-ko-letter.pdf", "김대현"),
-        ("Daehyun-Kim-CV-ko.pdf", "김대현"),
+        ("Daehyun-Kim-CV-a4.pdf", 1, "Daehyun Kim"),
+        ("Daehyun-Kim-CV-letter.pdf", 1, "Daehyun Kim"),
+        ("Daehyun-Kim-CV.pdf", 1, "Daehyun Kim"),
+        ("Daehyun-Kim-CV-ko-a4.pdf", 2, "김대현"),
+        ("Daehyun-Kim-CV-ko-letter.pdf", 2, "김대현"),
+        ("Daehyun-Kim-CV-ko.pdf", 2, "김대현"),
     )
-    for pdf_name, expected_token in pdf_checks:
+    for pdf_name, expected_pages, expected_token in pdf_checks:
         pdf_path = REPO_ROOT / pdf_name
         assert pdf_path.is_file() and pdf_path.stat().st_size > 5000, f"Invalid PDF: {pdf_path}"
         reader = PdfReader(str(pdf_path))
-        assert len(reader.pages) == 1, f"{pdf_name} must be 1 page, got {len(reader.pages)}"
-        extracted = reader.pages[0].extract_text() or ""
+        assert len(reader.pages) == expected_pages, (
+            f"{pdf_name} must be {expected_pages} page(s), got {len(reader.pages)}"
+        )
+        extracted = "\n".join((page.extract_text() or "") for page in reader.pages)
         assert expected_token in extracted, f"{pdf_name} missing expected text {expected_token!r}"
 
     svg_names = (

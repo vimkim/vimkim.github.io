@@ -12,12 +12,13 @@ from pydantic import BaseModel, ConfigDict, Field
 _INLINE_TOKEN_RE = re.compile(
     r"(?P<link>\[(?P<link_text>[^\]]+)\]\((?P<link_url>[^)]+)\))"
     r"|(?P<code>`(?P<code_text>[^`]+)`)"
+    r"|(?P<strong_tok>\*\*(?P<strong_text>[^*]+)\*\*)"
     r"|(?P<emph>\*(?P<emph_text>[^*]+)\*)"
 )
 
 
 def parse_inline_segments(text: str) -> list[dict[str, str]]:
-    """Parse inline links, code spans, and italics into typed segment dicts."""
+    """Parse inline links, code spans, bold, and italics into typed segment dicts."""
     segments: list[dict[str, str]] = []
     cursor = 0
     for match in _INLINE_TOKEN_RE.finditer(text):
@@ -33,6 +34,8 @@ def parse_inline_segments(text: str) -> list[dict[str, str]]:
             )
         elif match.group("code") is not None:
             segments.append({"kind": "code", "value": match.group("code_text")})
+        elif match.group("strong_tok") is not None:
+            segments.append({"kind": "strong", "value": match.group("strong_text")})
         elif match.group("emph") is not None:
             segments.append({"kind": "emph", "value": match.group("emph_text")})
         cursor = match.end()
@@ -42,7 +45,7 @@ def parse_inline_segments(text: str) -> list[dict[str, str]]:
 
 
 def render_inline_html(text: str) -> Markup:
-    """Convert inline markdown links, code spans, and italics to safe HTML."""
+    """Convert inline markdown links, code spans, bold, and italics to safe HTML."""
     parts: list[str] = []
     for seg in parse_inline_segments(text):
         kind = seg["kind"]
@@ -55,6 +58,8 @@ def render_inline_html(text: str) -> Markup:
             parts.append(f'<a href="{url}"{attrs}>{val}</a>')
         elif kind == "code":
             parts.append(f"<code>{val}</code>")
+        elif kind == "strong":
+            parts.append(f"<strong>{val}</strong>")
         elif kind == "emph":
             parts.append(f"<em>{val}</em>")
     return Markup("".join(parts))
@@ -108,6 +113,7 @@ class ProjectEntry(StrictModel):
     summary: str
     bullets: list[str] = Field(default_factory=list)
     pdf_summary: str | None = None
+    pdf_bullets: list[str] | None = None
     include_in_pdf: bool = True
 
 
@@ -125,6 +131,7 @@ class TalkEntry(StrictModel):
     bullets: list[str] = Field(default_factory=list)
     links: list[TalkLink] = Field(default_factory=list)
     pdf_summary: str | None = None
+    pdf_bullets: list[str] | None = None
     include_in_pdf: bool = True
 
 
@@ -133,6 +140,7 @@ class EducationEntry(StrictModel):
     institution: str
     credential: str
     bullets: list[str] = Field(default_factory=list)
+    pdf_bullets: list[str] | None = None
     include_in_pdf: bool = True
 
 
@@ -191,6 +199,7 @@ class LocaleCV(StrictModel):
     pdf_a4_file: str
     pdf_letter_file: str
     pdf_default_file: str
+    pdf_expected_pages: int = 1
     alt_pdf_a4_file: str
     alt_pdf_letter_file: str
     links: list[LinkItem]
