@@ -79,6 +79,7 @@ def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
                 "company": role.company,
                 "role": role.role,
                 "period": role.period,
+                "summary": parse_inline_segments(role.pdf_summary or role.summary) if not tracks else None,
                 "tracks": tracks,
             }
         )

@@ -94,6 +94,7 @@ class ExperienceRole(StrictModel):
     period: str
     location: str | None = None
     summary: str
+    pdf_summary: str | None = None
     tracks: list[ExperienceTrack] = Field(default_factory=list)
 
 

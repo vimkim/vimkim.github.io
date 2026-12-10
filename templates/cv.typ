@@ -139,7 +139,7 @@
 
 #section-heading(doc.ui.section_experience)
 #for role in doc.experience {
-  block(breakable: false, below: 0.35em)[
+  block(breakable: false, below: if role.tracks.len() == 0 { 0.42em } else { 0.35em })[
     #grid(
       columns: (1fr, auto),
       column-gutter: 8pt,
@@ -147,6 +147,10 @@
       [#text(weight: "bold", size: body-size * 1.05, fill: ink, role.company) #text(fill: muted, "·") #text(weight: "medium", fill: body-ink, role.role)],
       [#text(font: "Source Code Pro", size: 7.9pt, weight: "bold", fill: accent, role.period)],
     )
+    #if role.tracks.len() == 0 and role.summary != none {
+      v(2pt)
+      render-rich(role.summary)
+    }
   ]
   for track in role.tracks {
     block(breakable: false, below: 0.45em)[

@@ -562,6 +562,10 @@ dt.rail-meta {
   color: var(--body);
 }
 
+.role-summary:last-child {
+  margin-bottom: 0;
+}
+
 .entry h3 a {
   color: var(--ink);
   text-decoration-color: var(--line-strong);

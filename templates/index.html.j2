@@ -155,7 +155,7 @@
             <span class="role-period">{{ role.period }}</span>
           </div>
           <p class="role-summary">{{ role.summary | inline_html }}</p>
-
+          {% if role.tracks %}
           <div class="rail-entries">
             {% for track in role.tracks %}
             <article class="entry rail-row">
@@ -177,6 +177,7 @@
             </article>
             {% endfor %}
           </div>
+          {% endif %}
         </div>
         {% endfor %}
       </section>

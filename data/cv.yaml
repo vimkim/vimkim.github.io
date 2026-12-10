@@ -122,6 +122,12 @@ en:
           bullets:
             - "Batched server-side partitioned `loaddb -C` inserts with `locator_multi_insert_force()` ([CUBRID/cubrid#8839](https://github.com/CUBRID/cubrid/pull/8839)), speeding up 200K-row 4-partition loads by `1.5-1.9x` (`4.19s -> 2.18s`)."
             - "Added Clang 14/17 and GCC 11/14 build support ([#6189](https://github.com/CUBRID/cubrid/pull/6189)), `CMakePresets.json` ([#5311](https://github.com/CUBRID/cubrid/pull/5311)), Git worktree builds ([#5275](https://github.com/CUBRID/cubrid/pull/5275)), and expanded OOS CTest coverage to 80+ suites."
+    - company: "Eighth United States Army, USAG Daegu (KATUSA)"
+      role: "Sergeant, Senior KATUSA"
+      period: "2020.06 - 2021.12"
+      summary: "Served as Senior KATUSA at U.S. Army Garrison Daegu, acting as the primary liaison between ROK Army KATUSA personnel and U.S. Army command in a bilingual English-Korean environment."
+      pdf_summary: "Liaison between KATUSA personnel and U.S. Army command in bilingual operations (completed mandatory military service)."
+      tracks: []
   projects:
     - meta_code: "Systems / CLI"
       meta_sub: "Rust, crates.io"
@@ -332,6 +338,12 @@ ko:
           bullets:
             - "파티션 테이블 `loaddb -C`를 `locator_multi_insert_force()` 배치 경로로 전환해([CUBRID/cubrid#8839](https://github.com/CUBRID/cubrid/pull/8839)) 20만 행 적재를 `1.5-1.9x`(`4.19s -> 2.18s`) 가속했습니다."
             - "Clang 14/17 및 GCC 11/14 빌드 지원([#6189](https://github.com/CUBRID/cubrid/pull/6189)), `CMakePresets.json`([#5311](https://github.com/CUBRID/cubrid/pull/5311)), Git worktree 빌드([#5275](https://github.com/CUBRID/cubrid/pull/5275))를 추가하고 OOS CTest를 80+ 스위트로 확장했습니다."
+    - company: "주한미군 제8군 대구기지사령부 (USAG Daegu, KATUSA)"
+      role: "병장, 선임병장 (Senior KATUSA) · 만기전역"
+      period: "2020.06 - 2021.12"
+      summary: "주한미군 대구기지사령부 선임병장으로 복무하며 한영 이중언어 환경에서 한국군지원단 장병과 미군 지휘부 간 연락·조율 업무를 수행했습니다."
+      pdf_summary: "한영 이중언어 환경에서 한국군지원단 장병과 미군 지휘부 간 연락·조율 담당."
+      tracks: []
   projects:
     - meta_code: "시스템 · CLI"
       meta_sub: "Rust, crates.io"
