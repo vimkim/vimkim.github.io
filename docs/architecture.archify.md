@@ -66,7 +66,7 @@ Every page opens in light theme first so system dark mode never overrides the pa
 | toggle | browser | Flip data-theme attribute | return |
 
 @facts id=theme-tokens
-| Default tokens | `:root` defines light paper tokens (`#f7f5f0` background, `#0f766e` accent) in `style.css`. |
+| Default tokens | `:root` defines light tokens (`#ffffff` background, `#0f766e` accent) in `style.css`. |
 | Dark opt-in | `:root[data-theme="dark"]` overrides surface and border tokens (`#0d1117` background, `#2dd4bf` accent). |
 | Print reset | `@media print` resets both `:root` and `:root[data-theme="dark"]` to white paper. |
 | Explainer patch | `utils/build-docs.sh` asserts `let theme = 'auto';` in `docs/architecture.html` and writes `'light'` to `architecture/index.html`. |

@@ -165,6 +165,9 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
 
             if screenshots_dir:
                 page.screenshot(path=str(screenshots_dir / "site-dark.png"), full_page=True)
+                page.emulate_media(media="print")
+                page.screenshot(path=str(screenshots_dir / "site-print.png"), full_page=True)
+                page.emulate_media(media="screen")
 
             # Verify /architecture opens in light theme despite OS dark preference.
             page.goto(f"{base_url}/architecture/", wait_until="networkidle")
