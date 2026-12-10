@@ -21,7 +21,7 @@ serve-dev2:
 check:
     uv run --with playwright utils/check-site.py
 
-# Trigger manual GitHub Pages deployment from origin/master.
+# Trigger manual GitHub Pages deployment from origin/main.
 publish:
     utils/publish.sh
 

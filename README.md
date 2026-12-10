@@ -42,7 +42,7 @@ Run `just` to list all public recipes, or `just --choose` to pick one interactiv
 | `just docs` | Build the Archify site explainer | `docs/architecture.html` and `architecture/index.html` |
 | `just readme-diagrams` | Export light and dark README SVGs | `assets/readme/how-it-works-{light,dark}.svg` |
 | `just check` | Run Playwright theme, layout, and asset checks | Exits non-zero on failure |
-| `just publish` | Trigger manual GitHub Pages deployment from `origin/master` | Runs `pages.yml` (`workflow_dispatch`) |
+| `just publish` | Trigger manual GitHub Pages deployment from `origin/main` | Runs `pages.yml` (`workflow_dispatch`) |
 
 Key repository files:
 

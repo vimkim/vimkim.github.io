@@ -4,8 +4,8 @@ Tier 1 solo repository for `https://vimkim.dev/`.
 
 ## Branch and deployment
 
-- The default and integration branch is `master`. Edit inside a sibling task worktree and integrate via `git-tier1-land`.
-- GitHub Pages deploys manually from `origin/master` via `just publish` (`.github/workflows/pages.yml`, `workflow_dispatch` only), staging only `index.html`, `style.css`, `architecture/`, `images/`, `Daehyun-Kim-CV*.pdf`, `CNAME`, and `.nojekyll`.
+- The default and integration branch is `main`. Edit inside a sibling task worktree and integrate via `git-tier1-land`.
+- GitHub Pages deploys manually from `origin/main` via `just publish` (`.github/workflows/pages.yml`, `workflow_dispatch` only), staging only `index.html`, `style.css`, `architecture/`, `images/`, `Daehyun-Kim-CV*.pdf`, `CNAME`, and `.nojekyll`.
 - Obtain explicit approval before running `just publish` or deploying.
 
 ## Content and build invariants

@@ -42,7 +42,7 @@ just pdf
 | `just docs` | Archify 아키텍처 설명 페이지 빌드 | `docs/architecture.html`, `architecture/index.html` |
 | `just readme-diagrams` | README용 라이트/다크 SVG 내보내기 | `assets/readme/how-it-works-{light,dark}.svg` |
 | `just check` | Playwright 테마, 레이아웃, 에셋 검증 실행 | 실패 시 0이 아닌 종료 코드 반환 |
-| `just publish` | `origin/master`에서 GitHub Pages 수동 배포 실행 | `pages.yml` (`workflow_dispatch`) 트리거 |
+| `just publish` | `origin/main`에서 GitHub Pages 수동 배포 실행 | `pages.yml` (`workflow_dispatch`) 트리거 |
 
 주요 파일 구성:
 

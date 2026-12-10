@@ -5,8 +5,8 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
 branch="$(git rev-parse --abbrev-ref HEAD)"
-if [[ "$branch" != "master" ]]; then
-  echo "error: publish must run from master (current: $branch)" >&2
+if [[ "$branch" != "main" ]]; then
+  echo "error: publish must run from main (current: $branch)" >&2
   exit 1
 fi
 
@@ -15,16 +15,16 @@ if [[ -n "$(git status --porcelain)" ]]; then
   exit 1
 fi
 
-git fetch origin master --quiet
+git fetch origin main --quiet
 local_head="$(git rev-parse HEAD)"
-remote_head="$(git rev-parse origin/master)"
+remote_head="$(git rev-parse origin/main)"
 if [[ "$local_head" != "$remote_head" ]]; then
-  echo "error: master ($local_head) does not match origin/master ($remote_head); push or sync first" >&2
+  echo "error: main ($local_head) does not match origin/main ($remote_head); push or sync first" >&2
   exit 1
 fi
 
 just check
 
-gh workflow run pages.yml --ref master
+gh workflow run pages.yml --ref main
 sleep 2
 gh run list --workflow pages.yml --limit 1
