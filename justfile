@@ -21,6 +21,10 @@ serve-dev2:
 check:
     uv run --with playwright utils/check-site.py
 
+# Trigger manual GitHub Pages deployment from origin/master.
+publish:
+    utils/publish.sh
+
 # Build the Archify /architecture explainer.
 docs:
     ARCHIFY="{{archify}}" utils/build-docs.sh
