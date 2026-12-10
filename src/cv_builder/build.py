@@ -58,6 +58,42 @@ def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
         for item in locale.links
         if item.show_in_pdf
     ]
+    experience = []
+    for role in locale.experience:
+        tracks = []
+        for track in role.tracks:
+            if not track.include_in_pdf:
+                continue
+            bullets = track.pdf_bullets if track.pdf_bullets is not None else track.bullets
+            if not bullets:
+                bullets = [track.summary]
+            tracks.append(
+                {
+                    "title": track.title,
+                    "meta_text": f"{track.meta_code} · {track.meta_sub}",
+                    "bullets": [parse_inline_segments(b) for b in bullets],
+                }
+            )
+        experience.append(
+            {
+                "company": role.company,
+                "role": role.role,
+                "period": role.period,
+                "tracks": tracks,
+            }
+        )
+
+    projects = [
+        {
+            "title": proj.title,
+            "title_url": proj.title_url or proj.live_url,
+            "meta_text": proj.meta_sub,
+            "summary": parse_inline_segments(proj.pdf_summary or proj.summary),
+        }
+        for proj in locale.projects
+        if proj.include_in_pdf
+    ]
+
     education = [
         {
             "period": edu.period,
@@ -68,21 +104,7 @@ def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
         for edu in locale.education
         if edu.include_in_pdf
     ]
-    work = []
-    for item in locale.work:
-        if not item.include_in_pdf:
-            continue
-        bullets = item.pdf_bullets if item.pdf_bullets is not None else item.bullets
-        if not bullets:
-            bullets = [item.summary]
-        work.append(
-            {
-                "title": item.title,
-                "title_url": item.title_url,
-                "meta_text": f"{item.meta_code} · {item.meta_sub}",
-                "bullets": [parse_inline_segments(b) for b in bullets],
-            }
-        )
+
     skills = [
         {
             "category": row.category,
@@ -100,16 +122,15 @@ def _pdf_payload(doc: CVDocument, locale: LocaleCV) -> dict[str, Any]:
         "links": links,
         "ui": {
             "section_summary": locale.ui.section_summary,
+            "section_experience": locale.ui.section_experience,
+            "section_projects": locale.ui.section_projects,
             "section_education": locale.ui.section_education,
-            "section_work": locale.ui.section_work,
-            "section_interests": locale.ui.section_interests,
             "section_skills": locale.ui.section_skills,
-            "interests_label": locale.ui.interests_label,
         },
         "summary_lead": parse_inline_segments(locale.summary_lead),
+        "experience": experience,
+        "projects": projects,
         "education": education,
-        "work": work,
-        "interests": parse_inline_segments(locale.interests),
         "skills": skills,
     }
 
@@ -127,6 +148,9 @@ def build_pdfs(doc: CVDocument, repo_root: pathlib.Path) -> list[pathlib.Path]:
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = pathlib.Path(tmp)
+        local_tpl = tmp_dir / "cv.typ"
+        shutil.copy2(template_path, local_tpl)
+
         for locale in (doc.en, doc.ko):
             payload_path = tmp_dir / f"cv-{locale.lang}.json"
             payload_path.write_text(
@@ -140,12 +164,6 @@ def build_pdfs(doc: CVDocument, repo_root: pathlib.Path) -> list[pathlib.Path]:
                 ("us-letter", repo_root / locale.pdf_letter_file),
             )
             for paper, out_pdf in variants:
-                # Typst requires --root covering both template and JSON input; pass data path relative to root / or copy template.
-                # Simpler: put JSON inside repo_root / build/ temporarily or set --root / if needed.
-                # Instead, write JSON into tmp_dir alongside a symlink or copy of template? Copying template avoids root limits.
-                local_tpl = tmp_dir / "cv.typ"
-                if not local_tpl.exists():
-                    shutil.copy2(template_path, local_tpl)
                 cmd = [
                     "typst",
                     "compile",

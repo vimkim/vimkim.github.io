@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>김대현 | 이력서</title>
-  <meta name="description" content="김대현 이력서: 스토리지 엔진 내부 구조, 벡터 검색, 시스템 프로그래밍과 Rust, C, C++에 집중하는 CUBRID 데이터베이스 엔진 개발자." />
+  <meta name="description" content="김대현 이력서: 스토리지 엔진 내부 구조, 장애 복구 내구성, 동시성 제어, 벡터 검색, Rust/C++ 시스템 도구에 집중하는 CUBRID 데이터베이스 엔진 개발자." />
   <meta name="author" content="Daehyun Kim" />
   <meta property="og:title" content="김대현 | 이력서" />
-  <meta property="og:description" content="김대현 이력서: 스토리지 엔진 내부 구조, 벡터 검색, 시스템 프로그래밍과 Rust, C, C++에 집중하는 CUBRID 데이터베이스 엔진 개발자." />
+  <meta property="og:description" content="김대현 이력서: 스토리지 엔진 내부 구조, 장애 복구 내구성, 동시성 제어, 벡터 검색, Rust/C++ 시스템 도구에 집중하는 CUBRID 데이터베이스 엔진 개발자." />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://vimkim.dev/ko/" />
   <link rel="canonical" href="https://vimkim.dev/ko/" />
@@ -49,6 +49,9 @@
       <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
       <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
     </symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24">
+      <path d="M14 4h6v6M10 14 20 4M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
   </svg>
 
   <div class="monograph-shell">
@@ -56,7 +59,8 @@
       <nav class="top-nav" aria-label="Primary">
         <div class="nav-links">
           <a href="#summary">소개</a>
-          <a href="#work">경력 및 프로젝트</a>
+          <a href="#experience">경력</a>
+          <a href="#projects">프로젝트</a>
           <a href="#education">학력</a>
           <a href="#skills">기술 스택</a>
           <a href="#contact">연락처</a>
@@ -85,7 +89,7 @@
           <h1>김대현</h1>
           <span class="name-secondary">Daehyun Kim</span>
         </div>
-        <p class="headline">스토리지 엔진 내부 구조, 벡터 검색, 시스템 프로그래밍에 집중하는 CUBRID 데이터베이스 엔진 개발자입니다.</p>
+        <p class="headline">스토리지 엔진 내부 구조, 장애 복구 내구성, 벡터 검색, 시스템 도구에 집중하는 CUBRID 데이터베이스 엔진 개발자입니다.</p>
 
         <div class="contact-strip" aria-label="Contact links">
           <a class="btn btn-chip" href="mailto:kimdhyungg@gmail.com">
@@ -133,94 +137,194 @@
     <main>
       <section id="summary" class="doc-section">
         <h2>소개</h2>
-        <p class="lead">CUBRID 데이터베이스 엔진의 스토리지, SQL 시맨틱, 벡터 검색, 성능 영역을 개발합니다. 최근에는 대용량 컬럼을 힙 레코드 외부에 저장하는 OOS 에픽과 벡터 타입, 연산자, 함수 구현을 맡았고, 일상 개발을 돕는 CLI 도구와 AI 협업 워크플로도 함께 만들고 있습니다.</p>
+        <p class="lead">2024년 5월부터 CUBRID 데이터베이스 엔진 개발자로 근무하며 공개 CUBRID 저장소에서 204건의 머지된 PR과 184건의 완료된 공개 CBRD 이슈를 수행했습니다. 대용량 컬럼 분리 저장 아키텍처, WAL 커밋 내구성, 버퍼 풀 동시성, 벡터 검색, Rust·C++ 시스템 도구 개발에 집중합니다.</p>
         <dl class="rail-list">
           <div class="rail-row">
             <dt class="rail-meta">직무</dt>
-            <dd class="rail-body">CUBRID 데이터베이스 엔진 개발자</dd>
+            <dd class="rail-body">CUBRID 데이터베이스 엔진 개발자 (2024.05 - 현재)</dd>
+          </div>
+          <div class="rail-row">
+            <dt class="rail-meta">공개 기여</dt>
+            <dd class="rail-body">공개 CUBRID 저장소 8곳에서 PR 204건 머지, 공개 CBRD 이슈 184건 해결</dd>
+          </div>
+          <div class="rail-row">
+            <dt class="rail-meta">핵심 영역</dt>
+            <dd class="rail-body">스토리지 엔진, WAL 내구성, MVCC·Vacuum, 벡터 검색, TLA+ 정형 검증</dd>
           </div>
           <div class="rail-row">
             <dt class="rail-meta">학위</dt>
             <dd class="rail-body">고려대학교 컴퓨터학과 공학사, McGill University 경제학 학사</dd>
           </div>
-          <div class="rail-row">
-            <dt class="rail-meta">핵심 영역</dt>
-            <dd class="rail-body">스토리지 엔진 내부 구조, MVCC 및 복구, 벡터 검색</dd>
-          </div>
-          <div class="rail-row">
-            <dt class="rail-meta">최근 작업</dt>
-            <dd class="rail-body">OOS 대용량 컬럼 분리 저장 및 ANN SIMD 거리 연산 최적화</dd>
-          </div>
         </dl>
       </section>
 
-      <section id="work" class="doc-section">
-        <h2>주요 경력 및 프로젝트</h2>
+      <section id="experience" class="doc-section">
+        <h2>경력 및 엔진 성과</h2>
+        <div class="role-block">
+          <div class="role-header">
+            <div class="role-title-group">
+              <h3>CUBRID</h3>
+              <span class="role-name">데이터베이스 엔진 개발자</span>
+            </div>
+            <span class="role-period">2024.05 - 현재</span>
+          </div>
+          <p class="role-summary">C와 C++ 기반으로 스토리지 관리, 트랜잭션 복구, 동시성 제어, 벡터 검색 실행, 컴파일러 빌드 체계를 설계·구현·검증합니다.</p>
+
+          <div class="rail-entries">
+            <article class="entry rail-row">
+              <div class="rail-meta">
+                <span class="rail-code">CBRD-26357</span>
+                <span class="rail-sub">스토리지 엔진</span>
+              </div>
+              <div class="rail-body">
+                <h4>대용량 컬럼 외부 저장 구조 (OOS)</h4>
+                <p>16 KB 인라인 힙 페이지에서 대용량 가변 컬럼을 분리 저장해 페이지 행 밀도를 높이고 프로젝션 스캔 I/O를 줄이는 OOS 아키텍처를 주도했습니다.</p>
+                <ul>
+                  <li>24바이트 스텁, 3계층 <code>OOS_BESTSPACE_CACHE</code>, WAL 복구, HA 복제, TDE 암호화, DDL <code>STORAGE</code> 정책을 구현해 <code>develop</code>에 병합했습니다(<a href="https://github.com/CUBRID/cubrid/pull/7990" target="_blank" rel="noopener">CUBRID/cubrid#7990</a>, 183개 파일).</li>
+                  <li>ADR-0008 기반 postpone 전용 회수(<a href="https://github.com/CUBRID/cubrid/pull/8434" target="_blank" rel="noopener">CUBRID/cubrid#8434</a>)와 비수정 <code>UPDATE</code> 체인 재사용(<a href="https://github.com/CUBRID/cubrid/pull/8559" target="_blank" rel="noopener">CUBRID/cubrid#8559</a>, <a href="https://github.com/CUBRID/cubrid/pull/8956" target="_blank" rel="noopener">#8956</a>)으로 8 KB <code>UPDATE</code> 서버 CPU 명령을 <code>0.15x</code>(I/O)·<code>0.28x</code>(warm)로 낮추고 TLA+로 3개 안전성 불변식과 활성을 검증했습니다.</li>
+                  <li>스레드별 DML 스크래치 재사용으로 OOS <code>UPDATE</code> CPU 명령을 <code>4.60%</code> 줄이고(<a href="https://github.com/CUBRID/cubrid/pull/9033" target="_blank" rel="noopener">CUBRID/cubrid#9033</a>), 리더 스택 프레임을 <code>16.8 KB</code>에서 <code>128-336 B</code>로 축소해 와이드 스캔 명령을 <code>9.64%</code> 개선했습니다(<a href="https://github.com/CUBRID/cubrid/pull/8299" target="_blank" rel="noopener">CUBRID/cubrid#8299</a>).</li>
+                  <li>아키텍처 문서와 발표 자료를 <a href="https://vimkim.dev/cubrid-oos-vault/" target="_blank" rel="noopener">CUBRID OOS Vault</a>와 <a href="https://vimkim.dev/cubool-slides/" target="_blank" rel="noopener">OOS 발표 슬라이드</a>에 공개했습니다.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="entry rail-row">
+              <div class="rail-meta">
+                <span class="rail-code">WAL / PGBUF</span>
+                <span class="rail-sub">내구성 · 동시성</span>
+              </div>
+              <div class="rail-body">
+                <h4>WAL 커밋 내구성, 체크포인트 및 버퍼 풀 동시성</h4>
+                <p>서버 강제 종료와 다중 세션 경합 환경에서 드러난 커밋 유실, DWB 비활성 체크포인트 <code>fsync</code> 누락, 버퍼 프레임 유실을 추적해 수정했습니다.</p>
+                <ul>
+                  <li><code>logpb_flush_pages()</code> 경계 조건 버그를 수정해(<a href="https://jira.cubrid.org/browse/CBRD-28065" target="_blank" rel="noopener">CBRD-28065</a>, <a href="https://github.com/CUBRID/cubrid/pull/8642" target="_blank" rel="noopener">CUBRID/cubrid#8642</a>) <code>SIGKILL</code> 테스트에서 <code>20/20</code>건 발생하던 커밋 유실을 <code>0/20</code>건으로 없앴습니다.</li>
+                  <li><code>double_write_buffer_size=0</code> 환경의 체크포인트 영구 볼륨 <code>fsync</code> 누락을 수정해(<a href="https://jira.cubrid.org/browse/CBRD-27093" target="_blank" rel="noopener">CBRD-27093</a>, <a href="https://github.com/CUBRID/cubrid/pull/7521" target="_blank" rel="noopener">CUBRID/cubrid#7521</a>, <code>strace</code> 기준 <code>0 -&gt; 4</code>회) <code>10.2</code>~<code>11.4</code> 릴리스에 백포트했습니다.</li>
+                  <li>조건부 래치 거절 시 <code>waiter_exists</code>가 남아 <code>1,024</code>개 프레임 중 <code>57-167</code>개가 유실되던 결함을 <code>0</code>건으로 해결했고(<a href="https://jira.cubrid.org/browse/CBRD-28379" target="_blank" rel="noopener">CBRD-28379</a>, <a href="https://github.com/CUBRID/cubrid/pull/8753" target="_blank" rel="noopener">#8753</a>), Vacuum-Insert 300초 래치 교착을 제거했습니다(<a href="https://github.com/CUBRID/cubrid/pull/8350" target="_blank" rel="noopener">#8350</a>).</li>
+                  <li>페이지 버퍼 내부 분석 노트를 <a href="https://vimkim.dev/cubrid-code-analysis/" target="_blank" rel="noopener">CUBRID 코드 분석</a>에 정리했습니다.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="entry rail-row">
+              <div class="rail-meta">
+                <span class="rail-code">Vector / Core</span>
+                <span class="rail-sub">검색 · 메모리</span>
+              </div>
+              <div class="rail-body">
+                <h4>벡터 검색 엔진, SIMD 커널 및 핵심 자료구조</h4>
+                <p>네이티브 벡터 타입, SQL 거리 연산자, HNSW 인덱스 DDL, AVX2 벡터화, <code>DB_VALUE</code> 메모리 절감을 구현했습니다.</p>
+                <ul>
+                  <li><code>DB_TYPE_VECTOR</code>, SQL 거리 함수, 중위 연산자(<code>&lt;-&gt;</code>, <code>&lt;c&gt;</code>, <code>&lt;#&gt;</code>), <code>CREATE VECTOR INDEX</code> DDL을 구현하고(<a href="https://github.com/CUBRID/cubrid/pull/5693" target="_blank" rel="noopener">CUBRID/cubrid#5693</a>, <a href="https://github.com/CUBRID/cubrid/pull/5999" target="_blank" rel="noopener">#5999</a>, <a href="https://github.com/CUBRID/cubrid/pull/6168" target="_blank" rel="noopener">#6168</a>, <a href="https://github.com/CUBRID/cubrid/pull/6208" target="_blank" rel="noopener">#6208</a>) 내부 저장소를 연속 <code>DB_VECTOR_FLOAT</code> 구조로 재설계했습니다(<a href="https://github.com/CUBRID/cubrid/pull/6117" target="_blank" rel="noopener">#6117</a>).</li>
+                  <li><code>perf</code> CPU 샘플 <code>69%</code> 이상을 차지하던 <code>usearch</code> <code>metric_cos_gt</code> 경로에 AVX2 SIMD 플래그를 적용하고(<code>objdump</code> 검증, <a href="https://github.com/CUBRID/cubrid/pull/6350" target="_blank" rel="noopener">#6350</a>), <code>ann-benchmarks</code> 준비 오버헤드를 제거했습니다(<a href="https://github.com/CUBRID/ann-benchmarks/pull/4" target="_blank" rel="noopener">CUBRID/ann-benchmarks#4</a>).</li>
+                  <li><code>DB_CHAR</code> 공용체 멤버 배치를 조정해(<a href="https://jira.cubrid.org/browse/CBRD-26026" target="_blank" rel="noopener">CBRD-26026</a>, <a href="https://github.com/CUBRID/cubrid/pull/6190" target="_blank" rel="noopener">#6190</a>) 엔진 전역 <code>sizeof(DB_VALUE)</code>를 <code>72 B</code>에서 <code>64 B</code>로 줄였습니다.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="entry rail-row">
+              <div class="rail-meta">
+                <span class="rail-code">Build / Perf</span>
+                <span class="rail-sub">툴체인 · 적재</span>
+              </div>
+              <div class="rail-body">
+                <h4>파티션 배치 적재 및 C/C++ 빌드 현대화</h4>
+                <p>파티션 테이블 대량 적재 성능을 개선하고 Clang, CMake 프리셋, Git 워크트리 빌드를 도입했습니다.</p>
+                <ul>
+                  <li>파티션 테이블 <code>loaddb -C</code>를 <code>locator_multi_insert_force()</code> 배치 경로로 전환해(<a href="https://github.com/CUBRID/cubrid/pull/8839" target="_blank" rel="noopener">CUBRID/cubrid#8839</a>) 20만 행 적재를 <code>1.5-1.9x</code>(<code>4.19s -&gt; 2.18s</code>) 가속했습니다.</li>
+                  <li>Clang 14/17 및 GCC 11/14 빌드 지원(<a href="https://github.com/CUBRID/cubrid/pull/6189" target="_blank" rel="noopener">#6189</a>), <code>CMakePresets.json</code>(<a href="https://github.com/CUBRID/cubrid/pull/5311" target="_blank" rel="noopener">#5311</a>), Git worktree 빌드(<a href="https://github.com/CUBRID/cubrid/pull/5275" target="_blank" rel="noopener">#5275</a>)를 추가하고 OOS CTest를 80+ 스위트로 확장했습니다.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="doc-section">
+        <h2>오픈소스 프로젝트</h2>
         <div class="rail-entries">
           <article class="entry rail-row">
             <div class="rail-meta">
-              <span class="rail-code">CBRD-26357</span>
-              <span class="rail-sub">CUBRID 엔진</span>
+              <span class="rail-label">시스템 · CLI</span>
+              <span class="rail-sub">Rust, crates.io</span>
             </div>
             <div class="rail-body">
-              <h3>CUBRID 대용량 컬럼 외부 저장 구조 (OOS)</h3>
-              <p>대용량 컬럼 값을 인라인 힙 레코드 밖에 저장하는 CUBRID OOS 에픽을 주도하고 있습니다. 힙 레코드 크기를 줄여 불필요한 I/O를 덜고, 프로젝션 중심 스캔의 힙 페이지 밀도를 높입니다.</p>
+              <div class="entry-title-row">
+                <h3><a href="https://github.com/vimkim/simdscan" target="_blank" rel="noopener">simdscan</a></h3>
+              </div>
+              <p>x86-64 바이너리에서 SSE부터 AVX-512까지 SIMD 명령어를 탐지·분류해 JSON/YAML로 출력하는 Rust 정적 분석기입니다(<code>cargo install simdscan</code>).</p>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-label">스토리지 분석</span>
+              <span class="rail-sub">Rust, SQLite</span>
+            </div>
+            <div class="rail-body">
+              <div class="entry-title-row">
+                <h3><a href="https://github.com/vimkim/volmap-sqlite" target="_blank" rel="noopener">volmap-sqlite</a></h3>
+              </div>
+              <p>SQLite 디스크 파일을 읽기 전용으로 열어 물리 페이지, B-트리 역할, 오버플로 체인, 셀 바이트 오프셋을 Page Atlas 웹 UI로 시각화합니다.</p>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-label">SQL · 진단 도구</span>
+              <span class="rail-sub">Python, Rust, Lua</span>
+            </div>
+            <div class="rail-body">
+              <div class="entry-title-row">
+                <h3><a href="https://github.com/vimkim/cubrid-language-tools" target="_blank" rel="noopener">CUBRID SQL 언어 엔진 및 진단 도구 모음</a></h3>
+              </div>
+              <p>공용 CUBRID SQL LSP 엔진과 오프라인 진단 CLI를 중심으로 에디터·터미널·운영 로그 분석 도구를 구축했습니다.</p>
               <ul>
-                <li>힙 레코드에는 간결한 OOS 참조만 두고 실제 대용량 값은 별도 OOS 영역에 저장하도록 설계했습니다.</li>
-                <li>스토리지 엔진 전반의 MVCC, 복구, HA, 기존 오버플로 레코드와의 정합성 요구사항을 처리했습니다.</li>
-                <li>설계 검토가 쉽도록 <a href="https://vimkim.dev/cubrid-oos-vault/" target="_blank" rel="noopener">CUBRID OOS 지식 베이스</a>와 <a href="https://vimkim.dev/cubrid-code-analysis/" target="_blank" rel="noopener">CUBRID 코드 분석 노트</a>를 운영했습니다.</li>
+                <li><a href="https://github.com/vimkim/cubrid-language-tools" target="_blank" rel="noopener">cubrid-language-tools</a>를 기반으로 <a href="https://github.com/vimkim/cubrid.nvim" target="_blank" rel="noopener">cubrid.nvim</a>과 <a href="https://github.com/vimkim/csql-future" target="_blank" rel="noopener">csql-future</a>에 구문 완성 및 오프라인 진단을 제공합니다.</li>
+                <li><a href="https://github.com/vimkim/cubrid-logtopbind-rs" target="_blank" rel="noopener">cubrid-logtopbind-rs</a>(Rust)와 <a href="https://github.com/vimkim/cubrid-memmondiff" target="_blank" rel="noopener">cubrid-memmondiff</a>(Go)로 브로커 SQL 바인드 로그와 메모리 덤프를 분석합니다.</li>
               </ul>
             </div>
           </article>
           <article class="entry rail-row">
             <div class="rail-meta">
-              <span class="rail-code">CUBVEC</span>
-              <span class="rail-sub">벡터 검색</span>
+              <span class="rail-label">터미널 · WASM</span>
+              <span class="rail-sub">Rust, Ratatui, WASM</span>
             </div>
             <div class="rail-body">
-              <h3>CUBRID 벡터 타입, 연산자 및 ANN 성능 개선</h3>
-              <p>CUBRID의 벡터 검색 지원 기능과 저차원 및 고차원 벡터 구간의 ANN 벤치마크 성능 개선을 수행했습니다.</p>
+              <div class="entry-title-row">
+                <h3><a href="https://github.com/vimkim/patchers" target="_blank" rel="noopener">patchers &amp; zellij-new-tab-next-to-current</a></h3>
+              </div>
+              <p>대형 diff를 hunk 단위로 자르는 Ratatui TUI(<a href="https://github.com/vimkim/patchers" target="_blank" rel="noopener">patchers</a>)와 현재 탭 오른쪽에 새 탭을 여는 Zellij WebAssembly 플러그인(<a href="https://github.com/vimkim/zellij-new-tab-next-to-current" target="_blank" rel="noopener">zellij-new-tab-next-to-current</a>)입니다.</p>
+            </div>
+          </article>
+          <article class="entry rail-row">
+            <div class="rail-meta">
+              <span class="rail-label">Linux 시스템</span>
+              <span class="rail-sub">Python, Go, Rust</span>
+            </div>
+            <div class="rail-body">
+              <div class="entry-title-row">
+                <h3><a href="https://github.com/vimkim/cpuperf-tui" target="_blank" rel="noopener">Linux CPU 정책, HID 제어 및 파일시스템 TUI</a></h3>
+              </div>
+              <p>도메인 검증 플래너를 기반으로 하드웨어와 Linux 커널 인터페이스를 다루는 터미널 도구입니다.</p>
               <ul>
-                <li>벡터 타입 처리와 SQL 벡터 연산자 및 함수를 구현했습니다.</li>
-                <li>CUBVEC-99에서 20차원 대비 256차원 ANN 질의의 성능 격차 원인을 분석했습니다.</li>
-                <li>CUBVEC-108에서 <code>usearch</code> 거리 계산 경로에 SIMD 및 벡터화 빌드 옵션을 적용했습니다.</li>
+                <li><a href="https://github.com/vimkim/cpuperf-tui" target="_blank" rel="noopener">cpuperf-tui</a>: TuneD, <code>cpupower</code>, <code>sysfs</code>를 통합 검증하는 5계층 Linux CPU 주파수 정책 TUI/CLI.</li>
+                <li><a href="https://github.com/vimkim/ledtui" target="_blank" rel="noopener">ledtui</a>: Linux <code>/dev/hidraw</code>로 메인보드 ARGB 헤더를 직접 제어하는 Go Bubble Tea TUI.</li>
+                <li><a href="https://github.com/vimkim/dirpick" target="_blank" rel="noopener">dirpick</a>: 퍼지 내용 검색과 문법 강조 미리보기를 지원하는 Rust 파일시스템 워크벤치.</li>
               </ul>
             </div>
           </article>
           <article class="entry rail-row">
             <div class="rail-meta">
-              <span class="rail-label">개발 도구</span>
-              <span class="rail-sub">Rust, Shell</span>
+              <span class="rail-label">워크플로 · 웹</span>
+              <span class="rail-sub">Rust, Python, Slidev</span>
             </div>
             <div class="rail-body">
-              <h3>CUBRID 개발 및 운영 자동화 도구</h3>
-              <p>코드 탐색, 테스트 분석, JIRA 및 CI 자동화, OOS 문서 검색, 장애 점검을 돕는 도구를 직접 만들어 팀 개발 흐름에 적용하고 있습니다.</p>
+              <div class="entry-title-row">
+                <h3><a href="https://github.com/vimkim/herdr-commander" target="_blank" rel="noopener">에이전트 오케스트레이션, CI 검증 및 라이브 웹 도구</a></h3>
+                <a class="btn btn-live" href="https://vimkim.dev/markdown-to-jira-confluence-online/" target="_blank" rel="noopener">
+                  <span>WASM 변환기</span>
+                  <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                </a>
+              </div>
+              <p>이벤트 기반 에이전트 오케스트레이션 CLI, 결정론적 CI 검증기, 브라우저 WebAssembly 도구 및 발표 자료입니다.</p>
               <ul>
-                <li><a href="https://vimkim.dev/my-cubrid-doxygen/" target="_blank" rel="noopener">CUBRID Doxygen</a>, <a href="https://github.com/vimkim/cubrid-oos-search" target="_blank" rel="noopener">cubrid-oos-search</a>, <a href="https://github.com/vimkim/cubrid-test-ai-reporter" target="_blank" rel="noopener">cubrid-test-ai-reporter</a>, <a href="https://github.com/vimkim/my-cubrid-skills" target="_blank" rel="noopener">my-cubrid-skills</a>.</li>
-                <li><a href="https://github.com/vimkim/cubrid-ha-oneclick" target="_blank" rel="noopener">cubrid-ha-oneclick</a>, <a href="https://github.com/vimkim/cubrid-logtopbind-rs" target="_blank" rel="noopener">cubrid-logtopbind-rs</a>, <a href="https://github.com/vimkim/cubrid-memmondiff" target="_blank" rel="noopener">cubrid-memmondiff</a>, <a href="https://github.com/vimkim/cubrid-dev2-pr" target="_blank" rel="noopener">cubrid-dev2-pr</a>.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="entry rail-row">
-            <div class="rail-meta">
-              <span class="rail-label">개인 프로젝트</span>
-              <span class="rail-sub">Rust, TUI</span>
-            </div>
-            <div class="rail-body">
-              <h3><a href="https://github.com/vimkim/patchers" target="_blank" rel="noopener">patchers</a></h3>
-              <p>큰 diff와 패치 파일을 검토 가능한 작은 hunk 단위로 분할해 커밋과 코드 리뷰를 정리하는 대화형 터미널 도구입니다.</p>
-            </div>
-          </article>
-          <article class="entry rail-row">
-            <div class="rail-meta">
-              <span class="rail-label">개인 프로젝트</span>
-              <span class="rail-sub">Rust, WebAssembly</span>
-            </div>
-            <div class="rail-body">
-              <h3><a href="https://vimkim.dev/markdown-to-jira-confluence-online/" target="_blank" rel="noopener">Markdown to Jira and Confluence</a></h3>
-              <p>브라우저에서 WebAssembly로 Markdown을 Jira와 Confluence 마크업으로 로컬 변환하는 유틸리티입니다.</p>
-              <ul>
-                <li>연계 CLI 도구인 <a href="https://github.com/vimkim/md-to-jira-uploader" target="_blank" rel="noopener">md-to-jira-uploader</a>로 Jira 업로드 작업을 자동화했습니다.</li>
+                <li><a href="https://github.com/vimkim/herdr-commander" target="_blank" rel="noopener">herdr-commander</a>, <a href="https://github.com/vimkim/work-tracker" target="_blank" rel="noopener">work-tracker</a>(Rust SQLite WAL 작업 원장), <a href="https://github.com/vimkim/cubrid-ci" target="_blank" rel="noopener">cubrid-ci</a>(SHA-256 커밋 고정 GitHub Actions 검증기).</li>
+                <li><a href="https://vimkim.dev/markdown-to-jira-confluence-online/" target="_blank" rel="noopener">markdown-to-jira-confluence-online</a>(Rust WebAssembly 변환기) 및 <a href="https://vimkim.dev/vimrc-2026-slides/" target="_blank" rel="noopener">vimrc-2026-slides</a>(Slidev 발표).</li>
               </ul>
             </div>
           </article>
@@ -282,7 +386,7 @@
         <dl class="rail-list">
           <div class="rail-row">
             <dt class="rail-meta">관심 주제</dt>
-            <dd class="rail-body">데이터베이스 시스템, 스토리지 엔진, MVCC와 동시성 제어, 벡터 검색, 런타임 시스템, 프로그래밍 언어, 개발자 도구, AI 기반 소프트웨어 공학.</dd>
+            <dd class="rail-body">데이터베이스 시스템, 스토리지 엔진, MVCC와 장애 복구, 벡터 검색, 정형 검증(TLA+), 프로그래밍 언어, AI 기반 시스템 공학.</dd>
           </div>
         </dl>
       </section>
@@ -292,15 +396,15 @@
         <dl class="rail-list">
           <div class="rail-row">
             <dt class="rail-meta">주력 언어</dt>
-            <dd class="rail-body">Rust, C++, C, SQL</dd>
+            <dd class="rail-body">C++, C, Rust, SQL, Python</dd>
           </div>
           <div class="rail-row">
-            <dt class="rail-meta">시스템</dt>
-            <dd class="rail-body">Linux, POSIX, <code>gdb</code>, <code>perf</code>, <code>uftrace</code>, <code>strace</code>, <code>valgrind</code>, <code>make</code>, <code>cmake</code>, <code>docker</code></dd>
+            <dt class="rail-meta">시스템 · 검증</dt>
+            <dd class="rail-body">Linux, POSIX, <code>TLA+</code>, <code>gdb</code>, <code>perf</code>, <code>strace</code>, <code>uftrace</code>, <code>ASAN/LSAN</code>, <code>objdump</code>, <code>clang</code>, <code>cmake</code></dd>
           </div>
           <div class="rail-row">
             <dt class="rail-meta">개발 도구</dt>
-            <dd class="rail-body"><code>nushell</code>, <code>git</code>, GitHub Actions, <code>bash</code>, <code>zsh</code>, Neovim, <code>fzf</code>, <code>rg</code>, <code>jq</code>, <code>direnv</code>, <code>just</code></dd>
+            <dd class="rail-body"><code>git</code>, GitHub Actions, <code>nushell</code>, <code>bash</code>, <code>zsh</code>, Neovim, <code>just</code>, <code>uv</code>, <code>docker</code></dd>
           </div>
           <div class="rail-row">
             <dt class="rail-meta">운영체제</dt>
@@ -308,7 +412,7 @@
           </div>
           <div class="rail-row">
             <dt class="rail-meta">경험 언어·환경</dt>
-            <dd class="rail-body">Python, Go, TypeScript, Java, OCaml, Node.js, MySQL</dd>
+            <dd class="rail-body">Go, TypeScript, Java, OCaml, WebAssembly, SQLite, MySQL</dd>
           </div>
         </dl>
       </section>

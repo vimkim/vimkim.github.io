@@ -48,6 +48,12 @@ def check_static_artifacts() -> None:
     assert (REPO_ROOT / "ko" / "index.html").is_file(), "Missing ko/index.html"
     assert (REPO_ROOT / "images" / "favicon.svg").is_file(), "Missing images/favicon.svg"
 
+    forbidden_public_tokens = ("192.168.", "jira.cubrid.com", "dev2", "baboon-rudd", "my-cubrid-skills")
+    for rel_path in ("data/cv.yaml", "index.html", "ko/index.html"):
+        body = (REPO_ROOT / rel_path).read_text(encoding="utf-8")
+        for token in forbidden_public_tokens:
+            assert token not in body, f"Forbidden non-public token {token!r} found in {rel_path}"
+
     raw_arch = REPO_ROOT / "docs" / "architecture.html"
     served_arch = REPO_ROOT / "architecture" / "index.html"
     assert raw_arch.is_file(), f"Missing {raw_arch}"
@@ -209,6 +215,8 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
 
             page.goto(f"{base_url}/", wait_until="networkidle")
             assert page.evaluate("document.documentElement.lang") == "en"
+            assert page.locator("#experience").count() == 1, "Missing #experience section on /"
+            assert page.locator("#projects").count() == 1, "Missing #projects section on /"
             assert (page.evaluate("document.documentElement.dataset.theme || 'light'")) == "light"
             assert not page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
             _verify_download_links(page, "/")
@@ -221,6 +229,8 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
             page.click('a.lang-option[lang="ko"]')
             page.wait_for_load_state("networkidle")
             assert page.evaluate("document.documentElement.lang") == "ko"
+            assert page.locator("#experience").count() == 1, "Missing #experience section on /ko/"
+            assert page.locator("#projects").count() == 1, "Missing #projects section on /ko/"
             assert (page.evaluate("document.documentElement.dataset.theme || 'light'")) == "light"
             assert not page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
             _verify_download_links(page, "/ko/")

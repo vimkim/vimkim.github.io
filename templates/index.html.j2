@@ -49,6 +49,9 @@
       <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
       <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
     </symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24">
+      <path d="M14 4h6v6M10 14 20 4M18 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
   </svg>
 
   <div class="monograph-shell">
@@ -56,7 +59,8 @@
       <nav class="top-nav" aria-label="Primary">
         <div class="nav-links">
           <a href="#summary">{{ locale.ui.nav_summary }}</a>
-          <a href="#work">{{ locale.ui.nav_work }}</a>
+          <a href="#experience">{{ locale.ui.nav_experience }}</a>
+          <a href="#projects">{{ locale.ui.nav_projects }}</a>
           <a href="#education">{{ locale.ui.nav_education }}</a>
           <a href="#skills">{{ locale.ui.nav_skills }}</a>
           <a href="#contact">{{ locale.ui.nav_contact }}</a>
@@ -139,25 +143,71 @@
         </dl>
       </section>
 
-      <section id="work" class="doc-section">
-        <h2>{{ locale.ui.section_work }}</h2>
+      <section id="experience" class="doc-section">
+        <h2>{{ locale.ui.section_experience }}</h2>
+        {% for role in locale.experience %}
+        <div class="role-block">
+          <div class="role-header">
+            <div class="role-title-group">
+              <h3>{{ role.company }}</h3>
+              <span class="role-name">{{ role.role }}</span>
+            </div>
+            <span class="role-period">{{ role.period }}</span>
+          </div>
+          <p class="role-summary">{{ role.summary | inline_html }}</p>
+
+          <div class="rail-entries">
+            {% for track in role.tracks %}
+            <article class="entry rail-row">
+              <div class="rail-meta">
+                <span class="{{ 'rail-code' if track.meta_is_code else 'rail-label' }}">{{ track.meta_code }}</span>
+                <span class="rail-sub">{{ track.meta_sub }}</span>
+              </div>
+              <div class="rail-body">
+                <h4>{{ track.title }}</h4>
+                <p>{{ track.summary | inline_html }}</p>
+                {% if track.bullets %}
+                <ul>
+                  {% for bullet in track.bullets %}
+                  <li>{{ bullet | inline_html }}</li>
+                  {% endfor %}
+                </ul>
+                {% endif %}
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </section>
+
+      <section id="projects" class="doc-section">
+        <h2>{{ locale.ui.section_projects }}</h2>
         <div class="rail-entries">
-          {% for item in locale.work %}
+          {% for proj in locale.projects %}
           <article class="entry rail-row">
             <div class="rail-meta">
-              <span class="{{ 'rail-code' if item.meta_is_code else 'rail-label' }}">{{ item.meta_code }}</span>
-              <span class="rail-sub">{{ item.meta_sub }}</span>
+              <span class="rail-label">{{ proj.meta_code }}</span>
+              <span class="rail-sub">{{ proj.meta_sub }}</span>
             </div>
             <div class="rail-body">
-              {% if item.title_url %}
-              <h3><a href="{{ item.title_url }}" target="_blank" rel="noopener">{{ item.title }}</a></h3>
-              {% else %}
-              <h3>{{ item.title }}</h3>
-              {% endif %}
-              <p>{{ item.summary | inline_html }}</p>
-              {% if item.bullets %}
+              <div class="entry-title-row">
+                {% if proj.title_url %}
+                <h3><a href="{{ proj.title_url }}" target="_blank" rel="noopener">{{ proj.title }}</a></h3>
+                {% else %}
+                <h3>{{ proj.title }}</h3>
+                {% endif %}
+                {% if proj.live_url %}
+                <a class="btn btn-live" href="{{ proj.live_url }}" target="_blank" rel="noopener">
+                  <span>{{ proj.live_label or "Live" }}</span>
+                  <svg class="btn-icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                </a>
+                {% endif %}
+              </div>
+              <p>{{ proj.summary | inline_html }}</p>
+              {% if proj.bullets %}
               <ul>
-                {% for bullet in item.bullets %}
+                {% for bullet in proj.bullets %}
                 <li>{{ bullet | inline_html }}</li>
                 {% endfor %}
               </ul>

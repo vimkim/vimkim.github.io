@@ -77,15 +77,36 @@ class SummaryFact(StrictModel):
     value: str
 
 
-class WorkEntry(StrictModel):
+class ExperienceTrack(StrictModel):
     meta_code: str
     meta_sub: str
-    meta_is_code: bool = False
+    meta_is_code: bool = True
     title: str
-    title_url: str | None = None
     summary: str
     bullets: list[str] = Field(default_factory=list)
     pdf_bullets: list[str] | None = None
+    include_in_pdf: bool = True
+
+
+class ExperienceRole(StrictModel):
+    company: str
+    role: str
+    period: str
+    location: str | None = None
+    summary: str
+    tracks: list[ExperienceTrack] = Field(default_factory=list)
+
+
+class ProjectEntry(StrictModel):
+    meta_code: str
+    meta_sub: str
+    title: str
+    title_url: str | None = None
+    live_url: str | None = None
+    live_label: str | None = None
+    summary: str
+    bullets: list[str] = Field(default_factory=list)
+    pdf_summary: str | None = None
     include_in_pdf: bool = True
 
 
@@ -104,12 +125,14 @@ class SkillRow(StrictModel):
 
 class LocaleUI(StrictModel):
     nav_summary: str
-    nav_work: str
+    nav_experience: str
+    nav_projects: str
     nav_education: str
     nav_skills: str
     nav_contact: str
     section_summary: str
-    section_work: str
+    section_experience: str
+    section_projects: str
     section_education: str
     section_interests: str
     section_skills: str
@@ -138,7 +161,8 @@ class LocaleCV(StrictModel):
     pdf_tagline: str
     summary_lead: str
     summary_facts: list[SummaryFact]
-    work: list[WorkEntry]
+    experience: list[ExperienceRole]
+    projects: list[ProjectEntry]
     education: list[EducationEntry]
     interests: str
     skills: list[SkillRow]

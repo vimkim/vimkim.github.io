@@ -14,13 +14,13 @@
 #let is-letter = paper-size == "us-letter"
 
 #let page-margin = if is-letter {
-  (top: 0.48in, bottom: 0.46in, left: 0.56in, right: 0.56in)
+  (top: 0.42in, bottom: 0.40in, left: 0.52in, right: 0.52in)
 } else {
-  (top: 13mm, bottom: 12.5mm, left: 14mm, right: 14mm)
+  (top: 11mm, bottom: 10.5mm, left: 13mm, right: 13mm)
 }
 
-#let body-size = if is-ko { 9.2pt } else { 9.4pt }
-#let body-leading = if is-ko { 0.64em } else { 0.58em }
+#let body-size = if is-ko { 8.65pt } else { 8.85pt }
+#let body-leading = if is-ko { 0.54em } else { 0.50em }
 #let font-stack = if is-ko {
   ("Noto Sans CJK KR",)
 } else {
@@ -47,7 +47,7 @@
 
 #set par(
   leading: body-leading,
-  spacing: 0.62em,
+  spacing: 0.48em,
   justify: false,
 )
 
@@ -55,14 +55,14 @@
   fill: chip-bg,
   stroke: 0.4pt + chip-border,
   radius: 2pt,
-  inset: (x: 3pt, y: 1.1pt),
-  outset: (y: 0.5pt),
-  text(font: "Source Code Pro", size: body-size * 0.85, fill: ink, label),
+  inset: (x: 2.6pt, y: 0.8pt),
+  outset: (y: 0.4pt),
+  text(font: "Source Code Pro", size: body-size * 0.84, fill: ink, label),
 )
 
 #let bullet-mark = box(
-  baseline: -0.23em,
-  rect(width: 2.7pt, height: 2.7pt, fill: accent, radius: 0.5pt),
+  baseline: -0.22em,
+  rect(width: 2.5pt, height: 2.5pt, fill: accent, radius: 0.4pt),
 )
 
 #let render-rich(segments) = {
@@ -70,7 +70,7 @@
     if seg.kind == "text" {
       seg.value
     } else if seg.kind == "link" {
-      link(seg.url)[#text(fill: accent, underline(offset: 1.6pt, stroke: 0.45pt + rgb("#93A8C4"), seg.value))]
+      link(seg.url)[#text(fill: accent, underline(offset: 1.5pt, stroke: 0.45pt + rgb("#93A8C4"), seg.value))]
     } else if seg.kind == "code" {
       cvcode(seg.value)
     } else if seg.kind == "emph" {
@@ -80,19 +80,19 @@
 }
 
 #let section-heading(title) = {
-  v(1.05em, weak: true)
-  block(breakable: false, below: 0.45em)[
+  v(0.76em, weak: true)
+  block(breakable: false, below: 0.36em)[
     #stack(
       dir: ttb,
-      spacing: 3.5pt,
+      spacing: 3pt,
       text(
-        size: if is-ko { 9.5pt } else { 9.2pt },
+        size: if is-ko { 9.1pt } else { 8.9pt },
         weight: "bold",
         fill: accent,
         tracking: if is-ko { 0.02em } else { 0.06em },
         if is-ko { title } else { upper(title) },
       ),
-      line(length: 100%, stroke: 0.7pt + rule-line),
+      line(length: 100%, stroke: 0.65pt + rule-line),
     )
   ]
 }
@@ -100,33 +100,33 @@
 #show regex("\p{Hangul}+"): it => if is-ko { box(it) } else { it }
 
 // Top Swiss Technical Monograph accent bar
-#rect(width: 100%, height: 2.4pt, fill: accent)
-#v(6pt)
+#rect(width: 100%, height: 2.2pt, fill: accent)
+#v(4.5pt)
 
 // Editorial Header
-#block(below: 0.85em)[
+#block(below: 0.62em)[
   #grid(
     columns: (1fr, auto),
     align: (bottom + left, bottom + right),
     [
-      #text(size: 20pt, weight: "bold", fill: ink, doc.name)
+      #text(size: 19pt, weight: "bold", fill: ink, doc.name)
       #h(6pt)
-      #text(size: 10.5pt, weight: "regular", fill: muted, doc.secondary_name)
+      #text(size: 10pt, weight: "regular", fill: muted, doc.secondary_name)
     ],
     [
-      #text(font: "Source Code Pro", size: 8.2pt, fill: muted, doc.site_host)
+      #text(font: "Source Code Pro", size: 8pt, fill: muted, doc.site_host)
     ],
   )
-  #v(3pt)
-  #text(size: 9.4pt, weight: "medium", fill: accent, doc.pdf_tagline)
-  #v(5pt)
-  #text(size: 8.4pt, fill: muted)[
+  #v(2pt)
+  #text(size: 9pt, weight: "medium", fill: accent, doc.pdf_tagline)
+  #v(3.5pt)
+  #text(size: 8.1pt, fill: muted)[
     #let first = true
     #for item in doc.links {
       if not first {
-        h(6pt)
+        h(5pt)
         text(fill: rule-line, "|")
-        h(6pt)
+        h(5pt)
       }
       first = false
       link(item.url)[#text(fill: ink, item.label)]
@@ -137,22 +137,77 @@
 #section-heading(doc.ui.section_summary)
 #render-rich(doc.summary_lead)
 
+#section-heading(doc.ui.section_experience)
+#for role in doc.experience {
+  block(breakable: false, below: 0.35em)[
+    #grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      align: (left + bottom, right + bottom),
+      [#text(weight: "bold", size: body-size * 1.05, fill: ink, role.company) #text(fill: muted, "·") #text(weight: "medium", fill: body-ink, role.role)],
+      [#text(font: "Source Code Pro", size: 7.9pt, weight: "bold", fill: accent, role.period)],
+    )
+  ]
+  for track in role.tracks {
+    block(breakable: false, below: 0.45em)[
+      #grid(
+        columns: (1fr, auto),
+        column-gutter: 8pt,
+        align: (left + bottom, right + bottom),
+        [#text(weight: "bold", fill: ink, track.title)],
+        [#text(font: "Source Code Pro", size: 7.6pt, fill: muted, track.meta_text)],
+      )
+      #v(1.8pt)
+      #for bullet in track.bullets {
+        pad(left: 0.55em, bottom: 1.5pt)[
+          #grid(
+            columns: (0.78em, 1fr),
+            [#bullet-mark],
+            [#render-rich(bullet)],
+          )
+        ]
+      }
+    ]
+  }
+}
+
+#section-heading(doc.ui.section_projects)
+#for proj in doc.projects {
+  block(breakable: false, below: 0.36em)[
+    #grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      align: (left + bottom, right + bottom),
+      [
+        #if proj.title_url != none {
+          link(proj.title_url)[#text(weight: "bold", fill: ink, proj.title)]
+        } else {
+          text(weight: "bold", fill: ink, proj.title)
+        }
+        #text(fill: muted, " · ")
+        #render-rich(proj.summary)
+      ],
+      [#text(font: "Source Code Pro", size: 7.6pt, fill: muted, proj.meta_text)],
+    )
+  ]
+}
+
 #section-heading(doc.ui.section_education)
 #for edu in doc.education {
-  block(breakable: false, below: 0.65em)[
+  block(breakable: false, below: 0.42em)[
     #grid(
       columns: (1fr, auto),
       column-gutter: 8pt,
       align: (left + bottom, right + bottom),
       [#text(weight: "bold", fill: ink, edu.institution) #text(fill: muted, "·") #text(fill: body-ink, edu.credential)],
-      [#text(font: "Source Code Pro", size: 8.1pt, fill: muted, edu.period)],
+      [#text(font: "Source Code Pro", size: 7.9pt, fill: muted, edu.period)],
     )
     #if edu.bullets.len() > 0 {
-      v(3pt)
+      v(1.8pt)
       for bullet in edu.bullets {
-        pad(left: 0.65em, bottom: 2.2pt)[
+        pad(left: 0.55em, bottom: 1.3pt)[
           #grid(
-            columns: (0.85em, 1fr),
+            columns: (0.78em, 1fr),
             [#bullet-mark],
             [#render-rich(bullet)],
           )
@@ -162,40 +217,11 @@
   ]
 }
 
-#section-heading(doc.ui.section_work)
-#for item in doc.work {
-  block(breakable: false, below: 0.72em)[
-    #grid(
-      columns: (1fr, auto),
-      column-gutter: 8pt,
-      align: (left + bottom, right + bottom),
-      [
-        #if item.title_url != none {
-          link(item.title_url)[#text(weight: "bold", fill: ink, item.title)]
-        } else {
-          text(weight: "bold", fill: ink, item.title)
-        }
-      ],
-      [#text(font: "Source Code Pro", size: 7.9pt, fill: muted, item.meta_text)],
-    )
-    #v(3pt)
-    #for bullet in item.bullets {
-      pad(left: 0.65em, bottom: 2.2pt)[
-        #grid(
-          columns: (0.85em, 1fr),
-          [#bullet-mark],
-          [#render-rich(bullet)],
-        )
-      ]
-    }
-  ]
-}
-
 #section-heading(doc.ui.section_skills)
 #grid(
   columns: (auto, 1fr),
-  column-gutter: 12pt,
-  row-gutter: 4.5pt,
+  column-gutter: 10pt,
+  row-gutter: 3.4pt,
   ..for row in doc.skills {
     (
       text(weight: "bold", fill: ink, row.category),
@@ -203,6 +229,3 @@
     )
   }
 )
-
-#section-heading(doc.ui.section_interests)
-#render-rich(doc.interests)
