@@ -13,7 +13,39 @@
   <link rel="canonical" href="{{ site_url }}/{{ locale.route }}" />
   <link rel="alternate" hreflang="en" href="{{ site_url }}/" />
   <link rel="alternate" hreflang="ko" href="{{ site_url }}/ko/" />
+  <link rel="alternate" hreflang="x-default" href="{{ site_url }}/" />
   <link rel="icon" type="image/svg+xml" href="{{ root_prefix }}images/favicon.svg" />
+  <script>
+    (function () {
+      if (location.protocol === "file:") return;
+      var current = "{{ locale.lang }}";
+      var alt = "{{ locale.alt_route }}";
+      var param = "";
+      try {
+        var raw = (new URLSearchParams(location.search).get("lang") || "").trim().toLowerCase();
+        if (raw === "en") param = "en";
+        else if (raw === "ko" || raw === "kr") param = "ko";
+      } catch (e) {}
+      if (param) {
+        if (param !== current) location.replace(alt + location.search + location.hash);
+        return;
+      }
+      if (current !== "en") return;
+      var saved = "";
+      try {
+        saved = localStorage.getItem("lang") || "";
+      } catch (e) {}
+      if (saved === "en") return;
+      if (saved === "ko") {
+        location.replace(alt + location.search + location.hash);
+        return;
+      }
+      var primary = (navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language) || "";
+      if (/^ko(?:-|$)/i.test(primary.trim())) {
+        location.replace(alt + location.search + location.hash);
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -400,6 +432,17 @@
           sync();
         });
       }
+
+      document.querySelectorAll("a.lang-option[lang]").forEach(function (langLink) {
+        langLink.addEventListener("click", function () {
+          var nextLang = langLink.getAttribute("lang");
+          if (nextLang === "en" || nextLang === "ko") {
+            try {
+              localStorage.setItem("lang", nextLang);
+            } catch (e) {}
+          }
+        });
+      });
 
       var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
       var sections = navLinks

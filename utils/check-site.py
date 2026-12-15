@@ -53,6 +53,8 @@ def check_static_artifacts() -> None:
         body = (REPO_ROOT / rel_path).read_text(encoding="utf-8")
         for token in forbidden_public_tokens:
             assert token not in body, f"Forbidden non-public token {token!r} found in {rel_path}"
+        if rel_path in ("index.html", "ko/index.html"):
+            assert 'hreflang="x-default"' in body, f"Missing hreflang=\"x-default\" in {rel_path}"
 
     raw_arch = REPO_ROOT / "docs" / "architecture.html"
     served_arch = REPO_ROOT / "architecture" / "index.html"
@@ -195,6 +197,109 @@ def _verify_button_affordance(page: object, route_label: str) -> None:
         )
 
 
+def _open_locale_page(
+    browser: object,
+    locale: str,
+    init_script: str | None = None,
+) -> tuple[object, object, list[str]]:
+    ctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale=locale)
+    if init_script:
+        ctx.add_init_script(init_script)
+    page = ctx.new_page()
+    errors: list[str] = []
+    page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+    page.on("console", lambda m: errors.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)
+    return ctx, page, errors
+
+
+def _visit_and_wait(page: object, url: str, expected_url: str) -> None:
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_url(expected_url)
+    page.wait_for_load_state("networkidle")
+
+
+def _check_locale_redirect(browser: object, base_url: str) -> None:
+    # 1. ko-KR first visit to /#experience -> redirects to /ko/#experience
+    ctx, page, errors = _open_locale_page(browser, "ko-KR")
+    try:
+        _visit_and_wait(page, f"{base_url}/#experience", f"{base_url}/ko/#experience")
+        assert page.url == f"{base_url}/ko/#experience", f"Expected {base_url}/ko/#experience, got {page.url}"
+        assert page.evaluate("document.documentElement.lang") == "ko"
+        assert page.evaluate("location.hash") == "#experience"
+
+        # 2. ko-KR manual override to EN -> stored in localStorage, subsequent / stays on /
+        page.click('a.lang-option[lang="en"]')
+        page.wait_for_url(f"{base_url}/")
+        page.wait_for_load_state("networkidle")
+        assert page.evaluate("document.documentElement.lang") == "en"
+        assert page.evaluate("localStorage.getItem('lang')") == "en"
+
+        _visit_and_wait(page, f"{base_url}/", f"{base_url}/")
+        assert page.evaluate("document.documentElement.lang") == "en"
+        assert not errors, f"ko-KR redirect/override errors: {errors}"
+    finally:
+        ctx.close()
+
+    # 3. en-US primary + ko-KR secondary -> stays on /
+    ctx, page, errors = _open_locale_page(
+        browser,
+        "en-US",
+        init_script=(
+            "Object.defineProperty(navigator, 'languages', { get: () => ['en-US', 'ko-KR'] });"
+            "Object.defineProperty(navigator, 'language', { get: () => 'en-US' });"
+        ),
+    )
+    try:
+        _visit_and_wait(page, f"{base_url}/", f"{base_url}/")
+        assert page.evaluate("document.documentElement.lang") == "en"
+        assert not errors, f"en-US primary + ko-KR secondary errors: {errors}"
+    finally:
+        ctx.close()
+
+    # 4. en-US manual switch to 한국어 remembered on /
+    ctx, page, errors = _open_locale_page(browser, "en-US")
+    try:
+        _visit_and_wait(page, f"{base_url}/", f"{base_url}/")
+        page.click('a.lang-option[lang="ko"]')
+        page.wait_for_url(f"{base_url}/ko/")
+        page.wait_for_load_state("networkidle")
+        assert page.evaluate("document.documentElement.lang") == "ko"
+        assert page.evaluate("localStorage.getItem('lang')") == "ko"
+
+        _visit_and_wait(page, f"{base_url}/", f"{base_url}/ko/")
+        assert page.evaluate("document.documentElement.lang") == "ko"
+        assert not errors, f"en-US manual switch errors: {errors}"
+    finally:
+        ctx.close()
+
+    # 5. ?lang= query overrides across fresh contexts
+    override_cases = (
+        ("ko-KR", f"{base_url}/?lang=en", f"{base_url}/?lang=en", "en", ""),
+        ("en-US", f"{base_url}/?lang=ko#projects", f"{base_url}/ko/?lang=ko#projects", "ko", "#projects"),
+        ("en-US", f"{base_url}/?lang=kr", f"{base_url}/ko/?lang=kr", "ko", ""),
+        ("ko-KR", f"{base_url}/ko/?lang=en#talks", f"{base_url}/?lang=en#talks", "en", "#talks"),
+    )
+    for loc, start_url, expected_url, expected_lang, expected_hash in override_cases:
+        ctx, page, errors = _open_locale_page(browser, loc)
+        try:
+            _visit_and_wait(page, start_url, expected_url)
+            assert page.url == expected_url, f"Expected {expected_url}, got {page.url}"
+            assert page.evaluate("document.documentElement.lang") == expected_lang
+            assert page.evaluate("location.hash") == expected_hash
+            assert not errors, f"Query override ({start_url}) errors: {errors}"
+        finally:
+            ctx.close()
+
+    # 6. en-US direct /ko/ visit -> stays on /ko/
+    ctx, page, errors = _open_locale_page(browser, "en-US")
+    try:
+        _visit_and_wait(page, f"{base_url}/ko/", f"{base_url}/ko/")
+        assert page.evaluate("document.documentElement.lang") == "ko"
+        assert not errors, f"en-US direct /ko/ visit errors: {errors}"
+    finally:
+        ctx.close()
+
+
 def check_browser(screenshots_dir: pathlib.Path | None) -> None:
     handler = functools.partial(QuietHandler, directory=str(REPO_ROOT))
     server = ThreadedHTTPServer(("127.0.0.1", 0), handler)
@@ -335,6 +440,7 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
                         s_page.screenshot(path=str(screenshots_dir / f"{prefix}-{width}.png"))
                         s_ctx.close()
 
+            _check_locale_redirect(browser, base_url)
             browser.close()
     finally:
         server.shutdown()
