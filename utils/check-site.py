@@ -363,6 +363,8 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
             assert page.evaluate("document.documentElement.dataset.theme || 'light'") == "dark"
             page.reload(wait_until="networkidle")
             assert page.evaluate("document.documentElement.dataset.theme || 'light'") == "dark"
+            dark_canvas = page.evaluate("getComputedStyle(document.body).backgroundColor")
+            assert dark_canvas == "rgb(40, 44, 52)", f"Expected One Dark canvas #282c34, got {dark_canvas!r}"
 
             if screenshots_dir:
                 page.screenshot(path=str(screenshots_dir / "site-ko-dark.png"), full_page=True)
@@ -380,6 +382,8 @@ def check_browser(screenshots_dir: pathlib.Path | None) -> None:
 
             # Verify /architecture opens in light theme despite OS dark preference.
             page.goto(f"{base_url}/architecture/", wait_until="networkidle")
+            # The Archify reader applies data-theme after networkidle; wait for it.
+            page.wait_for_function("document.documentElement.hasAttribute('data-theme')", timeout=15000)
             arch_theme = page.evaluate(
                 "document.documentElement.getAttribute('data-theme') || document.body.getAttribute('data-theme') || ''"
             )

@@ -75,7 +75,7 @@ Both `/` and `/ko/` open in light theme regardless of browser color-scheme prefe
 
 @facts id=theme-tokens
 | Default tokens | `:root` defines light Precision Technical Monograph open-canvas tokens (`#ffffff` bg, `#f4f6f9` surface, `#1b3b6f` Deep Navy accent, `Pretendard Variable` + `IBM Plex Mono`). |
-| Dark opt-in | `:root[data-theme="dark"]` overrides canvas, surface, and accent tokens (`#0c1017` bg, `#151c28` surface, `#6ea8fe` accent). |
+| Dark opt-in | `:root[data-theme="dark"]` overrides canvas, surface, and accent tokens with Atom One Dark values (`#282c34` canvas, `#21252b` surface, `#abb2bf` text, `#61afef` accent). |
 | Print reset | `@media print` resets both light and dark tokens to pure white paper and hides navigation controls. |
 | Explainer patch | `utils/build-docs.sh` asserts `let theme = 'auto';` in `docs/architecture.html` and writes `'light'` to `architecture/index.html`. |
 
