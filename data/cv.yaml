@@ -71,7 +71,7 @@ en:
     - label: "Degrees"
       value: "B.Eng. Computer Science, Korea University; B.A. Economics, McGill University"
     - label: "Origin story"
-      value: "[Why I became a systems engineer](https://blog.vimkim.dev/en/posts/why-i-became-a-systems-engineer/) (2017 McGill MATLAB -> 2026 DuckDB benchmark)"
+      value: "[From Economics to CS: why I became a DBMS systems engineer](https://blog.vimkim.dev/en/posts/why-i-became-a-systems-engineer/)"
   experience:
     - company: "CUBRID"
       role: "Database Engine Engineer"
@@ -224,7 +224,7 @@ en:
       credential: "B.A. in Economics, Minor in Finance, GPA 3.11 / 4.0"
       bullets:
         - "Completed CS coursework in software systems, computer science, and foundations of programming."
-        - "Thesis: [*Skewness in Individual U.S. Stock Log Returns at Different Investment Horizons*](https://github.com/vimkim/skewness-horizon-revisited) ([Why I became a systems engineer](https://blog.vimkim.dev/en/posts/why-i-became-a-systems-engineer/))."
+        - "Thesis: [Skewness in Individual U.S. Stock Log Returns at Different Investment Horizons](https://github.com/vimkim/skewness-horizon-revisited) ([From Economics to CS: why I became a DBMS systems engineer](https://blog.vimkim.dev/en/posts/why-i-became-a-systems-engineer/))."
       pdf_bullets:
         - "CS coursework in software systems and foundations of programming; thesis on U.S. stock log-return skewness."
     - period: "2023.06 - 2023.12"
@@ -320,7 +320,7 @@ ko:
     - label: "학위"
       value: "고려대학교 컴퓨터학과 공학사, McGill University 경제학 학사"
     - label: "개발자 계기"
-      value: "[내가 DBMS 시스템 개발자가 된 이유](https://blog.vimkim.dev/posts/why-i-became-a-systems-engineer/) (2017 맥길대 MATLAB -> 2026 DuckDB 회고)"
+      value: "[경제학과생이 컴공에 재입학해 DBMS 시스템 개발자가 된 이유](https://blog.vimkim.dev/posts/why-i-became-a-systems-engineer/)"
   experience:
     - company: "CUBRID"
       role: "데이터베이스 엔진 개발자"
@@ -459,7 +459,7 @@ ko:
       credential: "경제학 학사 (B.A.), 재무학 부전공, 학점 3.11 / 4.0"
       bullets:
         - "소프트웨어 시스템, 컴퓨터 과학, 프로그래밍 기초 등 전산 과목을 병행 이수했습니다."
-        - "졸업 논문: [*Skewness in Individual U.S. Stock Log Returns at Different Investment Horizons*](https://github.com/vimkim/skewness-horizon-revisited) ([내가 DBMS 시스템 개발자가 된 이유](https://blog.vimkim.dev/posts/why-i-became-a-systems-engineer/))."
+        - "졸업 논문: [Skewness in Individual U.S. Stock Log Returns at Different Investment Horizons](https://github.com/vimkim/skewness-horizon-revisited) ([경제학과생이 컴공에 재입학해 DBMS 시스템 개발자가 된 이유](https://blog.vimkim.dev/posts/why-i-became-a-systems-engineer/))."
       pdf_bullets:
         - "소프트웨어 시스템, 컴퓨터 과학, 프로그래밍 기초 등 전산 과목을 병행 이수했습니다."
         - "졸업 논문: *Skewness in Individual U.S. Stock Log Returns at Different Investment Horizons*."
